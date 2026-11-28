@@ -55,7 +55,7 @@ const LAYOUT = {
 } as const;
 export type GuideKey = keyof typeof LAYOUT;
 
-export async function signPdf(bytes: Uint8Array, key: GuideKey, buyer: Buyer, code?: string, title = "Attention To Dollars: The 15-Stage Checklist"): Promise<Uint8Array> {
+export async function signPdf(bytes: Uint8Array, key: GuideKey, buyer: Buyer, code?: string, title = "Attention To Dollars: The 15-Stage Checklist", tanCover = false): Promise<Uint8Array> {
   const L = LAYOUT[key];
   const b = { name: plain(buyer.name), email: plain(buyer.email) };
   const pdf = await PDFDocument.load(bytes);
@@ -68,7 +68,7 @@ export async function signPdf(bytes: Uint8Array, key: GuideKey, buyer: Buyer, co
   const cover = pages[0]; const cw = cover.getWidth();
   let line = `SIGNATURE EDITION  ·  SIGNED FOR ${who(b).toUpperCase()}`; let cs: number = L.cover;
   while (bold.widthOfTextAtSize(line, cs) > cw * 0.86 && cs > 4.5) cs -= 0.25;
-  cover.drawText(line, { x: centre(line, bold, cs, cw), y: L.coverY, size: cs, font: bold, color: copper });
+  cover.drawText(line, { x: centre(line, bold, cs, cw), y: L.coverY, size: cs, font: bold, color: tanCover ? rgb(0.54, 0.29, 0.09) : copper });
 
   // every page after the cover: the left footer, beside the page number the template already carries
   let foot = `${possessive(who(b))} Signature Edition  ·  © Steven Barchetti  ·  Not to be shared`;
