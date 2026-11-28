@@ -55,6 +55,8 @@ const nextConfig: NextConfig = {
       { source: "/live", destination: "/funnel-hack-live", permanent: false, has: sjcHost },
       // The CRM Mastery page was /database-reactivation until it was renamed; old menus and emails still point there.
       { source: "/database-reactivation", destination: "/crm-mastery", permanent: true, has: sjcHost },
+      // ONE apply page (Steven, 2026-11-28): "I don't want two different pages to apply." /apply holds the form.
+      { source: "/apply-done-for-you", destination: "/apply", permanent: true, has: sjcHost },
       // Crawlers, readers and the 404 page ask for these fixed addresses; the tab icon itself is
       // declared in <head> from the site record. Same picture, so nothing 404s.
       { source: "/favicon.ico", destination: siteIcon, permanent: false, has: sjcHost },
