@@ -55,7 +55,7 @@ const LAYOUT = {
 } as const;
 export type GuideKey = keyof typeof LAYOUT;
 
-export async function signPdf(bytes: Uint8Array, key: GuideKey, buyer: Buyer, code?: string): Promise<Uint8Array> {
+export async function signPdf(bytes: Uint8Array, key: GuideKey, buyer: Buyer, code?: string, title = "Attention To Dollars: The 15-Stage Checklist"): Promise<Uint8Array> {
   const L = LAYOUT[key];
   const b = { name: plain(buyer.name), email: plain(buyer.email) };
   const pdf = await PDFDocument.load(bytes);
@@ -96,7 +96,7 @@ export async function signPdf(bytes: Uint8Array, key: GuideKey, buyer: Buyer, co
     }
   }
 
-  pdf.setTitle(`Attention To Dollars: The 15-Stage Checklist. ${possessive(who(b))} Signature Edition`);
+  pdf.setTitle(`${title}. ${possessive(who(b))} Signature Edition`);
   return pdf.save();
 }
 

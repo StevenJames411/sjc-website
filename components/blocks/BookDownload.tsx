@@ -79,6 +79,27 @@ export default function BookDownload({ book = "atd" }: { book?: "atd" | "hse" })
             box.prepend(h0);
           }
           h0.href = j.hse;
+          // The page's own blocks are the ORIGINAL book and study guide. For a $97 order they move down under a
+          // "Bonus" label, and the Home Service Edition goes first: its book, then its own three study guides.
+          const tag = (t: string) => Array.from(box.querySelectorAll<HTMLElement>(":scope > p")).find((p) => p.textContent?.trim() === t);
+          const bookLabel = tag("The original book"), guideLabel = tag("The study guide");
+          const guideGrid = guideLabel?.nextElementSibling as HTMLElement | null, guideNote = guideGrid?.nextElementSibling as HTMLElement | null;
+          if (bookLabel && guideLabel && guideGrid && guideNote) {
+            const head = (t: string, top: number) => { const l = guideLabel.cloneNode(false) as HTMLElement; l.textContent = t; l.style.margin = `${top}px 0 ${top ? 0 : 14}px`; return l; };
+            const grid = guideGrid.cloneNode(true) as HTMLElement;
+            const TILE = "https://ddhmhtqvn5lepkpr.public.blob.vercel-storage.com/sites/sjc-website/uploads/hse-study-guide-tile-";
+            Array.from(grid.children).forEach((cell, i) => {
+              const size = ["phone", "tablet", "laptop"][i], img = cell.querySelector("img"), a2 = cell.querySelector("a");
+              if (img) { img.src = TILE + size + ".webp"; img.alt = `Home Service Edition study guide for your ${size}`; img.removeAttribute("data-sjc-img"); }
+              if (a2) { a2.dataset.sjcLink = "hse" + (i + 4); a2.href = j[["hseGuidePhone", "hseGuideTablet", "hseGuideLaptop"][i]] || "#"; }
+            });
+            const note = guideNote.cloneNode(true) as HTMLElement;
+            const top = document.createElement("div");
+            top.append(head("Attention To Dollars: Home Service Edition", 0), h0, head("Its study guide", 36), grid, note);
+            box.prepend(top);
+            bookLabel.textContent = "Bonus: the original Attention To Dollars"; bookLabel.style.marginTop = "56px";
+            guideLabel.textContent = "Bonus: the original study guide";
+          }
         }
         // The three study guide buttons sit in the same box, so the lock above clears them with the rest.
         for (const [key, href] of [["h4", j.guidePhone], ["h5", j.guideTablet], ["h6", j.guideLaptop]] as const) {
