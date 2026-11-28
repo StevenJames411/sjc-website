@@ -10,7 +10,7 @@ declare global {
 const PK = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "";
 const TEST_PK = process.env.NEXT_PUBLIC_STRIPE_TEST_PUBLISHABLE_KEY || "";
 
-export default function BookCheckout() {
+export default function BookCheckout({ book = "atd" }: { book?: "atd" | "hse" }) {
   const [problem, setProblem] = useState("");
   useEffect(() => {
     const slot = document.querySelector("[data-sjc-book-checkout]");
@@ -24,7 +24,7 @@ export default function BookCheckout() {
         if (!pk || !window.Stripe) throw new Error("not ready");
         const c = await window.Stripe(pk).initEmbeddedCheckout({
           fetchClientSecret: async () => {
-            const r = await fetch("/api/book-checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sandbox ? { sandbox: true } : {}) });
+            const r = await fetch("/api/book-checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ book, ...(sandbox ? { sandbox: true } : {}) }) });
             const j = await r.json();
             if (!r.ok || !j.clientSecret) throw new Error(j.error || "no session");
             return j.clientSecret as string;
@@ -47,7 +47,7 @@ export default function BookCheckout() {
       document.head.appendChild(s);
     }
     return () => { gone = true; checkout?.destroy(); };
-  }, []);
+  }, [book]);
   useEffect(() => {
     if (!problem) return;
     const slot = document.querySelector("[data-sjc-book-checkout]");

@@ -583,7 +583,9 @@ export async function SitePageBody({
       {siteId === SJC && page === "funnel-hack-live" ? <ShowCard /> : null}
       {/* The book's card form, on our own page (10-04): mounts into [data-sjc-book-checkout]. */}
       {siteId === SJC && page === "get-the-book" ? <BookCheckout /> : null}
+      {siteId === SJC && page === "get-the-home-service-book" ? <BookCheckout book="hse" /> : null}
       {siteId === SJC && page === "book-thank-you" ? <BookDownload /> : null}
+      {siteId === SJC && page === "home-service-book-thank-you" ? <BookDownload book="hse" /> : null}
       {/* A book buyer's page views, logged under their name (lib/bookBuyers.ts). Silent for everyone else. */}
       {siteId === SJC ? <BuyerBeacon /> : null}
       {/* Wrapped in its own SiteProvider, same as the body: a footer routinely carries

@@ -24,6 +24,17 @@ const BOOK_PRICE = "price_1UToeHGPJwwUDkyIHc8exXdI";
 // Every price the book has ever sold at, so a buyer from any of them can still ask for a fresh link.
 const BOOK_PRICES = [BOOK_PRICE, "price_1UMzL3GPJwwUDkyIreUYXQ4G"];
 const SITE = "https://stevenjamesconsulting.com";
+// "Attention To Dollars: Home Service Edition + the original book and study guides", one-time $97.00 (Steven,
+// 2026-11-28: "they could get both books for the $97 and all of the study guides"). The server maps the book key
+// to a fixed price; the browser only ever says which book, never what it costs.
+const HSE_PRICE = "price_1UgsWWGPJwwUDkyIH8oCWj75";
+const HSE_TEST_PRICE = "price_1UgsWXGPJwwUDkyI1ooA7IzJ";
+type BookKey = "atd" | "hse";
+const BOOKS: Record<BookKey, { price: string; test: string; thanks: string; title: string }> = {
+  atd: { price: BOOK_PRICE, test: "price_1UN10zGPJwwUDkyIympwXRHE", thanks: "book-thank-you", title: "Attention To Dollars" },
+  hse: { price: HSE_PRICE, test: HSE_TEST_PRICE, thanks: "home-service-book-thank-you", title: "Attention To Dollars: Home Service Edition" },
+};
+const bookOf = (v: unknown): BookKey => (v === "hse" ? "hse" : "atd");
 
 function key(): string {
   return (process.env.STRIPE_SECRET_KEY || "").trim();
@@ -43,7 +54,6 @@ async function stripe(path: string, body?: URLSearchParams, k: string = key()) {
 // STRIPE'S TEST MODE (Steven, 2026-10-04: test it properly, no real charge). /get-the-book?sandbox=1 runs the
 // same checkout on Stripe's test keys and a test copy of the book, paid with the fake card 4242 4242 4242 4242.
 // No money moves. A test order ends on the same download page a real buyer gets.
-const TEST_PRICE = "price_1UN10zGPJwwUDkyIympwXRHE";
 // ⛔ CLOSED UNLESS OPENED ON PURPOSE. A test order costs nothing and unlocks the real files, so an open test
 // door is a free book for anyone who finds it. Proven end to end by Steven on 2026-10-04 (fake card → download
 // page unlocked), then shut. To test again: set BOOK_SANDBOX_OPEN=1 in Vercel, redeploy, test, remove it.
@@ -51,15 +61,18 @@ const sandboxOpen = () => process.env.BOOK_SANDBOX_OPEN === "1";
 const testKey = () => (sandboxOpen() ? (process.env.STRIPE_TEST_SECRET_KEY || "").trim() : "");
 
 export async function POST(req: Request) {
-  const sandbox = Boolean((await req.json().catch(() => ({})) as { sandbox?: boolean }).sandbox);
+  const asked = (await req.json().catch(() => ({}))) as { sandbox?: boolean; book?: string };
+  const sandbox = Boolean(asked.sandbox);
+  const book = bookOf(asked.book);
   const k = sandbox ? testKey() : key();
   if (!k) return Response.json({ error: "Checkout is not set up yet." }, { status: 503 });
   const body = new URLSearchParams({
     ui_mode: "embedded",
     mode: "payment",
-    "line_items[0][price]": sandbox ? TEST_PRICE : BOOK_PRICE,
+    "line_items[0][price]": sandbox ? BOOKS[book].test : BOOKS[book].price,
     "line_items[0][quantity]": "1",
-    return_url: `${SITE}/book-thank-you?session_id={CHECKOUT_SESSION_ID}`,
+    "metadata[book]": book,
+    return_url: `${SITE}/${BOOKS[book].thanks}?session_id={CHECKOUT_SESSION_ID}`,
   });
   if (!sandbox) body.set("automatic_tax[enabled]", "true");
   const { ok, json } = await stripe("/checkout/sessions", body, k);
@@ -86,7 +99,7 @@ async function recordBuyer(id: string, json: Record<string, unknown>) {
     const { intakeConfigured, writeIntakeRow } = await import("@/lib/intakeSheet");
     if (!intakeConfigured()) return;
     await writeIntakeRow("Book Downloads", [
-      { key: "source", label: "Source", value: "book-purchase" },
+      { key: "source", label: "Source", value: (json.metadata as { book?: string } | undefined)?.book === "hse" ? "book-purchase-hse" : "book-purchase" },
       { key: "q-first-name", label: "First name", value: first || "" },
       { key: "q-last-name", label: "Last name", value: rest.join(" ") },
       { key: "q-email", label: "Email", value: c.email || "" },
@@ -98,9 +111,9 @@ async function recordBuyer(id: string, json: Record<string, unknown>) {
     // One running list of orders (time and amount only, no person) so the owner's KPI screen can count
     // book sales: app/api/kpi-stats. Kept beside, not instead of, the per-order guard above.
     const log = createKvStore(getClient(), "sjc-book-orders");
-    const prior = ((await log.read<{ orders?: { id: string; at: string; cents: number }[] }>()) || {}).orders || [];
+    const prior = ((await log.read<{ orders?: { id: string; at: string; cents: number; book?: string }[] }>()) || {}).orders || [];
     if (!prior.some((o) => o.id === id)) {
-      await log.write({ orders: [...prior, { id, at: new Date().toISOString(), cents: Number(json.amount_total || 0) }] });
+      await log.write({ orders: [...prior, { id, at: new Date().toISOString(), cents: Number(json.amount_total || 0), book: bookOf((json.metadata as { book?: string } | undefined)?.book) }] });
     }
   } catch (e) {
     console.error("book buyer NOT written to the sheet:", e);
@@ -115,9 +128,9 @@ async function recordBuyer(id: string, json: Record<string, unknown>) {
 const LINK_HOURS = 24;
 const signer = () => (process.env.SITE_EDIT_TOKEN || "").trim();
 const mac = (body: string) => createHmac("sha256", "book-download:" + signer()).update(body).digest("base64url");
-function freshLink(order: string): string {
+function freshLink(order: string, book: BookKey = "atd"): string {
   const body = Buffer.from(`${order}.${Date.now() + LINK_HOURS * 3600_000}`).toString("base64url");
-  return `${SITE}/book-thank-you?k=${body}.${mac(body)}`;
+  return `${SITE}/${BOOKS[book].thanks}?k=${body}.${mac(body)}`;
 }
 // Returns the order the note was written for, or "" when the note is forged or has run out.
 function freshLinkOrder(k: string): string {
@@ -154,27 +167,30 @@ const SHELF: Record<string, { file: string; type: string }> = {
   guidePhone: { file: "Attention-To-Dollars-Study-Guide-Phone.pdf", type: "application/pdf" },
   guideTablet: { file: "Attention-To-Dollars-Study-Guide-Tablet.pdf", type: "application/pdf" },
   guideLaptop: { file: "Attention-To-Dollars-Study-Guide-Laptop.pdf", type: "application/pdf" },
+  // The $97 bundle's first file. Only a Home Service Edition order (or the owner) is handed this key. Sent
+  // unsigned: the 263-page book has no empty signature places, and stamping 263 pages per download is not worth it.
+  hse: { file: "Attention-To-Dollars-Home-Service-Edition.pdf", type: "application/pdf" },
 };
 export const maxDuration = 300; // a 15 MB book over a slow phone connection
 
 // One check for the page and for every file. `pass` is the key as it travels in an address.
 // `who` is the buyer the copy is signed for; it is only looked up when a FILE is asked for.
 // `order` is set for a real order (never for the owner's preview); it is what a buyer's record hangs on.
-async function access(url: URL): Promise<{ ok: boolean; expired?: boolean; preview?: boolean; pass: string; who?: Buyer; order?: string; created?: number }> {
+async function access(url: URL): Promise<{ ok: boolean; expired?: boolean; preview?: boolean; pass: string; who?: Buyer; order?: string; created?: number; book?: BookKey }> {
   // The owner's own look at the page (opened from Smart Links in the design studio): signed in = unlocked.
-  if (url.searchParams.get("preview") === "1") return { ok: (await ownerOnly()) === null, preview: true, pass: "preview=1", who: OWNER };
+  if (url.searchParams.get("preview") === "1") return { ok: (await ownerOnly()) === null, preview: true, pass: "preview=1", who: OWNER, book: "hse" };
   const k2 = url.searchParams.get("k") || "";
   if (k2) {
     const order = freshLinkOrder(k2);
     if (!order) return { ok: false, expired: true, pass: "" };
-    if (!order.startsWith("cs_")) return { ok: true, pass: "k=" + encodeURIComponent(k2), who: OWNER };
+    if (!order.startsWith("cs_")) return { ok: true, pass: "k=" + encodeURIComponent(k2), who: OWNER, book: "hse" };
     // THE SAMPLE BUYER: a made-up order only the signed-in owner can get a link for (PUT { sample: true }). It
     // behaves exactly like a real buyer (signed copy, own links, device marked, pages logged) so the whole thing
     // can be seen and tested without a sale. Shows in the buyers list as "Sample Buyer".
-    if (order.startsWith("cs_demo_")) return { ok: true, pass: "k=" + encodeURIComponent(k2), who: SAMPLE, order, created: Math.floor(Date.now() / 1000) };
+    if (order.startsWith("cs_demo_")) return { ok: true, pass: "k=" + encodeURIComponent(k2), who: SAMPLE, order, created: Math.floor(Date.now() / 1000), book: "atd" };
     const sk = order.startsWith("cs_test_") ? testKey() : key();
     const found = sk ? (await stripe(`/checkout/sessions/${order}`, undefined, sk)).json : null;
-    return { ok: true, pass: "k=" + encodeURIComponent(k2), who: buyerOf(found), order, created: Number(found?.created || 0) };
+    return { ok: true, pass: "k=" + encodeURIComponent(k2), who: buyerOf(found), order, created: Number(found?.created || 0), book: bookOf((found?.metadata as { book?: string } | undefined)?.book) };
   }
   const id = url.searchParams.get("session_id") || "";
   if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return { ok: false, pass: "" };
@@ -186,7 +202,7 @@ async function access(url: URL): Promise<{ ok: boolean; expired?: boolean; previ
   if (id.startsWith("cs_live_") && json) await recordBuyer(id, json);
   // The address from the day of purchase is good for LINK_HOURS. After that the buyer asks for a fresh one.
   if (Date.now() / 1000 - Number(json?.created || 0) > LINK_HOURS * 3600) return { ok: false, expired: true, pass: "" };
-  return { ok: true, pass: "session_id=" + id, who: buyerOf(json), order: id, created: Number(json?.created || 0) };
+  return { ok: true, pass: "session_id=" + id, who: buyerOf(json), order: id, created: Number(json?.created || 0), book: bookOf((json?.metadata as { book?: string } | undefined)?.book) };
 }
 
 export async function GET(req: Request) {
@@ -198,7 +214,7 @@ export async function GET(req: Request) {
   if (want) {
     const item = SHELF[want];
     // A key that has run out lands back on the page, which shows the "send me a fresh link" box.
-    if (!item || !a.ok) return Response.redirect(`${SITE}/book-thank-you?expired=1`, 302);
+    if (!item || !a.ok || (want === "hse" && a.book !== "hse")) return Response.redirect(`${SITE}/${BOOKS[bookOf(url.searchParams.get("from"))].thanks}?expired=1`, 302);
     const up = await fetch(VAULT + item.file, { cache: "no-store" });
     if (!up.ok || !up.body) return new Response("The file could not be loaded. Please try again.", { status: 502 });
     // EVERY COPY IS A SIGNATURE EDITION: the stored file is a template and the buyer's name goes in here
@@ -206,7 +222,7 @@ export async function GET(req: Request) {
     let bytes: Uint8Array = new Uint8Array(await up.arrayBuffer());
     try {
       const who = a.who && (a.who.name || a.who.email) ? a.who : null;
-      if (who) bytes = item.type === "application/pdf" ? await signPdf(bytes, want as GuideKey, who, code || undefined) : signEpub(bytes, who, code || undefined);
+      if (who && want !== "hse") bytes = item.type === "application/pdf" ? await signPdf(bytes, want as GuideKey, who, code || undefined) : signEpub(bytes, who, code || undefined);
     } catch (e) {
       console.error("book copy NOT signed, sent as it is:", want, e);
     }
@@ -222,7 +238,7 @@ export async function GET(req: Request) {
     return new Response(body, { headers: head });
   }
   if (!a.ok) return Response.json(a.expired ? { paid: false, expired: true } : { paid: false }, NO_STORE);
-  const links = Object.fromEntries(Object.keys(SHELF).map((f) => [f, `/api/book-checkout?file=${f}&${a.pass}`]));
+  const links = Object.fromEntries(Object.keys(SHELF).filter((f) => f !== "hse" || a.book === "hse").map((f) => [f, `/api/book-checkout?file=${f}&${a.pass}${a.book === "hse" ? "&from=hse" : ""}`]));
   const headers = new Headers(NO_STORE.headers);
   if (code && a.order && a.who) {
     // The buyer's record is made the first time their page opens, and this phone or laptop is marked as theirs
@@ -246,6 +262,7 @@ export async function PUT(req: Request) {
     if (Date.now() - Number((await gate.read<{ at?: number }>())?.at || 0) < 120_000) return done;
     await gate.write({ at: Date.now() });
     let order = "";
+    let book: BookKey = "atd";
     // The owner's own test of the email (signed in, from the terminal): no order needed.
     if (b.preview && (await ownerOnly()) === null) order = "owner-preview";
     else if (key()) {
@@ -255,19 +272,21 @@ export async function PUT(req: Request) {
         // This Stripe account sells other things too. Only an order for the BOOK opens the book's page.
         const items = await stripe(`/checkout/sessions/${s.id}/line_items?limit=10`);
         const prices = ((items.json?.data as { price?: { id?: string } }[]) || []).map((i) => i.price?.id);
-        if (prices.some((p) => p && BOOK_PRICES.includes(p))) { order = s.id; break; }
+        if (prices.some((p) => p && [...BOOK_PRICES, HSE_PRICE].includes(p))) { order = s.id; book = prices.includes(HSE_PRICE) ? "hse" : "atd"; if (book === "hse") break; }
       }
     }
     if (!order) return done;
-    const link = freshLink(order);
+    const link = freshLink(order, book);
+    const hse = book === "hse";
+    const what = hse ? "the Home Service Edition, the original book and the three study guides" : "the book and the three study guides";
     await sendAlert({
       to: email,
       from: "notifications@send.stevenjamesconsulting.com",
       fromName: "Steven James Consulting",
       replyTo: "support@stevenjamesconsulting.com",
-      subject: "Your fresh download page for Attention To Dollars",
-      text: `Here is a fresh link to your download page. It has the book and the three study guides.\n\n${link}\n\nThis link works for ${LINK_HOURS} hours. Need it again after that? Go back to the page, type your email, and a new one is sent to you.\n\nSteven James\nSteven James Consulting`,
-      html: `<p>Here is a fresh link to your download page. It has the book and the three study guides.</p><p><a href="${link}" style="display:inline-block;padding:14px 26px;border-radius:9999px;background:#BF7530;color:#1A0E06;font-weight:700;text-decoration:none">Open My Download Page</a></p><p><img src="https://ddhmhtqvn5lepkpr.public.blob.vercel-storage.com/sites/sjc-website/uploads/1791499897879-study-guide-tile-tablet.webp" width="260" alt="Your study guide, the 15-Stage Checklist" style="display:block;width:260px;max-width:100%;height:auto;border:0;border-radius:12px"></p><p>This link works for ${LINK_HOURS} hours. Need it again after that? Go back to the page, type your email, and a new one is sent to you.</p><p>Steven James<br>Steven James Consulting</p>`,
+      subject: hse ? "Your download page for Attention To Dollars: Home Service Edition" : "Your fresh download page for Attention To Dollars",
+      text: `Here is a fresh link to your download page. It has ${what}.\n\n${link}\n\nThis link works for ${LINK_HOURS} hours. Need it again after that? Go back to the page, type your email, and a new one is sent to you.\n\nSteven James\nSteven James Consulting`,
+      html: `<p>Here is a fresh link to your download page. It has ${what}.</p><p><a href="${link}" style="display:inline-block;padding:14px 26px;border-radius:9999px;background:#BF7530;color:#1A0E06;font-weight:700;text-decoration:none">Open My Download Page</a></p><p><img src="https://ddhmhtqvn5lepkpr.public.blob.vercel-storage.com/sites/sjc-website/uploads/1791499897879-study-guide-tile-tablet.webp" width="260" alt="Your study guide, the 15-Stage Checklist" style="display:block;width:260px;max-width:100%;height:auto;border:0;border-radius:12px"></p><p>This link works for ${LINK_HOURS} hours. Need it again after that? Go back to the page, type your email, and a new one is sent to you.</p><p>Steven James<br>Steven James Consulting</p>`,
     });
     // Only the signed-in owner testing it is told whether the email really went.
     if (order === "owner-preview") return Response.json({ ok: true, sent: true }, NO_STORE);

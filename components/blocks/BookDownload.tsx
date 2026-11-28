@@ -3,10 +3,10 @@
 // order (see app/api/book-checkout GET).
 import { useEffect } from "react";
 
-export default function BookDownload() {
+export default function BookDownload({ book = "atd" }: { book?: "atd" | "hse" }) {
   useEffect(() => {
-    const a = document.querySelector<HTMLAnchorElement>('[data-sjc-sec="book-thank-you"] a[data-sjc-link="h1"], #sbookty a[data-sjc-link="h1"]');
-    const k = document.querySelector<HTMLAnchorElement>('[data-sjc-sec="book-thank-you"] a[data-sjc-link="h2"], #sbookty a[data-sjc-link="h2"]');
+    const a = document.querySelector<HTMLAnchorElement>('[data-sjc-sec="book-thank-you"] a[data-sjc-link="h1"], [data-sjc-sec="home-service-book-thank-you"] a[data-sjc-link="h1"], #sbookty a[data-sjc-link="h1"]');
+    const k = document.querySelector<HTMLAnchorElement>('[data-sjc-sec="book-thank-you"] a[data-sjc-link="h2"], [data-sjc-sec="home-service-book-thank-you"] a[data-sjc-link="h2"], #sbookty a[data-sjc-link="h2"]');
     // The downloads sit in one marked area (pictures with a button under each); older layouts had the buttons
     // directly in one box, so that still works.
     const box = (a?.closest("[data-sjc-dl]") as HTMLElement | null) || a?.parentElement;
@@ -41,7 +41,7 @@ export default function BookDownload() {
       // No "Get The Book" button here (Steven, 2026-10-08): nobody reaches this page without having bought it.
       // The page's own words say "Here is your book", which is only true for a buyer.
       const sec = box.closest("section");
-      const h = sec?.querySelector("h1"); if (h) h.textContent = "Attention To Dollars";
+      const h = sec?.querySelector("h1"); if (h) h.textContent = book === "hse" ? "Attention To Dollars: Home Service Edition" : "Attention To Dollars";
       const eyebrow = h?.previousElementSibling; if (eyebrow) eyebrow.textContent = "The book";
       const lede = h?.nextElementSibling; if (lede && lede !== box) (lede as HTMLElement).style.display = "none";
       // The download area sits BELOW the top of the page. A returning buyer must not have to scroll past the
@@ -60,7 +60,7 @@ export default function BookDownload() {
     const OUT = "That download link has run out. Type the email you bought the book with and we will send a fresh download page to that inbox.";
     box.style.opacity = "0.5";
     const ask = preview ? "preview=1" : fresh ? "k=" + encodeURIComponent(fresh) : "session_id=" + encodeURIComponent(id);
-    fetch("/api/book-checkout?" + ask + "&t=" + Date.now(), { cache: "no-store" })
+    fetch("/api/book-checkout?" + ask + (book === "hse" ? "&from=hse" : "") + "&t=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
       .then((j) => {
         if (!j.paid) {
@@ -69,6 +69,17 @@ export default function BookDownload() {
           return;
         }
         a.href = j.apple; k.href = j.kindle; box.style.opacity = "1";
+        // The $97 bundle: the Home Service Edition button goes first in the box. A page may carry its own
+        // a[data-sjc-link="h0"]; if not, one is made.
+        if (j.hse) {
+          let h0 = box.querySelector<HTMLAnchorElement>('a[data-sjc-link="h0"]');
+          if (!h0) {
+            h0 = document.createElement("a"); h0.dataset.sjcLink = "h0"; h0.textContent = "Download Attention To Dollars: Home Service Edition (PDF)";
+            h0.style.cssText = "display:block;text-align:center;font-weight:700;padding:14px 24px;margin:0 0 14px;border-radius:9999px;color:#1A0E06;border:1.5px solid #F6C48A;background:linear-gradient(90deg,#8F4515 0%,#BF7530 31%,#D58A42 50%,#BF7530 69%,#8F4515 100%);box-shadow:0 0 24px rgba(224,138,46,.35);text-decoration:none;font-size:16px";
+            box.prepend(h0);
+          }
+          h0.href = j.hse;
+        }
         // The three study guide buttons sit in the same box, so the lock above clears them with the rest.
         for (const [key, href] of [["h4", j.guidePhone], ["h5", j.guideTablet], ["h6", j.guideLaptop]] as const) {
           const g = box.querySelector<HTMLAnchorElement>(`a[data-sjc-link="${key}"]`);
