@@ -46,7 +46,7 @@ Thousands of home service owners who ran their companies for thirty or forty yea
 - [Case Study: Med Spa](https://stevenjamesconsulting.com/clinics-and-med-spas): the system running for a med spa.
 
 ## Other pages
-- [Home](https://stevenjamesconsulting.com/): Make The Company You Bought Tech-Enabled.
+- [Home](https://stevenjamesconsulting.com/): Grow the company you bought and make it tech-enabled: seen every day on social media, paid ads that fill the calendar, every call answered and booked.
 - [Done For You](https://stevenjamesconsulting.com/done-for-you): the fifteen-stage system my team installs, stage by stage.
 - [Funnel Hack Live](https://stevenjamesconsulting.com/funnel-hack-live): live every weekday, taking apart home service companies and showing what a new owner should fix first.
 - [Podcast](https://stevenjamesconsulting.com/podcast): conversations with operators who built and sold home service companies, and the investors buying them.
