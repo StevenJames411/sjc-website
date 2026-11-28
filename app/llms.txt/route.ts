@@ -21,51 +21,47 @@ export const dynamic = "force-dynamic";
 
 const BODY = `# Steven James Consulting
 
-> Steven James Consulting is a marketing and AI implementation agency for business owners and influencers who already have people paying attention and something to sell. The formula: Attention + Your Offer = Dollars. We turn your attention into dollars. Three ways to work with us: do it yourself with the book, done with you on a revenue share, or done for you by Steven Barchetti and his team.
+> Steven James Consulting is a marketing and AI implementation agency for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Done for you by Steven Barchetti and his team.
 
-The marketing that works is a hundred years old, and it still works. Two things changed: attention used to cost money and now there are dozens of free channels, and AI employees are close to free to run once the machine is built. Steven James Consulting is one of the first agencies building that for small and medium business owners and influencers. Most of our clients have about three quarters of it in place, but all of it sits on free social media, which is rented land. We build the piece that is missing: one website they own, with six business systems connected behind it as one Revenue Engine (Six Business Systems = One Revenue Engine), built in fifteen stages, and AI employees that keep it running beside their own small team. Steven Barchetti has run five businesses over forty years (a restaurant, mortgage, roofing, trucking and now technology) and built the systems in every one. The company runs on the same machine it builds for clients.
+Because of AI and technology, a business can use the same sales and marketing advice that has worked for the last hundred years, but now at scale and at a quarter of the price. This is how any real business should run; home service is where we start.
+
+Thousands of home service owners who ran their companies for thirty or forty years are retiring, and most of their kids don't want the business. Investors are buying these mom-and-pop HVAC, plumbing and home service companies one to five at a time, stitching them together and selling to private equity. What those companies are missing is systems: the old owner was the system. The difference between a small company and a big one is systems and processes, and that is what we install, with AI as the layer that connects them. Six business systems run as one Revenue Engine (Six Business Systems = One Revenue Engine), built in fifteen stages, with AI employees running beside the team the investor already has. Steven Barchetti has run five businesses over forty years (a restaurant, mortgage, roofing, trucking and now technology) and built the systems in every one.
 
 ## Who it is for
-Any business owner or influencer who already has people paying attention (followers, leads, past customers, a database) and something to sell. Each has its own page:
-- [Real Estate Teams](https://stevenjamesconsulting.com/real-estate-teams): fill your team's calendar with buyers and sellers.
-- [Clinics and Med Spas](https://stevenjamesconsulting.com/clinics-and-med-spas): fill your calendar with consultations that show up.
-- [Coaches, Authors and Influencers](https://stevenjamesconsulting.com/for-coaches-authors-and-influencers): you built the audience, now turn it into dollars.
-- They already have an audience and a small team. We take 5 to 10 clients at a time.
+- [Home Service Acquisitions](https://stevenjamesconsulting.com/home-service-acquisitions): investors buying one to five HVAC, plumbing and home service companies who want every one of them tech-enabled.
+- Home service owners who are not selling and want the same systems can apply too.
+- We work with a handful of investors at a time.
 
 ## The six business systems
-- [We Get You Seen Every Day](https://stevenjamesconsulting.com/automated-organic-content-engine): one recording from you becomes clips on every platform, every day, each one sending people to the website you own (the Automated Organic Content Engine).
-- [We Package What You Sell](https://stevenjamesconsulting.com/premium-smart-websites): your offer, your own book and podcast, on a website that tells your story and books the call (Premium Smart Websites).
-- [We Turn Attention Into Appointments](https://stevenjamesconsulting.com/speed-to-lead): every comment, message, call and form answered in seconds, day or night, by AI employees who book them on your calendar (Speed to Lead).
-- [We Sell Again to the People Who Already Know You](https://stevenjamesconsulting.com/crm-mastery): past customers and followers turned back into sales with offers that fit them (CRM Mastery).
-- [We Build Your Five Star Reputation](https://stevenjamesconsulting.com/automated-five-star-reviews): every happy customer asked for a review, every time (Automated Five Star Reviews).
-- [Paid Ads When You're Ready](https://stevenjamesconsulting.com/booked-appointments): once the free attention is converting, ads put more appointments on your calendar (Paid Ads = Booked Appointments).
-- [AI Implementation](https://stevenjamesconsulting.com/ai-implementation): not a seventh service. The layer that connects the other six so they work as one.
+- [Premium Smart Websites](https://stevenjamesconsulting.com/premium-smart-websites): the website under the new name, fast on a phone, found on Google, with booking right on the page. Every other system connects to it.
+- [Speed to Lead](https://stevenjamesconsulting.com/speed-to-lead): every call, text and form answered in seconds, day or night, by AI employees who book the job on the calendar.
+- [Automated Five Star Reviews](https://stevenjamesconsulting.com/automated-five-star-reviews): every customer asked for a review after every job, every time.
+- [CRM Mastery](https://stevenjamesconsulting.com/crm-mastery): the old customer list put back to work: summer and winter tune-ups, maintenance plans, replacements, cross-sells and upsells.
+- [Automated Organic Content Engine](https://stevenjamesconsulting.com/automated-organic-content-engine): the team's daily work turned into content on every channel, every piece sending people back to the website the company owns.
+- [Paid Ads = Booked Appointments](https://stevenjamesconsulting.com/booked-appointments): last, once the other systems are in place; ads that put jobs on the calendar.
+- [AI Implementation](https://stevenjamesconsulting.com/ai-implementation): not a seventh service. The layer that connects the other six inside the software the company already runs.
+
+## Proof: two working models
+- [Case Study: Real Estate](https://stevenjamesconsulting.com/real-estate-teams): the system running for a real estate agent.
+- [Case Study: Med Spa](https://stevenjamesconsulting.com/clinics-and-med-spas): the system running for a med spa.
 
 ## Other pages
-- [Home](https://stevenjamesconsulting.com/): Turn Your Attention Into Dollars.
-- [Real Estate Teams](https://stevenjamesconsulting.com/real-estate-teams): the system for realtor teams.
-- [Clinics and Med Spas](https://stevenjamesconsulting.com/clinics-and-med-spas): the system for clinics and med spas.
-- [For Coaches, Authors and Influencers](https://stevenjamesconsulting.com/for-coaches-authors-and-influencers): why what you teach runs on the same six systems.
-- [Done For You](https://stevenjamesconsulting.com/done-for-you): the fifteen-stage system my team builds for a client, stage by stage.
-- [Revenue Share Partnership](https://stevenjamesconsulting.com/revenue-share): the same fifteen-stage system, built with you. Two or three community members a month.
-- [Apply](https://stevenjamesconsulting.com/apply): the three ways to work with us, each explained, with the next step for each.
-- [Attention To Dollars](https://stevenjamesconsulting.com/attention-to-dollars): the book, the blueprint for turning your attention into dollars.
-- [Funnel Hack Live](https://stevenjamesconsulting.com/funnel-hack-live): live on TikTok every weekday at 3 p.m. Central, with the replay on this page.
-- [Podcast](https://stevenjamesconsulting.com/podcast): conversations with business owners, coaches, authors and influencers.
+- [Home](https://stevenjamesconsulting.com/): Make The Company You Bought Tech-Enabled.
+- [Done For You](https://stevenjamesconsulting.com/done-for-you): the fifteen-stage system my team installs, stage by stage.
+- [Funnel Hack Live](https://stevenjamesconsulting.com/funnel-hack-live): live every weekday, taking apart home service companies and showing what a new owner should fix first.
+- [Podcast](https://stevenjamesconsulting.com/podcast): conversations with operators who built and sold home service companies, and the investors buying them.
 - [About](https://stevenjamesconsulting.com/about): Steven Barchetti, forty years and five businesses.
-- [Portfolio](https://stevenjamesconsulting.com/portfolio): live demo websites.
+- [Portfolio](https://stevenjamesconsulting.com/portfolio): live websites we built.
 
 ## What it costs
-- Done for you: my team builds it and keeps it running. The price is set on a discovery call.
-- Revenue Share Partnership: the same build, with you. Two or three community members a month. The terms are set on a discovery call.
-- The blueprint: the book, Attention To Dollars, $27.00 (it was $495.00), one payment, for sale now at https://stevenjamesconsulting.com/get-the-book.
+- A build fee for each company and a monthly management fee, priced against the hire you would make next. The price is set on a discovery call.
 
 ## About Steven Barchetti
 Steven Barchetti has owned and run five businesses over forty years (restaurant, mortgage, roofing, trucking, and now technology) and was the person responsible for the systems in every one. Steven James Consulting is a team, with Steven personally on every account.
 
 ## Contact
 - Website: https://stevenjamesconsulting.com
-- Apply to work with us (three ways: the Blueprint, Revenue Share, Done For You): https://stevenjamesconsulting.com/apply
+- Apply to work with us: https://stevenjamesconsulting.com/apply-done-for-you
 `;
 
 // A client's own site gets NO llms.txt. There is nothing curated to serve, and inventing a summary

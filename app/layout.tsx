@@ -187,7 +187,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// ⚠️ REWRITTEN 2026-10-06 FOR WHO THE SITE NOW SPEAKS TO (coaches, authors and influencers).
+// ⚠️ REWRITTEN 2026-11-28 FOR THE HOME SERVICE ROLL-UP INVESTOR (GTM.md, ruled 11-28). Was rewritten
+// 2026-10-06 for coaches, authors and influencers. No service prices here: they moved to the
+// discovery call on 10-13, and the $40K-$60K range below had been left behind in the schema.
 // Until then these blocks still described the old offer ("AI Employee Operating System Installation",
 // "Growth Engine", a price FAQ that said "it depends on scope" while every page printed the price) —
 // and none of it was reaching Google anyway, because the host test below had stopped matching.
@@ -205,14 +207,14 @@ const organizationSchema = {
   email: "support@stevenjamesconsulting.com",
   telephone: "+1-210-851-4906",
   founder: steven,
-  slogan: "We turn your attention into dollars.",
+  slogan: "Make the company you bought tech-enabled.",
   areaServed: { "@type": "Country", name: "United States" },
   sameAs: [
     "https://www.youtube.com/@stevenjamesconsulting",
     "https://www.facebook.com/stevenjamesconsulting",
   ],
   description:
-    "Steven James Consulting is a marketing and AI implementation agency for business owners and influencers who already have people paying attention and something to sell. Attention + Your Offer = Dollars. We build the marketing and the AI employees that turn that attention into booked appointments and sales: a website you own, free attention from every platform, and AI employees answering every lead. Founded by Steven Barchetti, who has run five businesses over forty years.",
+    "Steven James Consulting is a marketing and AI implementation agency for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Founded by Steven Barchetti, who has run five businesses over forty years.",
 };
 
 const provider = { "@type": "Organization", name: "Steven James Consulting", url: SITE_URL };
@@ -226,48 +228,12 @@ const doneForYouSchema = {
   areaServed: "United States",
   url: `${SITE_URL}/done-for-you`,
   description:
-    "My team builds all fifteen stages for you: your offer packaged and sold, a website you own, your own book, your own podcast, and AI employees answering every lead and booking the appointment.",
-  offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: "40000.00", highPrice: "60000.00" },
-};
-
-const revenueShareSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Revenue Share Partnership",
-  serviceType: "Marketing and AI implementation agency",
-  provider,
-  areaServed: "United States",
-  url: `${SITE_URL}/revenue-share`,
-  description:
-    "The same fifteen-stage system, built with you, for real talent that cannot write the full check today. We pick two or three members of our community each month.",
-  offers: { "@type": "Offer", priceCurrency: "USD", price: "3995.00", url: `${SITE_URL}/apply-revenue-share` },
-};
-
-const bookSchema = {
-  "@context": "https://schema.org",
-  "@type": "Book",
-  name: "Attention To Dollars",
-  alternateName: "The Blueprint",
-  author: steven,
-  publisher: provider,
-  bookFormat: "https://schema.org/EBook",
-  numberOfPages: 346,
-  inLanguage: "en",
-  url: `${SITE_URL}/attention-to-dollars`,
-  description:
-    "The million-dollar blueprint: how to turn what you know into money. All fifteen stages in the order we build them, every step spelled out in plain words, with illustrations.",
-  offers: {
-    "@type": "Offer",
-    priceCurrency: "USD",
-    price: "27.00",
-    availability: "https://schema.org/InStock",
-    url: `${SITE_URL}/get-the-book`,
-  },
+    "My team installs all fifteen stages in every company you buy: the website under the new name, the reviews, the customer list and tune-up campaigns, the content, and AI employees answering every call and booking the job. A build fee for each company and a monthly management fee, set on a discovery call.",
 };
 
 // ⛔ No FAQPage block. Google only accepts it when the same questions and answers are printed on
 // the page, and no page prints them; the old one had drifted into contradicting the pages.
-const SJC_SCHEMAS = [organizationSchema, doneForYouSchema, revenueShareSchema, bookSchema];
+const SJC_SCHEMAS = [organizationSchema, doneForYouSchema];
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // ⚠️ SJC'S IDENTITY IS SCOPED TO SJC'S OWN DOMAIN.
