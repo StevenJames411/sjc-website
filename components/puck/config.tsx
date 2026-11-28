@@ -535,17 +535,18 @@ export const IMAGE_DEFAULTS = {
 // ⛔ AI IMPLEMENTATION IS NOT A SEVENTH SYSTEM. It is the glue under the six — the plumbing between
 // them. Never counted as one of them, never listed alongside them: it renders as its own wide row.
 // The nav and the home hero already run this order; this const was the one place that disagreed.
+// ⚠️ 2026-11-28: copy rewritten for the home service roll-up investor (GTM.md); order left as is.
 // ⭐ ORDER FOR COACHES, AUTHORS AND INFLUENCERS (Steven, 2026-10-04): the content engine is SECOND, right after the
 // website, because free social media is how this buyer gets attention; paid ads are LAST ("might die altogether").
 // This supersedes the customer-journey order described in the comment above. The nav, the home page and the number
 // on each system page were moved the same day; the strip below numbers by position.
 export const SIX_SYSTEMS = [
-  { slug: "/automated-organic-content-engine", name: "We Get You Seen Every Day", sub: "Automated Organic Content Engine", line: "One recording from you becomes clips on every platform, every day, each one sending people to the website you own." },
-  { slug: "/premium-smart-websites", name: "We Package What You Sell", sub: "Premium Smart Websites", line: "Your offer, your own book and podcast, on a website that tells your story and books the call." },
-  { slug: "/speed-to-lead", name: "We Turn Attention Into Appointments", sub: "Speed to Lead", line: "Every comment, message, call and form answered in seconds, day or night, by AI employees who book them on your calendar." },
-  { slug: "/crm-mastery", name: "We Sell Again to the People Who Already Know You", sub: "CRM Mastery", line: "Past customers and followers turned back into sales with offers that fit them." },
+  { slug: "/automated-organic-content-engine", name: "We Get You Seen Every Day", sub: "Automated Organic Content Engine", line: "The team's work on the job becomes content on every platform, every day, each piece sending people to the website the company owns." },
+  { slug: "/premium-smart-websites", name: "We Build The Website You Own", sub: "Premium Smart Websites", line: "The website under the new name, a page for every service and town, and booking right on the page." },
+  { slug: "/speed-to-lead", name: "We Answer Every Call And Book The Job", sub: "Speed to Lead", line: "Every call, text and form answered in seconds, day or night, by AI employees who book the job on your calendar." },
+  { slug: "/crm-mastery", name: "We Sell Again to the People Who Already Know You", sub: "CRM Mastery", line: "Past customers brought back with tune-ups, maintenance plans and the replacement before the old system fails." },
   { slug: "/automated-five-star-reviews", name: "We Build Your Five Star Reputation", sub: "Automated Five Star Reviews", line: "Every happy customer asked for a review, every time." },
-  { slug: "/booked-appointments", name: "Paid Ads When You're Ready", sub: "Paid Ads = Booked Appointments", line: "Once the free attention is converting, ads put more appointments on your calendar." },
+  { slug: "/booked-appointments", name: "Paid Ads When You're Ready", sub: "Paid Ads = Booked Appointments", line: "Once the other systems are running, ads put more jobs on your calendar." },
   { slug: "/ai-implementation", name: "AI Implementation", sub: "", line: "The layer that connects the other six systems so they get better every day." },
 ];
 
