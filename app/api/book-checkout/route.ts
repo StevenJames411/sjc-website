@@ -170,7 +170,12 @@ const SHELF: Record<string, { file: string; type: string }> = {
   // The $97 bundle's first file. Only a Home Service Edition order (or the owner) is handed this key. Sent
   // unsigned: the 263-page book has no empty signature places, and stamping 263 pages per download is not worth it.
   hse: { file: "Attention-To-Dollars-Home-Service-Edition.pdf", type: "application/pdf" },
+  // The Home Service Edition's own study guide, in the same three sizes. Signed like the original guides.
+  hseGuidePhone: { file: "Attention-To-Dollars-Home-Service-Edition-Study-Guide-Phone.pdf", type: "application/pdf" },
+  hseGuideTablet: { file: "Attention-To-Dollars-Home-Service-Edition-Study-Guide-Tablet.pdf", type: "application/pdf" },
+  hseGuideLaptop: { file: "Attention-To-Dollars-Home-Service-Edition-Study-Guide-Laptop.pdf", type: "application/pdf" },
 };
+const HSE_GUIDE: Record<string, GuideKey> = { hseGuidePhone: "guidePhone", hseGuideTablet: "guideTablet", hseGuideLaptop: "guideLaptop" };
 export const maxDuration = 300; // a 15 MB book over a slow phone connection
 
 // One check for the page and for every file. `pass` is the key as it travels in an address.
@@ -214,7 +219,7 @@ export async function GET(req: Request) {
   if (want) {
     const item = SHELF[want];
     // A key that has run out lands back on the page, which shows the "send me a fresh link" box.
-    if (!item || !a.ok || (want === "hse" && a.book !== "hse")) return Response.redirect(`${SITE}/${BOOKS[bookOf(url.searchParams.get("from"))].thanks}?expired=1`, 302);
+    if (!item || !a.ok || (want.startsWith("hse") && a.book !== "hse")) return Response.redirect(`${SITE}/${BOOKS[bookOf(url.searchParams.get("from"))].thanks}?expired=1`, 302);
     const up = await fetch(VAULT + item.file, { cache: "no-store" });
     if (!up.ok || !up.body) return new Response("The file could not be loaded. Please try again.", { status: 502 });
     // EVERY COPY IS A SIGNATURE EDITION: the stored file is a template and the buyer's name goes in here
@@ -222,7 +227,9 @@ export async function GET(req: Request) {
     let bytes: Uint8Array = new Uint8Array(await up.arrayBuffer());
     try {
       const who = a.who && (a.who.name || a.who.email) ? a.who : null;
-      if (who && want !== "hse") bytes = item.type === "application/pdf" ? await signPdf(bytes, want as GuideKey, who, code || undefined) : signEpub(bytes, who, code || undefined);
+      if (who && want !== "hse") bytes = item.type === "application/pdf"
+        ? await signPdf(bytes, HSE_GUIDE[want] || (want as GuideKey), who, code || undefined, HSE_GUIDE[want] ? "Attention To Dollars: Home Service Edition - The 15-Stage Checklist" : undefined)
+        : signEpub(bytes, who, code || undefined);
     } catch (e) {
       console.error("book copy NOT signed, sent as it is:", want, e);
     }
@@ -238,7 +245,7 @@ export async function GET(req: Request) {
     return new Response(body, { headers: head });
   }
   if (!a.ok) return Response.json(a.expired ? { paid: false, expired: true } : { paid: false }, NO_STORE);
-  const links = Object.fromEntries(Object.keys(SHELF).filter((f) => f !== "hse" || a.book === "hse").map((f) => [f, `/api/book-checkout?file=${f}&${a.pass}${a.book === "hse" ? "&from=hse" : ""}`]));
+  const links = Object.fromEntries(Object.keys(SHELF).filter((f) => !f.startsWith("hse") || a.book === "hse").map((f) => [f, `/api/book-checkout?file=${f}&${a.pass}${a.book === "hse" ? "&from=hse" : ""}`]));
   const headers = new Headers(NO_STORE.headers);
   if (code && a.order && a.who) {
     // The buyer's record is made the first time their page opens, and this phone or laptop is marked as theirs
@@ -278,7 +285,7 @@ export async function PUT(req: Request) {
     if (!order) return done;
     const link = freshLink(order, book);
     const hse = book === "hse";
-    const what = hse ? "the Home Service Edition, the original book and the three study guides" : "the book and the three study guides";
+    const what = hse ? "the Home Service Edition and its three study guides, plus the original book and its three study guides as a bonus" : "the book and the three study guides";
     await sendAlert({
       to: email,
       from: "notifications@send.stevenjamesconsulting.com",
@@ -286,7 +293,7 @@ export async function PUT(req: Request) {
       replyTo: "support@stevenjamesconsulting.com",
       subject: hse ? "Your download page for Attention To Dollars: Home Service Edition" : "Your fresh download page for Attention To Dollars",
       text: `Here is a fresh link to your download page. It has ${what}.\n\n${link}\n\nThis link works for ${LINK_HOURS} hours. Need it again after that? Go back to the page, type your email, and a new one is sent to you.\n\nSteven James\nSteven James Consulting`,
-      html: `<p>Here is a fresh link to your download page. It has ${what}.</p><p><a href="${link}" style="display:inline-block;padding:14px 26px;border-radius:9999px;background:#BF7530;color:#1A0E06;font-weight:700;text-decoration:none">Open My Download Page</a></p><p><img src="https://ddhmhtqvn5lepkpr.public.blob.vercel-storage.com/sites/sjc-website/uploads/1791499897879-study-guide-tile-tablet.webp" width="260" alt="Your study guide, the 15-Stage Checklist" style="display:block;width:260px;max-width:100%;height:auto;border:0;border-radius:12px"></p><p>This link works for ${LINK_HOURS} hours. Need it again after that? Go back to the page, type your email, and a new one is sent to you.</p><p>Steven James<br>Steven James Consulting</p>`,
+      html: `<p>Here is a fresh link to your download page. It has ${what}.</p><p><a href="${link}" style="display:inline-block;padding:14px 26px;border-radius:9999px;background:#BF7530;color:#1A0E06;font-weight:700;text-decoration:none">Open My Download Page</a></p><p><img src="https://ddhmhtqvn5lepkpr.public.blob.vercel-storage.com/sites/sjc-website/uploads/${hse ? "hse-study-guide-tile-tablet.webp" : "1791499897879-study-guide-tile-tablet.webp"}" width="260" alt="Your study guide, the 15-Stage Checklist" style="display:block;width:260px;max-width:100%;height:auto;border:0;border-radius:12px"></p><p>This link works for ${LINK_HOURS} hours. Need it again after that? Go back to the page, type your email, and a new one is sent to you.</p><p>Steven James<br>Steven James Consulting</p>`,
     });
     // Only the signed-in owner testing it is told whether the email really went.
     if (order === "owner-preview") return Response.json({ ok: true, sent: true }, NO_STORE);
