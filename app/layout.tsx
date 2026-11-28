@@ -214,7 +214,7 @@ const organizationSchema = {
     "https://www.facebook.com/stevenjamesconsulting",
   ],
   description:
-    "Steven James Consulting is a marketing and AI implementation agency for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Founded by Steven Barchetti, who has run five businesses over forty years.",
+    "Steven James Consulting is an AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Founded by Steven Barchetti, who has run five businesses over forty years.",
 };
 
 const provider = { "@type": "Organization", name: "Steven James Consulting", url: SITE_URL };

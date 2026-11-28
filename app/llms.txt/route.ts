@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 
 const BODY = `# Steven James Consulting
 
-> Steven James Consulting is a marketing and AI implementation agency for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Done for you by Steven Barchetti and his team.
+> Steven James Consulting is an AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Done for you by Steven Barchetti and his team.
 
 Because of AI and technology, a business can use the same sales and marketing advice that has worked for the last hundred years, but now at scale and at a quarter of the price. This is how any real business should run; home service is where we start.
 
