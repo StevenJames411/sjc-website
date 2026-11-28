@@ -21,7 +21,7 @@ export const SITE_NAME = "Steven James Consulting";
 export const SITE_DEFAULTS = {
   title: "Make The Company You Bought Tech-Enabled | Steven James Consulting",
   description:
-    "A marketing and AI implementation agency for investors who buy home service companies. We install the website, the marketing and the AI employees in every company you buy.",
+    "An AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company you buy.",
   ogTitle: "Steven James Consulting: Make The Company You Bought Tech-Enabled",
   ogDescription:
     "For investors buying HVAC, plumbing and home service companies. We install the systems that make every company you buy tech-enabled.",
