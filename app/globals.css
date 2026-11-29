@@ -2562,3 +2562,5 @@ html body [data-sjc-talkband] .sjc-tb-ring img, html body [data-sjc-talkband] .s
   height: auto !important; aspect-ratio: 10 / 9 !important; object-fit: cover !important; border-radius: 0 !important; margin: 0 !important;
 }
 @media (max-width: 767px) { html body [data-sjc-talkband] h2.sjc-tb-h { font-size: 28px !important; } html body [data-sjc-talkband] p.sjc-tb-p { font-size: 17px !important; } }
+/* "Talk to me now" sits in the TOP-right corner of the video (Steven 11-29: at the bottom it covered the captions). */
+html body .sjc-talknow { top: 4%; right: 3%; bottom: auto; }

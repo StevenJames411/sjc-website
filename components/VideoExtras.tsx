@@ -65,19 +65,10 @@ export default function VideoExtras() {
       // 3. talk to me now
       if (TALK_ON.has(name)) {
         const a = document.createElement("a");
-        // SHOWN FROM THE START (Steven 11-29: he never saw it, it only arrived at "Got a question?"). A tap pauses the
-        // video, scrolls to the talk band at the bottom of the page and answers the call there (TalkBand listens for
-        // sjc:talk-answer inside this same click, so the browser's microphone prompt is allowed). /contact is the
-        // fallback when no band is on the page.
-        a.href = "#talk";
-        a.addEventListener("click", (e) => {
-          const band = document.querySelector("[data-sjc-talkband]");
-          if (!band) { a.href = "/contact"; return; }
-          e.preventDefault();
-          v.pause();
-          band.scrollIntoView({ behavior: "smooth", block: "center" });
-          window.dispatchEvent(new CustomEvent("sjc:talk-answer"));
-        });
+        // SHOWN FROM THE START (Steven 11-29: he never saw it at the end). A tap goes to Talk To Us, the page built for
+        // the call (Steven 11-29: "take them to the Talk to Us page, because it's dedicated for that").
+        a.href = "/contact";
+        a.addEventListener("click", () => { try { v.pause(); } catch { /* leaving anyway */ } });
         a.className = "sjc-talknow";
         a.innerHTML = `<span class="sjc-talknow-face"><img src="${FACE}" alt=""></span>Talk to me now`;
         box.appendChild(a);
