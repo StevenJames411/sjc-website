@@ -1284,7 +1284,7 @@ export async function POST(req: NextRequest) {
   ${pdfFooterBlock}
 
   <div style="border-top:1px solid #e2e8f0;padding-top:20px;margin-top:32px;font-size:14px;color:#475569;line-height:1.7;">
-    <p style="margin:0 0 2px 0;"><strong style="color:#0f172a;font-size:15px;">Steven James</strong></p>
+    <p style="margin:0 0 2px 0;"><strong style="color:#0f172a;font-size:15px;">Steven</strong></p>
     <p style="margin:0 0 10px 0;">Steven James Consulting</p>
     <p style="margin:0;">
       Call direct: <a href="tel:${PHONE_TEL}" style="color:#1d4ed8;text-decoration:none;">${PHONE_DISPLAY}</a><br>
