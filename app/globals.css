@@ -2385,3 +2385,10 @@ img[src$="1787778083280-1.webp"] { aspect-ratio: 60.38 / 56; width: auto; }
 /* Half-width buttons (w-1/2, the system-page heroes) take the full width on a phone, so "Apply To Work With Us"
    sits on one line (Steven, 2026-11-28). */
 @media (max-width: 767px) { a.sjc-cta.w-1\/2 { width: 100%; max-width: 440px; } }
+
+/* /contact: while the twin's call card floats over the left column on a laptop, the page copy behind it steps
+   aside (it peeked out around the card). It comes back when the card closes. (Steven, 2026-11-28) */
+@media (min-width:1024px){
+  #scontact .lg\:order-1{transition:opacity .25s ease}
+  #scontact:has(.sjc-cc-float .sjc-call-card) .lg\:order-1{opacity:0;pointer-events:none}
+}
