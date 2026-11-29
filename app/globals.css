@@ -2487,3 +2487,26 @@ html body #scontact button.sjc-answer[class][data-phase="speaking"] svg { fill: 
 .sjc-callbooked .ok { color: #38d27a !important; }
 /* while a call is live the sample card steps aside (the real one appears) */
 #scontact[data-call="listening"] .sjc-callbooked, #scontact[data-call="speaking"] .sjc-callbooked, #scontact[data-call="connecting"] .sjc-callbooked { display: none; }
+
+/* THE PLAY BUTTON IS SOLID FROM THE START (Steven, 2026-11-29: "the static color blends in with me... the hover
+   color is much better"). Home ([data-sjc-vsl-play]) and the six system pages (.sjc-midplay) get the SAME button:
+   a solid copper fill, a cream triangle, a dark edge so it separates from his white shirt. Hover = brighter + bigger.
+   Rule: a hover/state is a SOLID accent fill, never a see-through tint (web-builds 2026-09-06). */
+html body [data-sjc-vsl-player] [data-sjc-vsl-play][data-sjc-vsl-play],
+html body button.sjc-midplay.sjc-midplay {
+  background: radial-gradient(circle at 50% 30%, #D58A42 0%, #B35F1D 70%, #8F4515 100%) !important;
+  border: 3px solid #F6BC76 !important; opacity: 1 !important;
+  box-shadow: 0 0 0 4px rgba(11,9,6,.55), 0 0 30px rgba(222,134,52,.6), 0 10px 24px rgba(0,0,0,.45) !important;
+}
+html body [data-sjc-vsl-player] [data-sjc-vsl-play][data-sjc-vsl-play] > div,
+html body button.sjc-midplay.sjc-midplay > div { border-left-color: #FFF3E3 !important; }
+@media (hover: hover) and (pointer: fine) {
+  html body [data-sjc-vsl-player]:hover [data-sjc-vsl-play][data-sjc-vsl-play],
+  html body button.sjc-midplay.sjc-midplay:hover,
+  html body [data-sjc-clip]:hover > button.sjc-midplay.sjc-midplay {
+    background: radial-gradient(circle at 50% 30%, #F0AF66 0%, #DE8634 65%, #B35F1D 100%) !important;
+    transform: translate(-50%, -50%) scale(1.14) !important;
+    box-shadow: 0 0 0 4px rgba(11,9,6,.55), 0 0 48px rgba(246,188,118,.9), 0 10px 24px rgba(0,0,0,.45) !important;
+  }
+  html body [data-sjc-clip], html body [data-sjc-clip] video { cursor: pointer; }
+}
