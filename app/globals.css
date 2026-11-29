@@ -2403,3 +2403,87 @@ img[src$="1787778083280-1.webp"] { aspect-ratio: 60.38 / 56; width: auto; }
 @media (prefers-reduced-motion: reduce) { .sjc-twin-stage::before { animation: none !important; } }
 /* /contact on a laptop: the call card sat almost against his picture; give it real air. */
 @media (min-width:1024px){ #scontact .sjc-cc-float { translate: -72px 0; } }
+
+/* THE HERO VIDEOS' EXTRAS (Steven, 2026-11-29; components/VideoExtras.tsx). */
+/* 1. The big play button in the middle, the same copper circle the home hero draws. Gone once it plays. */
+.sjc-midplay {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
+  width: 84px; height: 84px; border-radius: 999px; border: 3px solid #F6BC76; padding: 0; cursor: pointer;
+  background: rgba(11,9,6,.72); box-shadow: 0 0 28px rgba(222,134,52,.55);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.sjc-midplay:hover { transform: translate(-50%, -50%) scale(1.14); background: rgba(179,95,29,.9); box-shadow: 0 0 44px rgba(246,188,118,.85); }
+[data-sjc-playing] > .sjc-midplay { display: none; }
+@media (max-width: 767px) { .sjc-midplay { width: 72px; height: 72px; } }
+/* 2. Captions on the wide videos: big, white on a dark band, readable over his white shirt. */
+video::cue { color: #fff; background: rgba(0,0,0,.72); font-family: var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif; font-weight: 600; font-size: 1.05em; line-height: 1.35; }
+/* 3. "Talk to me now": fades in at "Got a question?" and stays. Bottom-right, above the native controls. */
+.sjc-talknow {
+  position: absolute; right: 4%; bottom: 17%; z-index: 4;
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 999px;
+  background: linear-gradient(180deg, #F6BC76, #DE8634); color: #1A0E06 !important; font-weight: 700; font-size: 16px;
+  text-decoration: none !important; box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 22px rgba(222,134,52,.45);
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .5s ease, transform .5s ease;
+}
+.sjc-talknow:hover { box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 34px rgba(246,188,118,.8); }
+[data-sjc-talk] > .sjc-talknow { opacity: 1; transform: none; pointer-events: auto; }
+.sjc-talknow-face { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; border: 2px solid #1A0E06; background: #1A0E06; flex: none; }
+.sjc-talknow-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transform: scale(1.5); transform-origin: 50% 6%; }
+/* Laptop first (Steven): on a phone the video plays full screen, so the button waits for the phone pass. */
+@media (max-width: 767px) { .sjc-talknow { display: none; } }
+
+/* ⭐ /contact: THE INCOMING CALL (Steven, 2026-11-29: "redo the orb the way you have it"; markup in lib/twinColSsr.ts).
+   The twin's column becomes one card: live dot, his face in a copper ring, name, one line, Answer, hint, the card a
+   call ends with. Selectors carry #scontact and repeated classes because the page's own sheet (injected later)
+   styles .sjc-twin-orb with !important. */
+#scontact div:has(> [data-sjc-orb-slot]) {
+  position: relative; max-width: 380px; margin: 0 auto; padding: 22px 26px 24px !important; text-align: center;
+  border-radius: 24px; border: 1px solid #5a3515;
+  background: radial-gradient(120% 70% at 50% 24%, #3a210d 0%, #140d07 62%) !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(222,134,52,.12);
+}
+#scontact [data-sjc-orb-slot][data-sjc-orb-slot] { display: flex; justify-content: center; padding: 0 0 18px !important; }
+.sjc-callstatus { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #e8ffe9;
+  background: rgba(56,210,122,.12); border: 1px solid rgba(56,210,122,.4); padding: 5px 13px; border-radius: 999px; }
+.sjc-callstatus i { width: 9px; height: 9px; border-radius: 50%; background: #38d27a; animation: sjclivedot 1.6s infinite; }
+@keyframes sjclivedot { 0% { box-shadow: 0 0 0 0 rgba(56,210,122,.7); } 70%, 100% { box-shadow: 0 0 0 10px rgba(56,210,122,0); } }
+/* his face: a circle with a copper ring and a ripple; the cutout is enlarged inside it so his head and shoulders fill it */
+#scontact [data-sjc-twin-col][data-sjc-twin-col] {
+  width: 250px !important; height: 250px; margin: 14px auto 18px; border-radius: 50%; overflow: hidden !important;
+  background: radial-gradient(circle at 50% 40%, #4a2a10 0%, #1a0e06 70%);
+  box-shadow: 0 0 0 5px #DE8634, 0 0 0 7px rgba(246,188,118,.5), 0 0 46px rgba(222,134,52,.5);
+  animation: sjcringripple 2.4s ease-in-out infinite;
+}
+@keyframes sjcringripple {
+  0%, 100% { box-shadow: 0 0 0 5px #DE8634, 0 0 0 7px rgba(246,188,118,.5), 0 0 0 14px rgba(222,134,52,.18), 0 0 46px rgba(222,134,52,.45); }
+  50% { box-shadow: 0 0 0 5px #DE8634, 0 0 0 7px rgba(246,188,118,.5), 0 0 0 22px rgba(222,134,52,.08), 0 0 60px rgba(222,134,52,.6); }
+}
+#scontact [data-sjc-twin-col] img[data-sjc-img="i1"][data-sjc-img] {
+  width: 160% !important; max-width: none !important; margin: -2% 0 0 -30% !important; border-radius: 0 !important; box-shadow: none !important;
+}
+#scontact .sjc-twin-stage .sjc-twin-video { transform: none !important; border-radius: 0 !important; }
+#scontact .sjc-twin-stage::before { display: none; }
+.sjc-callname { font-family: var(--font-playfair), "Playfair Display", Georgia, serif; font-size: 26px; color: #fff; margin: 0 0 4px; }
+.sjc-callsub { color: #e3d4c2 !important; font-size: 16px; margin: 0 0 16px !important; }
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class] {
+  width: 100%; height: auto; border-radius: 999px; padding: 15px 18px; gap: 10px;
+  background: linear-gradient(180deg, #F6BC76, #DE8634) !important; border: 0 !important; color: #1A0E06 !important;
+  font: 700 19px var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif;
+  box-shadow: 0 8px 30px rgba(222,134,52,.4) !important; animation: none !important; transition: transform .15s ease, box-shadow .2s ease;
+}
+html body #scontact button.sjc-answer[class]:hover { transform: translateY(-1px); box-shadow: 0 10px 36px rgba(246,188,118,.6) !important; }
+html body #scontact button.sjc-answer[class] svg { width: 22px; height: 22px; fill: #1A0E06 !important; stroke: none !important; color: #1A0E06 !important; }
+html body #scontact button.sjc-answer[class][data-phase="connecting"] svg { fill: none !important; stroke: #1A0E06 !important; stroke-width: 1.7; }
+html body #scontact button.sjc-answer[class][data-phase="listening"],
+html body #scontact button.sjc-answer[class][data-phase="speaking"] { background: linear-gradient(180deg, #e2665b, #b8342a) !important; color: #fff !important; }
+html body #scontact button.sjc-answer[class][data-phase="listening"] svg,
+html body #scontact button.sjc-answer[class][data-phase="speaking"] svg { fill: #fff !important; transform: rotate(135deg); }
+#scontact .sjc-callfoot .sjc-twin-tagline { margin: 10px 0 0 !important; font-size: 14px !important; white-space: normal !important; color: #cdbfae; }
+.sjc-callbooked { margin: 16px 0 0; text-align: left; background: #0e0a06; border: 1px solid #3a2614; border-radius: 14px; padding: 12px 14px; font-size: 13px; }
+.sjc-callbooked .t { color: #F6BC76; font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+.sjc-callbooked .l { display: flex; justify-content: space-between; gap: 12px; color: #cdbfae; padding: 2px 0; }
+.sjc-callbooked .l b { color: #fff; font-weight: 500; }
+.sjc-callbooked .ok { color: #38d27a !important; }
+/* while a call is live the sample card steps aside (the real one appears) */
+#scontact[data-call="listening"] .sjc-callbooked, #scontact[data-call="speaking"] .sjc-callbooked, #scontact[data-call="connecting"] .sjc-callbooked { display: none; }
