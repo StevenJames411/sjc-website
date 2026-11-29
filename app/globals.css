@@ -2377,3 +2377,7 @@ img[src$="1787778083280-1.webp"] { aspect-ratio: 60.38 / 56; width: auto; }
     box-shadow: 0 0 44px rgba(246,188,118,.85) !important;
   }
 }
+
+/* Decorative glows (absolute + blurred) never catch a tap. On a phone the section stacks and the top-right glow
+   sat over the system-page videos, so the play button could not be pressed (Steven, 2026-11-28). */
+.absolute[class*="blur-"], [data-sjc-ownbg].absolute { pointer-events: none; }
