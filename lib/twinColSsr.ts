@@ -54,6 +54,8 @@ export function prepTwinCol(html: string): string {
   let img = html.slice(imgStart, imgEnd).replace(/\s(?:srcset|sizes)="[^"]*"/g, "");
   img = /\ssrc="/.test(img) ? img.replace(/\ssrc="[^"]*"/, ` src="${POSTER}"`) : img.replace("<img", `<img src="${POSTER}"`);
   img = withStyle(img, "aspect-ratio:10/9;height:auto;object-fit:cover");
+  // his public name (Steven James, never his last name) — the saved design still carries the old alt text
+  img = /\salt="/.test(img) ? img.replace(/\salt="[^"]*"/, ' alt="Steven James"') : img.replace("<img", '<img alt="Steven James"');
   // FIRST PAINT, NOT 1.5-3s LATER (09-27 audit): the imported photo carried loading="lazy", so the
   // poster waited for layout and popped in under the orb. Eager + high priority, and a preload hint
   // so the fetch starts with the HTML instead of after it.
