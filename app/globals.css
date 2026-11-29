@@ -2402,4 +2402,4 @@ img[src$="1787778083280-1.webp"] { aspect-ratio: 60.38 / 56; width: auto; }
 @keyframes sjctwinidle { 0%, 100% { opacity: .35; transform: scale(.97); } 50% { opacity: .7; transform: scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { .sjc-twin-stage::before { animation: none !important; } }
 /* /contact on a laptop: the call card sat almost against his picture; give it real air. */
-@media (min-width:1024px){ #scontact .sjc-cc-float { margin-left: -84px; } }
+@media (min-width:1024px){ #scontact .sjc-cc-float { translate: -72px 0; } }
