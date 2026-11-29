@@ -2564,3 +2564,6 @@ html body [data-sjc-talkband] .sjc-tb-ring img, html body [data-sjc-talkband] .s
 @media (max-width: 767px) { html body [data-sjc-talkband] h2.sjc-tb-h { font-size: 28px !important; } html body [data-sjc-talkband] p.sjc-tb-p { font-size: 17px !important; } }
 /* "Talk to me now" sits in the TOP-right corner of the video (Steven 11-29: at the bottom it covered the captions). */
 html body .sjc-talknow { top: 4%; right: 3%; bottom: auto; }
+/* /contact: the call card sat almost on the footer (Steven 11-29: "add some padding to the bottom of the page"). */
+html body section#scontact { padding-bottom: 120px !important; }
+@media (max-width: 767px) { html body section#scontact { padding-bottom: 72px !important; } }
