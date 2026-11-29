@@ -14,11 +14,12 @@ const NAMES = new Set([
   "2026-11-28-home-hero", "2026-11-28-content-engine", "2026-11-28-websites", "2026-11-28-speed-to-lead",
   "2026-11-28-crm-mastery", "2026-11-28-five-star-reviews", "2026-11-28-paid-ads",
 ]);
-const TALK_ON = new Set([...NAMES].filter((n) => n !== "2026-11-28-home-hero"));
+// all seven, the home hero too (Steven 11-29: "add that to the home page video... it jumps them right over to the proper page")
+const TALK_ON = NAMES;
 const RE = /\/sites\/sjc-website\/video\/([a-z0-9-]+?)(?:-tall)?\.mp4$/;
 const FACE = "https://agent-sjc.onrender.com/sjc/roleplay/media/twin-cutout.webp";
 // He closes every system video with "Got a question? Tap and ask me." The button arrives on "Got a question".
-const TALK_LINE = /\bgot a\b|question\?|tap and ask|talk to me/i;
+const TALK_LINE = /\bgot a\b|question\?|tap and ask|talk to me|let's talk/i; // the home hero closes on "Let's talk."
 
 const PLAY_HTML =
   '<div style="width:0;height:0;border-top:16px solid transparent;border-bottom:16px solid transparent;border-left:26px solid #DE8634;margin-left:7px"></div>';
