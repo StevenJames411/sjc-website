@@ -65,10 +65,23 @@ export default function VideoExtras() {
       // 3. talk to me now
       if (TALK_ON.has(name)) {
         const a = document.createElement("a");
-        a.href = "/contact";
+        // SHOWN FROM THE START (Steven 11-29: he never saw it, it only arrived at "Got a question?"). A tap pauses the
+        // video, scrolls to the talk band at the bottom of the page and answers the call there (TalkBand listens for
+        // sjc:talk-answer inside this same click, so the browser's microphone prompt is allowed). /contact is the
+        // fallback when no band is on the page.
+        a.href = "#talk";
+        a.addEventListener("click", (e) => {
+          const band = document.querySelector("[data-sjc-talkband]");
+          if (!band) { a.href = "/contact"; return; }
+          e.preventDefault();
+          v.pause();
+          band.scrollIntoView({ behavior: "smooth", block: "center" });
+          window.dispatchEvent(new CustomEvent("sjc:talk-answer"));
+        });
         a.className = "sjc-talknow";
         a.innerHTML = `<span class="sjc-talknow-face"><img src="${FACE}" alt=""></span>Talk to me now`;
         box.appendChild(a);
+        box.setAttribute("data-sjc-talk", "");
         let at = -1;
         const findLine = () => {
           const cues = v.textTracks[0]?.cues;
@@ -81,7 +94,8 @@ export default function VideoExtras() {
         };
         const tick = () => {
           if (at < 0) findLine();
-          box.toggleAttribute("data-sjc-talk", at >= 0 && v.currentTime >= at);
+          // from "Got a question?" on, the button glows brighter (it is on screen the whole time)
+          box.toggleAttribute("data-sjc-talk-line", at >= 0 && v.currentTime >= at);
         };
         v.addEventListener("timeupdate", tick);
         v.addEventListener("ended", () => box.setAttribute("data-sjc-talk", ""));
