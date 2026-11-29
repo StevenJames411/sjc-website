@@ -139,11 +139,11 @@ function Band() {
       <div className="sjc-tb-card">
         <span className="sjc-callstatus"><i></i>Steven is available</span>
         <div className="sjc-tb-ring">
-          <img src={poster} alt="Steven Barchetti" />
+          <img src={poster} alt="Steven James" />
           <video className={phase === "listening" ? "on" : ""} muted loop playsInline autoPlay preload="auto" poster={poster} src={MEDIA + "listening-cutout" + ext.current} />
           <video className={phase === "speaking" ? "on" : ""} muted loop playsInline autoPlay preload="auto" poster={poster} src={MEDIA + "talking-cutout" + ext.current} />
         </div>
-        <div className="sjc-callname">Steven Barchetti</div>
+        <div className="sjc-callname">Steven James</div>
         <button type="button" className="sjc-tb-answer" data-phase={phase} onClick={relay.toggle} aria-label={phase === "idle" ? "Answer: talk to Steven" : "Hang up"}>
           {PHONE_ICON}<span>{LABEL[phase]}</span>
         </button>

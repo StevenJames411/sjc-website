@@ -23,7 +23,7 @@ const SLOT =
 
 const FOOT =
   '<div class="sjc-callfoot" data-sjc-callfoot="">' +
-  '<div class="sjc-callname">Steven Barchetti</div>' +
+  '<div class="sjc-callname">Steven James</div>' +
   '<p class="sjc-callsub">Ask me what I&rsquo;d fix first in your company.</p>' +
   `<button type="button" class="sjc-twin-orb sjc-answer" data-sjc-orb-ssr="" aria-label="Answer: talk to Steven">${PHONE_SVG}<span>Answer</span></button>` +
   '<div class="sjc-twin-tagline">Talk out loud, like a phone call. Book 15 minutes when you&rsquo;re ready.</div>' +

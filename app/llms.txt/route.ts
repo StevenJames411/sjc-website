@@ -21,11 +21,11 @@ export const dynamic = "force-dynamic";
 
 const BODY = `# Steven James Consulting
 
-> Steven James Consulting is an AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Done for you by Steven Barchetti and his team.
+> Steven James Consulting is an AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Done for you by Steven James and his team.
 
 Because of AI and technology, a business can use the same sales and marketing advice that has worked for the last hundred years, but now at scale and at a quarter of the price. This is how any real business should run; home service is where we start.
 
-Thousands of home service owners who ran their companies for thirty or forty years are retiring, and most of their kids don't want the business. Investors are buying these mom-and-pop HVAC, plumbing and home service companies one to five at a time, stitching them together and selling to private equity. What those companies are missing is systems: the old owner was the system. The difference between a small company and a big one is systems and processes, and that is what we install, with AI as the layer that connects them. Six business systems run as one Revenue Engine (Six Business Systems = One Revenue Engine), built in fifteen stages, with AI employees running beside the team the investor already has. Steven Barchetti has run five businesses over forty years (a restaurant, mortgage, roofing, trucking and now technology) and built the systems in every one.
+Thousands of home service owners who ran their companies for thirty or forty years are retiring, and most of their kids don't want the business. Investors are buying these mom-and-pop HVAC, plumbing and home service companies one to five at a time, stitching them together and selling to private equity. What those companies are missing is systems: the old owner was the system. The difference between a small company and a big one is systems and processes, and that is what we install, with AI as the layer that connects them. Six business systems run as one Revenue Engine (Six Business Systems = One Revenue Engine), built in fifteen stages, with AI employees running beside the team the investor already has. Steven James has run five businesses over forty years (a restaurant, mortgage, roofing, trucking and now technology) and built the systems in every one.
 
 ## Who it is for
 - [Home Service Acquisitions](https://stevenjamesconsulting.com/home-service-acquisitions): investors buying one to five HVAC, plumbing and home service companies who want every one of them tech-enabled.
@@ -50,14 +50,14 @@ Thousands of home service owners who ran their companies for thirty or forty yea
 - [Done For You](https://stevenjamesconsulting.com/done-for-you): the fifteen-stage system my team installs, stage by stage.
 - [Funnel Hack Live](https://stevenjamesconsulting.com/funnel-hack-live): live every weekday, taking apart home service companies and showing what a new owner should fix first.
 - [Podcast](https://stevenjamesconsulting.com/podcast): conversations with operators who built and sold home service companies, and the investors buying them.
-- [About](https://stevenjamesconsulting.com/about): Steven Barchetti, forty years and five businesses.
+- [About](https://stevenjamesconsulting.com/about): Steven James, forty years and five businesses.
 - [Portfolio](https://stevenjamesconsulting.com/portfolio): live websites we built.
 
 ## What it costs
 - A build fee for each company and a monthly management fee, priced against the hire you would make next. The price is set on a discovery call.
 
-## About Steven Barchetti
-Steven Barchetti has owned and run five businesses over forty years (restaurant, mortgage, roofing, trucking, and now technology) and was the person responsible for the systems in every one. Steven James Consulting is a team, with Steven personally on every account.
+## About Steven James
+Steven James has owned and run five businesses over forty years (restaurant, mortgage, roofing, trucking, and now technology) and was the person responsible for the systems in every one. Steven James Consulting is a team, with Steven personally on every account.
 
 ## Contact
 - Website: https://stevenjamesconsulting.com

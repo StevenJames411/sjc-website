@@ -8,14 +8,14 @@ export const SHOW = {
   // book's title: "the Attention To Dollars book is just one of the things that I'm known for." The name is also
   // drawn on the cover picture, with the SJC emblem.
   title: "Steven James Consulting Podcast",
-  author: "Steven Barchetti",
+  author: "Steven James",
   // Spotify and Apple send their "is this your show" email to this address.
   email: "support@stevenjamesconsulting.com",
   site: "https://stevenjamesconsulting.com/podcast",
   feed: "https://stevenjamesconsulting.com/podcast.xml",
   cover: "https://ddhmhtqvn5lepkpr.public.blob.vercel-storage.com/podcast/steven-james-consulting-podcast-cover-3000.jpg",
   description:
-    "How real businesses are run, from home service operators and investors. Long conversations about the technology, systems and processes behind companies that grow, hosted by Steven Barchetti of Steven James Consulting, an AI implementation company.",
+    "How real businesses are run, from home service operators and investors. Long conversations about the technology, systems and processes behind companies that grow, hosted by Steven James of Steven James Consulting, an AI implementation company.",
 };
 
 export type Episode = { slug: string; title: string; date: string; seconds: number; bytes: number; description: string };

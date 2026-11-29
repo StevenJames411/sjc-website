@@ -198,7 +198,7 @@ export const metadata: Metadata = {
 // and none of it was reaching Google anyway, because the host test below had stopped matching.
 // The numbers here are the public ones in ~/SJC/CEO/GTM.md; change them there first.
 const SITE_URL = "https://stevenjamesconsulting.com";
-const steven = { "@type": "Person", name: "Steven Barchetti", url: `${SITE_URL}/about` };
+const steven = { "@type": "Person", name: "Steven James", url: `${SITE_URL}/about` };
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -217,7 +217,7 @@ const organizationSchema = {
     "https://www.facebook.com/stevenjamesconsulting",
   ],
   description:
-    "Steven James Consulting is an AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Founded by Steven Barchetti, who has run five businesses over forty years.",
+    "Steven James Consulting is an AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Founded by Steven James, who has run five businesses over forty years.",
 };
 
 const provider = { "@type": "Organization", name: "Steven James Consulting", url: SITE_URL };

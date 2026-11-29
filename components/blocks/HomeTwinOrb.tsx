@@ -390,7 +390,7 @@ export default function HomeTwinOrb() {
         data-state={phase}
         style={{ position: "absolute", left: box.left, top: box.top, width: box.width, height: box.height, zIndex: 2 }}
       >
-        <img className="sjc-twin-video" src={poster} alt="Steven Barchetti" style={{ opacity: posterVisible ? 1 : 0 }} />
+        <img className="sjc-twin-video" src={poster} alt="Steven James" style={{ opacity: posterVisible ? 1 : 0 }} />
         <video
           className="sjc-twin-video"
           style={{ opacity: !posterVisible && phase === "listening" ? 1 : 0 }}
