@@ -2567,3 +2567,12 @@ html body .sjc-talknow { top: 4%; right: 3%; bottom: auto; }
 /* /contact: the call card sat almost on the footer (Steven 11-29: "add some padding to the bottom of the page"). */
 html body section#scontact { padding-bottom: 120px !important; }
 @media (max-width: 767px) { html body section#scontact { padding-bottom: 72px !important; } }
+/* HANG UP IS RED (Steven 11-29: "people understand red means stop"). Same weight as the gold rule above so it wins. */
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="listening"],
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="speaking"] {
+  background: linear-gradient(180deg, #ef5350, #c62828) !important; color: #fff !important;
+  box-shadow: 0 8px 30px rgba(198,40,40,.45) !important; outline: none !important;
+}
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="listening"] svg,
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="speaking"] svg { fill: #fff !important; color: #fff !important; }
+html body button.sjc-tb-answer[data-phase="listening"], html body button.sjc-tb-answer[data-phase="speaking"] { background: linear-gradient(180deg, #ef5350, #c62828) !important; box-shadow: 0 8px 30px rgba(198,40,40,.45); }

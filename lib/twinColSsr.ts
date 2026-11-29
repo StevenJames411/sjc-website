@@ -25,7 +25,7 @@ const FOOT =
   '<div class="sjc-callfoot" data-sjc-callfoot="">' +
   '<div class="sjc-callname">Steven James</div>' +
   '<p class="sjc-callsub">Ask me what I&rsquo;d fix first in your company.</p>' +
-  `<button type="button" class="sjc-twin-orb sjc-answer" data-sjc-orb-ssr="" aria-label="Answer: talk to Steven">${PHONE_SVG}<span>Answer</span></button>` +
+  `<button type="button" class="sjc-twin-orb sjc-answer" data-sjc-orb-ssr="" aria-label="Click to talk to Steven">${PHONE_SVG}<span>Click to Talk</span></button>` +
   '<div class="sjc-twin-tagline">Talk out loud, like a phone call. Book 15 minutes when you&rsquo;re ready.</div>' +
   '<div class="sjc-callbooked"><div class="t">What a call ends with</div>' +
   '<div class="l"><span>Booked</span><b>Your pick, on Steven&rsquo;s calendar</b></div>' +

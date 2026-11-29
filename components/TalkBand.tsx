@@ -17,7 +17,7 @@ const PHONE_ICON =
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" /></svg>;
 
 type Phase = "idle" | "connecting" | "listening" | "speaking";
-const LABEL: Record<Phase, string> = { idle: "Answer", connecting: "Connecting…", listening: "Hang up", speaking: "Hang up" };
+const LABEL: Record<Phase, string> = { idle: "Click to Talk", connecting: "Connecting…", listening: "Hang up", speaking: "Hang up" };
 const HINT: Record<Phase, string> = {
   idle: "Talk out loud, like a phone call. Book 15 minutes when you’re ready.",
   connecting: "Connecting you to Steven…",
@@ -144,7 +144,7 @@ function Band() {
           <video className={phase === "speaking" ? "on" : ""} muted loop playsInline autoPlay preload="auto" poster={poster} src={MEDIA + "talking-cutout" + ext.current} />
         </div>
         <div className="sjc-callname">Steven James</div>
-        <button type="button" className="sjc-tb-answer" data-phase={phase} onClick={relay.toggle} aria-label={phase === "idle" ? "Answer: talk to Steven" : "Hang up"}>
+        <button type="button" className="sjc-tb-answer" data-phase={phase} onClick={relay.toggle} aria-label={phase === "idle" ? "Click to talk to Steven" : "Hang up"}>
           {PHONE_ICON}<span>{LABEL[phase]}</span>
         </button>
         <div className="sjc-tb-hint">{hint}</div>
