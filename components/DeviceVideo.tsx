@@ -2,8 +2,8 @@
 import { useEffect } from "react";
 
 // Serve the video that fits the device (Steven, 2026-11-28): on a phone, the home hero and the six system videos
-// play their tall version (the same speaker crop as the social clips, captions on, about 3:4 so it fits the screen
-// whole); on a computer they keep the wide 16:9. A wide file <name>.mp4 has its phone twin at <name>-tall.mp4 and
+// play their tall version (the same speaker crop as the social clips, captions on, a true 9:16 that fills the phone
+// ; on a computer they keep the wide 16:9. A wide file <name>.mp4 has its phone twin at <name>-tall.mp4 and
 // <name>-tall-poster.jpg on the same Blob path. Only the names listed here have a twin.
 const TALL = new Set([
   "2026-11-28-home-hero", "2026-11-28-content-engine", "2026-11-28-websites", "2026-11-28-speed-to-lead",
@@ -28,7 +28,7 @@ export default function DeviceVideo() {
         v.setAttribute("src", src);
         if (poster) v.setAttribute("poster", poster);
         const box = v.parentElement;
-        if (box && getComputedStyle(box).aspectRatio !== "auto") box.style.aspectRatio = mq.matches ? "3 / 4" : "16 / 9";
+        if (box && getComputedStyle(box).aspectRatio !== "auto") box.style.aspectRatio = mq.matches ? "9 / 16" : "16 / 9";
         v.load();
       });
     };
