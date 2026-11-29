@@ -2515,53 +2515,6 @@ html body button.sjc-midplay.sjc-midplay > div { border-left-color: #FFF3E3 !imp
 [data-sjc-talk-line] > .sjc-talknow { animation: sjctalkpulse 1.4s ease-in-out infinite; }
 @keyframes sjctalkpulse { 0%,100% { box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 18px rgba(222,134,52,.45); } 50% { box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 40px rgba(246,188,118,.95); } }
 
-/* ⭐ THE TALK BAND (Steven 11-29, mockup C; components/TalkBand.tsx): above the footer on the six system pages. */
-[data-sjc-talkband] {
-  background: linear-gradient(180deg, #140d07, #1f1209); border-top: 1px solid #5a3515; border-bottom: 1px solid #5a3515;
-  padding: 64px 16px; scroll-margin-top: 110px;
-}
-.sjc-tb-wrap { max-width: 1104px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center; }
-.sjc-tb-copy { flex: 1 1 420px; min-width: 0; }
-.sjc-tb-pill { color: #F6BC76 !important; font-weight: 700; letter-spacing: .14em; font-size: 14px; margin: 0 0 10px; }
-.sjc-tb-h { color: #fff !important; font-weight: 700; font-size: 40px; line-height: 1.15; margin: 0 0 16px; text-wrap: balance; }
-.sjc-tb-p { color: #e3d4c2 !important; font-size: 19px; line-height: 1.6; margin: 0; max-width: 560px; }
-.sjc-tb-card {
-  flex: 0 1 360px; text-align: center; border-radius: 24px; border: 1px solid #5a3515; padding: 22px 24px 24px;
-  background: radial-gradient(120% 70% at 50% 24%, #3a210d 0%, #140d07 62%);
-  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(222,134,52,.12);
-}
-.sjc-tb-ring {
-  position: relative; width: 220px; height: 220px; margin: 18px auto 16px; border-radius: 50%; overflow: hidden;
-  background: radial-gradient(circle at 50% 40%, #4a2a10 0%, #1a0e06 70%); animation: sjcringripple 2.4s ease-in-out infinite;
-}
-.sjc-tb-ring img, .sjc-tb-ring video {
-  position: absolute; top: -2%; left: -30%; width: 160%; max-width: none; aspect-ratio: 10 / 9; height: auto; object-fit: cover;
-}
-.sjc-tb-ring video { opacity: 0; transition: opacity .4s ease; }
-.sjc-tb-ring video.on { opacity: 1; }
-.sjc-tb-ring:has(video.on) img { opacity: 0; }
-.sjc-tb-card .sjc-callname { margin-bottom: 14px; }
-html body button.sjc-tb-answer {
-  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0 !important; border-radius: 999px;
-  padding: 15px 18px; cursor: pointer; font: 700 19px var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif;
-  background: linear-gradient(180deg, #F6BC76, #DE8634) !important; color: #1A0E06 !important;
-  box-shadow: 0 8px 30px rgba(222,134,52,.4); transition: transform .15s ease, box-shadow .2s ease;
-}
-html body button.sjc-tb-answer:hover { transform: translateY(-1px); box-shadow: 0 10px 36px rgba(246,188,118,.6); }
-html body button.sjc-tb-answer svg { width: 22px; height: 22px; fill: currentColor; }
-html body button.sjc-tb-answer[data-phase="listening"], html body button.sjc-tb-answer[data-phase="speaking"] { background: linear-gradient(180deg, #e2665b, #b8342a) !important; color: #fff !important; }
-html body button.sjc-tb-answer[data-phase="listening"] svg, html body button.sjc-tb-answer[data-phase="speaking"] svg { transform: rotate(135deg); }
-.sjc-tb-hint { color: #cdbfae; font-size: 14px; margin-top: 10px; line-height: 1.45; }
-@media (max-width: 767px) { [data-sjc-talkband] { padding: 44px 16px; } .sjc-tb-h { font-size: 28px; } .sjc-tb-p { font-size: 17px; } .sjc-tb-copy { text-align: center; } .sjc-tb-p { margin: 0 auto; } }
-/* the page sheets size h2/p/img with !important; the band's own sizes must win */
-html body [data-sjc-talkband] h2.sjc-tb-h { font-size: 40px !important; line-height: 1.15 !important; margin: 0 0 16px !important; font-weight: 700 !important; }
-html body [data-sjc-talkband] p.sjc-tb-p { font-size: 19px !important; line-height: 1.6 !important; }
-html body [data-sjc-talkband] p.sjc-tb-pill { font-size: 14px !important; margin: 0 0 10px !important; }
-html body [data-sjc-talkband] .sjc-tb-ring img, html body [data-sjc-talkband] .sjc-tb-ring video {
-  position: absolute !important; top: -2% !important; left: -30% !important; width: 160% !important; max-width: none !important;
-  height: auto !important; aspect-ratio: 10 / 9 !important; object-fit: cover !important; border-radius: 0 !important; margin: 0 !important;
-}
-@media (max-width: 767px) { html body [data-sjc-talkband] h2.sjc-tb-h { font-size: 28px !important; } html body [data-sjc-talkband] p.sjc-tb-p { font-size: 17px !important; } }
 /* "Talk to me now" sits in the TOP-right corner of the video (Steven 11-29: at the bottom it covered the captions). */
 html body .sjc-talknow { top: 4%; right: 3%; bottom: auto; }
 /* /contact: the call card sat almost on the footer (Steven 11-29: "add some padding to the bottom of the page"). */
@@ -2575,4 +2528,3 @@ html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[cla
 }
 html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="listening"] svg,
 html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="speaking"] svg { fill: #fff !important; color: #fff !important; }
-html body button.sjc-tb-answer[data-phase="listening"], html body button.sjc-tb-answer[data-phase="speaking"] { background: linear-gradient(180deg, #ef5350, #c62828) !important; box-shadow: 0 8px 30px rgba(198,40,40,.45); }

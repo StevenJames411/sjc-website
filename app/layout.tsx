@@ -4,7 +4,6 @@ import "./globals.css";
 import EditLink from "@/components/edit/EditLink";
 import DeviceVideo from "@/components/DeviceVideo";
 import VideoExtras from "@/components/VideoExtras";
-import TalkBand from "@/components/TalkBand";
 import BrandStyle from "@/components/BrandStyle";
 import { readBrand } from "@/lib/brand";
 import { SITE_DEFAULTS, SITE_NAME } from "@/lib/pageMeta";
@@ -283,7 +282,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <EditLink />
         <DeviceVideo />
         <VideoExtras />
-        <TalkBand />
         {/* The floating orb (09-10 → 09-12) is gone: Steven IS the orb, in the hero of every page
             (components/blocks/TalkingHero.tsx). The thread engine it used lives on in lib/useAgentThread. */}
       </body>
