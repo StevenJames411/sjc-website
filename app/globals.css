@@ -2392,3 +2392,14 @@ img[src$="1787778083280-1.webp"] { aspect-ratio: 60.38 / 56; width: auto; }
   #scontact .lg\:order-1{transition:opacity .25s ease}
   #scontact:has(.sjc-cc-float .sjc-call-card) .lg\:order-1{opacity:0;pointer-events:none}
 }
+
+/* Steven glows like the orb while he waits (2026-11-28): the halo behind the cutout was dark until a call
+   started; idle now breathes copper at the orb's pace, then turns gold (speaking) / green (listening) as before. */
+.sjc-twin-stage:not([data-state="speaking"]):not([data-state="thinking"]):not([data-state="listening"])::before {
+  opacity: .6; animation: sjctwinidle 2.6s ease-in-out infinite;
+  background: radial-gradient(ellipse at 50% 55%, rgba(222,134,52,.85) 0%, rgba(222,134,52,.35) 42%, rgba(222,134,52,0) 70%);
+}
+@keyframes sjctwinidle { 0%, 100% { opacity: .35; transform: scale(.97); } 50% { opacity: .7; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .sjc-twin-stage::before { animation: none !important; } }
+/* /contact on a laptop: the call card sat almost against his picture; give it real air. */
+@media (min-width:1024px){ #scontact .sjc-cc-float { margin-left: -84px; } }
