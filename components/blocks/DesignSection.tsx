@@ -1100,7 +1100,7 @@ export default function DesignSection(props: DesignSectionProps) {
     decls
   );
   // The talking twin's hero is built finished on the server — lib/twinColSsr (Steven's Loom, 09-27).
-  const marked = prepTwinCol(band ? markBandRoot(filled) : filled);
+  const marked = keepHyphenWordsWhole(prepTwinCol(band ? markBandRoot(filled) : filled));
   // The scope class rides on the block so the design styles identically in the builder canvas,
   // in preview and on the live page — see lib/designShared.
   const swapForm = !!hasForm && useRealForm !== false;
@@ -1265,5 +1265,16 @@ export default function DesignSection(props: DesignSectionProps) {
         />
       ) : null}
     </div>
+  );
+}
+
+
+// "TECH-ENABLED" NEVER BREAKS AT ITS HYPHEN (Steven, 2026-11-29, the home headline on his phone read "Tech-" / "Enabled").
+// In TEXT only (never inside a tag or attribute), the whole word is wrapped so the browser moves it to its own line
+// at full size instead of splitting it.
+const WHOLE_WORDS = /\bTech-Enabled\b/gi;
+function keepHyphenWordsWhole(html: string): string {
+  return html.replace(/>([^<]+)</g, (m, txt: string) =>
+    /\bTech-Enabled\b/i.test(txt) ? ">" + txt.replace(WHOLE_WORDS, (w) => `<span style="white-space:nowrap">${w}</span>`) + "<" : m
   );
 }
