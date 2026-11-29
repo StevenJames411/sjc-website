@@ -13,7 +13,7 @@ const POSTER = "https://agent-sjc.onrender.com/sjc/roleplay/media/twin-cutout.we
 
 // THE INCOMING CALL (Steven, 2026-11-29: the orb + tagline were "uninspiring", and the idle icon read as a muted
 // speaker). The column is now one card: a live dot ("Steven is available"), his face in a copper ring (the films
-// still play over it), his name, one line, a big Answer button, the hint line, and the card a real call ends with.
+// still play over it), his name, one line, a big Click to Talk button and the hint line. (The "what a call ends with" box came off 11-29: "Nobody gives a shit, they just want to talk to me.")
 // The Answer button IS the old orb (same data-sjc-orb-ssr hook), so HomeTwinOrb wires it exactly as before.
 export const PHONE_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
@@ -27,11 +27,7 @@ const FOOT =
   '<p class="sjc-callsub">Ask me what I&rsquo;d fix first in your company.</p>' +
   `<button type="button" class="sjc-twin-orb sjc-answer" data-sjc-orb-ssr="" aria-label="Click to talk to Steven">${PHONE_SVG}<span>Click to Talk</span></button>` +
   '<div class="sjc-twin-tagline">Talk out loud, like a phone call. Book 15 minutes when you&rsquo;re ready.</div>' +
-  '<div class="sjc-callbooked"><div class="t">What a call ends with</div>' +
-  '<div class="l"><span>Booked</span><b>Your pick, on Steven&rsquo;s calendar</b></div>' +
-  '<div class="l"><span>Text sent</span><b class="ok">&#10003;</b></div>' +
-  '<div class="l"><span>Email sent</span><b class="ok">&#10003;</b></div></div>' +
-  '</div>';
+'</div>';
 
 function withStyle(tag: string, css: string): string {
   if (/\sstyle="/.test(tag)) return tag.replace(/\sstyle="([^"]*)"/, (_m, s: string) => ` style="${s}${s && !s.trim().endsWith(";") ? ";" : ""}${css}"`);
