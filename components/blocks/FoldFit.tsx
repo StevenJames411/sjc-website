@@ -153,6 +153,8 @@ export default function FoldFit() {
     document.addEventListener("touchend", touched, { capture: true, passive: true });
     const clickPlay = (e: MouseEvent) => {
       if (Date.now() - lastTouch < 1000 || window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+      // A link or button sitting on the video (the "Talk to me now" button) keeps its own click (Steven 11-30: it never left the page).
+      if ((e.target as HTMLElement | null)?.closest?.("a, button:not([data-sjc-vsl-play])")) return;
       const box =(e.target as HTMLElement | null)?.closest?.("[data-sjc-vsl-player]");
       const v = box?.querySelector("video");
       if (!v) return;

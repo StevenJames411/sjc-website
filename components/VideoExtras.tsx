@@ -39,13 +39,19 @@ export default function VideoExtras() {
       if (getComputedStyle(box).position === "static") box.style.position = "relative";
 
       // 2. captions
-      if (!v.querySelector("track")) {
-        const t = document.createElement("track");
-        t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.default = true;
-        t.src = `/captions/${name}.vtt`;
-        v.appendChild(t);
-      }
-      const setMode = () => { const tt = v.textTracks[0]; if (tt) tt.mode = phone.matches ? "hidden" : "showing"; };
+      // ⚠️ PHONES GET NO TRACK AT ALL (Steven 11-30: captions showed twice on the phone). The tall files have captions
+      // burned in, and the phone's own full-screen player shows any track it finds, whatever its mode says.
+      const setMode = () => {
+        const has = v.querySelector("track");
+        if (phone.matches) { has?.remove(); return; }
+        if (!has) {
+          const t = document.createElement("track");
+          t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.default = true;
+          t.src = `/captions/${name}.vtt`;
+          v.appendChild(t);
+        }
+        const tt = v.textTracks[0]; if (tt) tt.mode = "showing";
+      };
       setMode();
       v.addEventListener("loadedmetadata", setMode);
       phone.addEventListener("change", setMode);
