@@ -100,7 +100,14 @@ function micWasDenied(err: string): boolean {
   return s.includes("permission") || s.includes("denied") || s.includes("allow") || s.includes("microphone");
 }
 
-type Box = { left: number; top: number; width: number; height: number; orbTop: number; orbLeft: number };
+// WHERE THE LAPTOP CALL CARD MOUNTS (2026-11-30, Steven: "the conversation cards are not coming up"). /contact's twin
+// column became a round photo with overflow:hidden (11-29), which clipped the card that sits LEFT of it to nothing.
+// When the column clips, the card mounts on its parent instead (same spot on screen, offset by hostDx/hostDy).
+function deskHost(col: Element): Element {
+  return getComputedStyle(col).overflow === "visible" ? col : (col.parentElement || col);
+}
+
+type Box = { left: number; top: number; width: number; height: number; orbTop: number; orbLeft: number; hostDx: number; hostDy: number };
 
 export default function HomeTwinOrb() {
   const relay = useTwilioRelay();
@@ -146,6 +153,8 @@ export default function HomeTwinOrb() {
         height: imgRect.height,
         orbTop: (orbRect ? orbRect.top : imgRect.top - ORB_SIZE - ORB_GAP) - colRect.top,
         orbLeft: imgRect.left - colRect.left + imgRect.width / 2,
+        hostDx: colRect.left - deskHost(container!).getBoundingClientRect().left,
+        hostDy: colRect.top - deskHost(container!).getBoundingClientRect().top,
       });
     }
     // THE ORB TAKES REAL SPACE (09-26): pinned over the old photo it floated into the section top on
@@ -410,13 +419,14 @@ export default function HomeTwinOrb() {
       )}
       {/* LAPTOP: absolute against the twin column, left of the photo, top-aligned with it — never in
           flow, so the hero's height (and everything below it) never moves while a card is showing. */}
-      {isLaptop && (
+      {isLaptop && createPortal(
         <div
           className="sjc-cc-desk"
-          style={{ position: "absolute", top: box.orbTop, left: box.left - CARD_FLOAT_GAP - CARD_FLOAT_WIDTH, width: CARD_FLOAT_WIDTH, zIndex: 6 }}
+          style={{ position: "absolute", top: box.orbTop + box.hostDy, left: box.left + box.hostDx - CARD_FLOAT_GAP - CARD_FLOAT_WIDTH, width: CARD_FLOAT_WIDTH, zIndex: 6 }}
         >
           <CallCard card={activeCard} onTap={tapCard} status={tapStatus} variant="float" />
-        </div>
+        </div>,
+        deskHost(container)
       )}
     </>,
     container
