@@ -2371,6 +2371,9 @@ img[src$="1787778083280-1.webp"] { aspect-ratio: 60.38 / 56; width: auto; }
   [data-sjc-vsl-player] { transition: box-shadow .2s ease; }
   [data-sjc-vsl-player] [data-sjc-vsl-play] { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
   [data-sjc-vsl-player]:hover { box-shadow: 0 0 44px rgba(224,138,46,.5), 0 20px 50px rgba(0,0,0,.55) !important; }
+  /* Steven 12-04: the six system pages' videos (data-sjc-clip frames) glow on hover exactly like the home page. */
+  [data-sjc-clip] { cursor: pointer; transition: box-shadow .2s ease; }
+  [data-sjc-clip]:hover { box-shadow: 0 0 44px rgba(224,138,46,.5), 0 20px 50px rgba(0,0,0,.55) !important; }
   [data-sjc-vsl-player]:hover [data-sjc-vsl-play] {
     transform: translate(-50%, -50%) scale(1.14) !important;
     background: rgba(179,95,29,.9) !important;
