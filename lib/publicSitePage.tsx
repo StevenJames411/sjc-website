@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Render } from "@measured/puck";
 import Nav from "@/components/Nav";
 import PreviewMark from "@/components/PreviewMark";
@@ -343,10 +344,13 @@ export async function SitePageBody({
   data,
   siteId,
   page,
+  bodyOverride,
 }: {
   data: unknown;
   siteId: string;
   page?: string;
+  /** Blog pages: SJC's nav, footer and brand around a server-rendered body instead of a Puck page. */
+  bodyOverride?: ReactNode;
 }) {
   // ⚠️ SJC'S CHROME MUST NEVER APPEAR ON A CLIENT'S SITE. The old test was "does this page have a
   // SiteHeader block" — true for a page built in our builder, FALSE for one imported as sealed
@@ -534,7 +538,7 @@ export async function SitePageBody({
     }
   }
 
-  const body = (
+  const body = bodyOverride ?? (
     <SiteProvider
       siteId={siteId}
       business={site?.business}

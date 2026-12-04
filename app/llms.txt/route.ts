@@ -15,6 +15,19 @@
 // The ranges below are the published ones and nothing more precise. → the-live-site-is-the-price
 import { resolveHost } from "@/lib/host";
 import { SJC_HOST, normalizeHost } from "@/lib/hostShared";
+import { BLOG_ORIGIN, listArticles } from "@/lib/blogStore";
+
+// The blog section: the index plus the newest published articles, so an assistant can find the answers.
+async function blogSection(): Promise<string> {
+  try {
+    const { rows } = await listArticles({ limit: 100 });
+    if (!rows.length) return "";
+    const lines = rows.map((a) => `- [${a.title}](${BLOG_ORIGIN}/blog/${a.slug}): ${a.meta_description}`);
+    return `## Blog\n- [All articles](${BLOG_ORIGIN}/blog): a new answer every day on AI employees working on top of the software a business already runs.\n${lines.join("\n")}\n\n`;
+  } catch {
+    return "";
+  }
+}
 
 // force-dynamic, not static: the body depends on which domain asked.
 export const dynamic = "force-dynamic";
@@ -93,7 +106,8 @@ export async function GET() {
     (h.kind === "client" && normalizeHost(h.site.domain || "") === normalizeHost(SJC_HOST));
 
   if (!onSJC) return new Response("Not found", { status: 404 });
-  return new Response(BODY, {
+  const body = BODY.replace("## Contact", `${await blogSection()}## Contact`);
+  return new Response(body, {
     headers: { "content-type": "text/markdown; charset=utf-8" },
   });
 }
