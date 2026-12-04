@@ -1,0 +1,55 @@
+"use client";
+import { useEffect } from "react";
+
+// Serve the video that fits the device (Steven, 2026-11-28): on a phone, the home hero and the six system videos
+// play their tall version (the same speaker crop as the social clips, captions on, a true 9:16 that fills the
+// phone when played full screen; on the page it sits in a smaller 4:5 box (cover) so the page stays readable, Steven
+// 11-28); on a computer they keep the wide 16:9. On a phone, pressing play takes the video full screen (iPhone: no
+// playsinline, so Safari opens its own full-screen player; Android: requestFullscreen on play); closing it returns to
+// the page with the navigation. A wide file <name>.mp4 has its phone twin at <name>-tall.mp4 and
+// <name>-tall-poster.jpg on the same Blob path. Only the names listed here have a twin.
+const TALL = new Set([
+  "2026-11-28-home-hero", "2026-11-28-content-engine", "2026-11-28-websites", "2026-11-28-speed-to-lead",
+  "2026-11-28-crm-mastery", "2026-11-28-five-star-reviews", "2026-11-28-paid-ads",
+]);
+const RE = /\/sites\/sjc-website\/video\/([a-z0-9-]+)\.mp4$/;
+
+export default function DeviceVideo() {
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const apply = () => {
+      document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
+        const wide = v.dataset.wideSrc || v.getAttribute("src") || "";
+        const m = wide.match(RE);
+        if (!m || !TALL.has(m[1])) return;
+        if (!v.dataset.wideSrc) { v.dataset.wideSrc = wide; v.dataset.widePoster = v.getAttribute("poster") || ""; }
+        const base = wide.slice(0, -4);
+        const src = mq.matches ? `${base}-tall.mp4` : wide;
+        const poster = mq.matches ? `${base}-tall-poster.jpg` : v.dataset.widePoster || "";
+        if (mq.matches) v.removeAttribute("playsinline"); else v.setAttribute("playsinline", "");
+        if (!v.dataset.fsWired) {
+          v.dataset.fsWired = "1";
+          v.addEventListener("play", () => {
+            if (!mq.matches || document.fullscreenElement) return;
+            const el = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+            if (v.requestFullscreen) v.requestFullscreen().catch(() => el.webkitEnterFullscreen?.());
+            else el.webkitEnterFullscreen?.();
+          });
+        }
+        if (v.getAttribute("src") === src) return;
+        if (!v.paused) v.pause();
+        v.setAttribute("src", src);
+        if (poster) v.setAttribute("poster", poster);
+        const box = v.parentElement;
+        if (box && getComputedStyle(box).aspectRatio !== "auto") box.style.aspectRatio = mq.matches ? "4 / 5" : "16 / 9";
+        v.load();
+      });
+    };
+    apply();
+    mq.addEventListener("change", apply);
+    const mo = new MutationObserver(() => apply());
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { mq.removeEventListener("change", apply); mo.disconnect(); };
+  }, []);
+  return null;
+}

@@ -2377,3 +2377,159 @@ img[src$="1787778083280-1.webp"] { aspect-ratio: 60.38 / 56; width: auto; }
     box-shadow: 0 0 44px rgba(246,188,118,.85) !important;
   }
 }
+
+/* Decorative glows (absolute + blurred) never catch a tap. On a phone the section stacks and the top-right glow
+   sat over the system-page videos, so the play button could not be pressed (Steven, 2026-11-28). */
+.absolute[class*="blur-"], [data-sjc-ownbg].absolute { pointer-events: none; }
+
+/* Half-width buttons (w-1/2, the system-page heroes) take the full width on a phone, so "Apply To Work With Us"
+   sits on one line (Steven, 2026-11-28). */
+@media (max-width: 767px) { a.sjc-cta.w-1\/2 { width: 100%; max-width: 440px; } }
+
+/* /contact: while the twin's call card floats over the left column on a laptop, the page copy behind it steps
+   aside (it peeked out around the card). It comes back when the card closes. (Steven, 2026-11-28) */
+@media (min-width:1024px){
+  #scontact .lg\:order-1{transition:opacity .25s ease}
+  #scontact:has(.sjc-cc-float .sjc-call-card) .lg\:order-1{opacity:0;pointer-events:none}
+}
+
+/* Steven glows like the orb while he waits (2026-11-28): the halo behind the cutout was dark until a call
+   started; idle now breathes copper at the orb's pace, then turns gold (speaking) / green (listening) as before. */
+.sjc-twin-stage:not([data-state="speaking"]):not([data-state="thinking"]):not([data-state="listening"])::before {
+  opacity: .6; animation: sjctwinidle 2.6s ease-in-out infinite;
+  background: radial-gradient(ellipse at 50% 55%, rgba(222,134,52,.85) 0%, rgba(222,134,52,.35) 42%, rgba(222,134,52,0) 70%);
+}
+@keyframes sjctwinidle { 0%, 100% { opacity: .35; transform: scale(.97); } 50% { opacity: .7; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .sjc-twin-stage::before { animation: none !important; } }
+/* /contact on a laptop: the call card sat almost against his picture; give it real air. */
+@media (min-width:1024px){ #scontact .sjc-cc-float { translate: -72px 0; } }
+
+/* THE HERO VIDEOS' EXTRAS (Steven, 2026-11-29; components/VideoExtras.tsx). */
+/* 1. The big play button in the middle, the same copper circle the home hero draws. Gone once it plays. */
+.sjc-midplay {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
+  width: 84px; height: 84px; border-radius: 999px; border: 3px solid #F6BC76; padding: 0; cursor: pointer;
+  background: rgba(11,9,6,.72); box-shadow: 0 0 28px rgba(222,134,52,.55);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.sjc-midplay:hover { transform: translate(-50%, -50%) scale(1.14); background: rgba(179,95,29,.9); box-shadow: 0 0 44px rgba(246,188,118,.85); }
+[data-sjc-playing] > .sjc-midplay { display: none; }
+@media (max-width: 767px) { .sjc-midplay { width: 72px; height: 72px; } }
+/* 2. Captions on the wide videos: big, white on a dark band, readable over his white shirt. */
+video::cue { color: #fff; background: rgba(0,0,0,.72); font-family: var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif; font-weight: 600; font-size: 1.05em; line-height: 1.35; }
+/* 3. "Talk to me now": fades in at "Got a question?" and stays. Bottom-right, above the native controls. */
+.sjc-talknow {
+  position: absolute; right: 4%; bottom: 17%; z-index: 4;
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 999px;
+  background: linear-gradient(180deg, #F6BC76, #DE8634); color: #1A0E06 !important; font-weight: 700; font-size: 16px;
+  text-decoration: none !important; box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 22px rgba(222,134,52,.45);
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .5s ease, transform .5s ease;
+}
+.sjc-talknow:hover { box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 34px rgba(246,188,118,.8); }
+[data-sjc-talk] > .sjc-talknow { opacity: 1; transform: none; pointer-events: auto; }
+.sjc-talknow-face { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; border: 2px solid #1A0E06; background: #1A0E06; flex: none; }
+.sjc-talknow-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transform: scale(1.5); transform-origin: 50% 6%; }
+/* Laptop first (Steven): on a phone the video plays full screen, so the button waits for the phone pass. */
+/* PHONES (11-29): the button shows on the video as it sits on the page (an iPhone plays full screen in Apple's own
+   player, where nothing of ours can sit on top). Smaller, same top-right corner, clear of the burned-in captions. */
+@media (max-width: 767px) {
+  html body .sjc-talknow { top: 10px; right: 10px; font-size: 14px; gap: 7px; padding: 5px 13px 5px 5px; }
+  html body .sjc-talknow-face { width: 28px; height: 28px; }
+}
+
+/* ⭐ /contact: THE INCOMING CALL (Steven, 2026-11-29: "redo the orb the way you have it"; markup in lib/twinColSsr.ts).
+   The twin's column becomes one card: live dot, his face in a copper ring, name, one line, Answer, hint, the card a
+   call ends with. Selectors carry #scontact and repeated classes because the page's own sheet (injected later)
+   styles .sjc-twin-orb with !important. */
+#scontact div:has(> [data-sjc-orb-slot]) {
+  position: relative; max-width: 380px; margin: 0 auto; padding: 22px 26px 24px !important; text-align: center;
+  border-radius: 24px; border: 1px solid #5a3515;
+  background: radial-gradient(120% 70% at 50% 24%, #3a210d 0%, #140d07 62%) !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(222,134,52,.12);
+}
+#scontact [data-sjc-orb-slot][data-sjc-orb-slot] { display: flex; justify-content: center; padding: 0 0 18px !important; }
+.sjc-callstatus { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #e8ffe9;
+  background: rgba(56,210,122,.12); border: 1px solid rgba(56,210,122,.4); padding: 5px 13px; border-radius: 999px; }
+.sjc-callstatus i { width: 9px; height: 9px; border-radius: 50%; background: #38d27a; animation: sjclivedot 1.6s infinite; }
+@keyframes sjclivedot { 0% { box-shadow: 0 0 0 0 rgba(56,210,122,.7); } 70%, 100% { box-shadow: 0 0 0 10px rgba(56,210,122,0); } }
+/* his face: a circle with a copper ring and a ripple; the cutout is enlarged inside it so his head and shoulders fill it */
+#scontact [data-sjc-twin-col][data-sjc-twin-col] {
+  width: 250px !important; height: 250px; margin: 14px auto 18px; border-radius: 50%; overflow: hidden !important;
+  background: radial-gradient(circle at 50% 40%, #4a2a10 0%, #1a0e06 70%);
+  box-shadow: 0 0 0 5px #DE8634, 0 0 0 7px rgba(246,188,118,.5), 0 0 46px rgba(222,134,52,.5);
+  animation: sjcringripple 2.4s ease-in-out infinite;
+}
+@keyframes sjcringripple {
+  0%, 100% { box-shadow: 0 0 0 5px #DE8634, 0 0 0 7px rgba(246,188,118,.5), 0 0 0 14px rgba(222,134,52,.18), 0 0 46px rgba(222,134,52,.45); }
+  50% { box-shadow: 0 0 0 5px #DE8634, 0 0 0 7px rgba(246,188,118,.5), 0 0 0 22px rgba(222,134,52,.08), 0 0 60px rgba(222,134,52,.6); }
+}
+#scontact [data-sjc-twin-col] img[data-sjc-img="i1"][data-sjc-img] {
+  width: 160% !important; max-width: none !important; margin: -2% 0 0 -30% !important; border-radius: 0 !important; box-shadow: none !important;
+}
+#scontact .sjc-twin-stage .sjc-twin-video { transform: none !important; border-radius: 0 !important; }
+#scontact .sjc-twin-stage::before { display: none; }
+.sjc-callname { font-family: var(--font-playfair), "Playfair Display", Georgia, serif; font-size: 26px; color: #fff; margin: 0 0 4px; }
+.sjc-callsub { color: #e3d4c2 !important; font-size: 16px; margin: 0 0 16px !important; }
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class] {
+  width: 100%; height: auto; border-radius: 999px; padding: 15px 18px; gap: 10px;
+  background: linear-gradient(180deg, #F6BC76, #DE8634) !important; border: 0 !important; color: #1A0E06 !important;
+  font: 700 19px var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif;
+  box-shadow: 0 8px 30px rgba(222,134,52,.4) !important; animation: none !important; transition: transform .15s ease, box-shadow .2s ease;
+}
+html body #scontact button.sjc-answer[class]:hover { transform: translateY(-1px); box-shadow: 0 10px 36px rgba(246,188,118,.6) !important; }
+html body #scontact button.sjc-answer[class] svg { width: 22px; height: 22px; fill: #1A0E06 !important; stroke: none !important; color: #1A0E06 !important; }
+html body #scontact button.sjc-answer[class][data-phase="connecting"] svg { fill: none !important; stroke: #1A0E06 !important; stroke-width: 1.7; }
+html body #scontact button.sjc-answer[class][data-phase="listening"],
+html body #scontact button.sjc-answer[class][data-phase="speaking"] { background: linear-gradient(180deg, #e2665b, #b8342a) !important; color: #fff !important; }
+html body #scontact button.sjc-answer[class][data-phase="listening"] svg,
+html body #scontact button.sjc-answer[class][data-phase="speaking"] svg { fill: #fff !important; transform: rotate(135deg); }
+#scontact .sjc-callfoot .sjc-twin-tagline { margin: 10px 0 0 !important; font-size: 14px !important; white-space: normal !important; color: #cdbfae; }
+.sjc-callbooked { margin: 16px 0 0; text-align: left; background: #0e0a06; border: 1px solid #3a2614; border-radius: 14px; padding: 12px 14px; font-size: 13px; }
+.sjc-callbooked .t { color: #F6BC76; font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+.sjc-callbooked .l { display: flex; justify-content: space-between; gap: 12px; color: #cdbfae; padding: 2px 0; }
+.sjc-callbooked .l b { color: #fff; font-weight: 500; }
+.sjc-callbooked .ok { color: #38d27a !important; }
+/* while a call is live the sample card steps aside (the real one appears) */
+#scontact[data-call="listening"] .sjc-callbooked, #scontact[data-call="speaking"] .sjc-callbooked, #scontact[data-call="connecting"] .sjc-callbooked { display: none; }
+
+/* THE PLAY BUTTON IS SOLID FROM THE START (Steven, 2026-11-29: "the static color blends in with me... the hover
+   color is much better"). Home ([data-sjc-vsl-play]) and the six system pages (.sjc-midplay) get the SAME button:
+   a solid copper fill, a cream triangle, a dark edge so it separates from his white shirt. Hover = brighter + bigger.
+   Rule: a hover/state is a SOLID accent fill, never a see-through tint (web-builds 2026-09-06). */
+html body [data-sjc-vsl-player] [data-sjc-vsl-play][data-sjc-vsl-play],
+html body button.sjc-midplay.sjc-midplay {
+  background: radial-gradient(circle at 50% 30%, #D58A42 0%, #B35F1D 70%, #8F4515 100%) !important;
+  border: 3px solid #F6BC76 !important; opacity: 1 !important;
+  box-shadow: 0 0 0 4px rgba(11,9,6,.55), 0 0 30px rgba(222,134,52,.6), 0 10px 24px rgba(0,0,0,.45) !important;
+}
+html body [data-sjc-vsl-player] [data-sjc-vsl-play][data-sjc-vsl-play] > div,
+html body button.sjc-midplay.sjc-midplay > div { border-left-color: #FFF3E3 !important; }
+@media (hover: hover) and (pointer: fine) {
+  html body [data-sjc-vsl-player]:hover [data-sjc-vsl-play][data-sjc-vsl-play],
+  html body button.sjc-midplay.sjc-midplay:hover,
+  html body [data-sjc-clip]:hover > button.sjc-midplay.sjc-midplay {
+    background: radial-gradient(circle at 50% 30%, #F0AF66 0%, #DE8634 65%, #B35F1D 100%) !important;
+    transform: translate(-50%, -50%) scale(1.14) !important;
+    box-shadow: 0 0 0 4px rgba(11,9,6,.55), 0 0 48px rgba(246,188,118,.9), 0 10px 24px rgba(0,0,0,.45) !important;
+  }
+  html body [data-sjc-clip], html body [data-sjc-clip] video { cursor: pointer; }
+}
+
+/* "Talk to me now" is on the video from the start (11-29); at "Got a question?" it pulses so the eye goes to it. */
+[data-sjc-talk-line] > .sjc-talknow { animation: sjctalkpulse 1.4s ease-in-out infinite; }
+@keyframes sjctalkpulse { 0%,100% { box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 18px rgba(222,134,52,.45); } 50% { box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 40px rgba(246,188,118,.95); } }
+
+/* "Talk to me now" sits in the TOP-right corner of the video (Steven 11-29: at the bottom it covered the captions). */
+html body .sjc-talknow { top: 4%; right: 3%; bottom: auto; }
+/* /contact: the call card sat almost on the footer (Steven 11-29: "add some padding to the bottom of the page"). */
+html body section#scontact { padding-bottom: 120px !important; }
+@media (max-width: 767px) { html body section#scontact { padding-bottom: 72px !important; } }
+/* HANG UP IS RED (Steven 11-29: "people understand red means stop"). Same weight as the gold rule above so it wins. */
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="listening"],
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="speaking"] {
+  background: linear-gradient(180deg, #ef5350, #c62828) !important; color: #fff !important;
+  box-shadow: 0 8px 30px rgba(198,40,40,.45) !important; outline: none !important;
+}
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="listening"] svg,
+html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="speaking"] svg { fill: #fff !important; color: #fff !important; }

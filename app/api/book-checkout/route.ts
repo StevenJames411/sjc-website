@@ -228,7 +228,7 @@ export async function GET(req: Request) {
     try {
       const who = a.who && (a.who.name || a.who.email) ? a.who : null;
       if (who && want !== "hse") bytes = item.type === "application/pdf"
-        ? await signPdf(bytes, HSE_GUIDE[want] || (want as GuideKey), who, code || undefined, HSE_GUIDE[want] ? "Attention To Dollars: Home Service Edition - The 15-Stage Checklist" : undefined)
+        ? await signPdf(bytes, HSE_GUIDE[want] || (want as GuideKey), who, code || undefined, HSE_GUIDE[want] ? "Attention To Dollars: Home Service Edition - The 15-Stage Checklist" : undefined, !!HSE_GUIDE[want])
         : signEpub(bytes, who, code || undefined);
     } catch (e) {
       console.error("book copy NOT signed, sent as it is:", want, e);

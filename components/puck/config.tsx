@@ -4354,7 +4354,7 @@ export const SEED: Data = {
             type: "Text",
             props: {
               id: "s2-p1",
-              text: "I'm Steven Barchetti. I've run my own businesses for four decades — four of them, in four different trades. A restaurant in 1986. A mortgage company with my brother. A roofing company. A trucking company I ran for twenty years. And now this one — the AI business.",
+              text: "I'm Steven James. I've run my own businesses for four decades — four of them, in four different trades. A restaurant in 1986. A mortgage company with my brother. A roofing company. A trucking company I ran for twenty years. And now this one — the AI business.",
               align: "left",
             },
           },

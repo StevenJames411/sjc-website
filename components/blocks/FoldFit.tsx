@@ -92,7 +92,9 @@ function fit() {
       // higher on the two pages whose paragraph ran a little over one screen. A twin hero gives up
       // bottom padding only; whatever is still over simply scrolls.
       if (x.s.querySelector("[data-sjc-twin-col]")) {
-        pad(x, x.pt, Math.max(PAD_FLOOR, x.pb - over));
+        // ...but never tighter than 96px: the /contact call card sat on the footer (Steven 11-29: "add some padding
+        // to the bottom of the page"). It is taller than a screen anyway, so the trim bought nothing.
+        pad(x, x.pt, Math.max(96, x.pb - over));
       } else if (over <= usable * TRIM_LIMIT && room >= over) {
         const fromTop = (over * Math.max(0, x.pt - PAD_FLOOR)) / room;
         pad(x, x.pt - fromTop, x.pb - (over - fromTop));
@@ -151,6 +153,8 @@ export default function FoldFit() {
     document.addEventListener("touchend", touched, { capture: true, passive: true });
     const clickPlay = (e: MouseEvent) => {
       if (Date.now() - lastTouch < 1000 || window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+      // A link or button sitting on the video (the "Talk to me now" button) keeps its own click (Steven 11-30: it never left the page).
+      if ((e.target as HTMLElement | null)?.closest?.("a, button:not([data-sjc-vsl-play])")) return;
       const box =(e.target as HTMLElement | null)?.closest?.("[data-sjc-vsl-player]");
       const v = box?.querySelector("video");
       if (!v) return;

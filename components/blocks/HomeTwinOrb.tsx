@@ -81,11 +81,16 @@ const DOTS_SVG =
 type Phase = "idle" | "connecting" | "listening" | "speaking";
 const ICON: Record<Phase, string> = { idle: MUTED_SVG, connecting: DOTS_SVG, listening: MIC_SVG, speaking: WAVES_SVG };
 const TAGLINE: Record<Phase, string> = {
-  idle: "Tap and talk to me about growing your business.",
-  connecting: "Connecting…",
-  listening: "Listening… go ahead.",
-  speaking: "Talking… tap to stop.",
+  idle: "Talk out loud, like a phone call. Book 15 minutes when you’re ready.",
+  connecting: "Connecting you to Steven…",
+  listening: "I’m listening. Go ahead.",
+  speaking: "Talking… tap Hang up to end the call.",
 };
+// THE ANSWER BUTTON (2026-11-29): the orb became the incoming call's Answer button (lib/twinColSsr.ts). Its label
+// follows the call: Answer -> Connecting -> Hang up.
+const PHONE_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+const ANSWER_LABEL: Record<Phase, string> = { idle: "Click to Talk", connecting: "Connecting…", listening: "Hang up", speaking: "Hang up" };
 
 // The hook's own catch-all message ("microphone permission denied") plus the real DOMException
 // text every browser actually throws (Chrome: "Permission denied"; Safari: "...not allowed by the
@@ -95,7 +100,14 @@ function micWasDenied(err: string): boolean {
   return s.includes("permission") || s.includes("denied") || s.includes("allow") || s.includes("microphone");
 }
 
-type Box = { left: number; top: number; width: number; height: number; orbTop: number; orbLeft: number };
+// WHERE THE LAPTOP CALL CARD MOUNTS (2026-11-30, Steven: "the conversation cards are not coming up"). /contact's twin
+// column became a round photo with overflow:hidden (11-29), which clipped the card that sits LEFT of it to nothing.
+// When the column clips, the card mounts on its parent instead (same spot on screen, offset by hostDx/hostDy).
+function deskHost(col: Element): Element {
+  return getComputedStyle(col).overflow === "visible" ? col : (col.parentElement || col);
+}
+
+type Box = { left: number; top: number; width: number; height: number; orbTop: number; orbLeft: number; hostDx: number; hostDy: number };
 
 export default function HomeTwinOrb() {
   const relay = useTwilioRelay();
@@ -132,7 +144,7 @@ export default function HomeTwinOrb() {
       // ⛔ QUERY FROM `document`, NOT `container`: on HOME, `data-sjc-twin-col` sits on the photo's
       // own wrapper (twinColSsr.ts), and the orb slot is inserted as that wrapper's SIBLING — so it
       // is never a descendant of `container` there, even though it is on the other nine pages.
-      const orbEl = document.querySelector("[data-sjc-orb-ssr], .sjc-twin-orb");
+      const orbEl = document.querySelector("[data-sjc-orb-slot], [data-sjc-orb-ssr], .sjc-twin-orb");
       const orbRect = orbEl ? orbEl.getBoundingClientRect() : null;
       setBox({
         left: imgRect.left - colRect.left,
@@ -141,6 +153,8 @@ export default function HomeTwinOrb() {
         height: imgRect.height,
         orbTop: (orbRect ? orbRect.top : imgRect.top - ORB_SIZE - ORB_GAP) - colRect.top,
         orbLeft: imgRect.left - colRect.left + imgRect.width / 2,
+        hostDx: colRect.left - deskHost(container!).getBoundingClientRect().left,
+        hostDy: colRect.top - deskHost(container!).getBoundingClientRect().top,
       });
     }
     // THE ORB TAKES REAL SPACE (09-26): pinned over the old photo it floated into the section top on
@@ -159,7 +173,10 @@ export default function HomeTwinOrb() {
     if (!document.querySelector("[data-sjc-cardflow-slot]")) {
       const flow = document.createElement("div");
       flow.setAttribute("data-sjc-cardflow-slot", "");
-      wrap.parentElement!.insertBefore(flow, wrap.nextSibling);
+      // The incoming-call card has a foot (name, Answer, booked card) after the photo: the live card goes after it.
+      const foot = document.querySelector("[data-sjc-callfoot]");
+      const after = foot && foot.parentElement === wrap.parentElement ? foot : wrap;
+      wrap.parentElement!.insertBefore(flow, after.nextSibling);
     }
     // The photo box takes the cutout's own shape (900x810), so there is no dead band under him.
     // The server-built hero already paints the twin's poster here; only an old imported photo hides.
@@ -332,8 +349,11 @@ export default function HomeTwinOrb() {
     const on = phase !== "idle";
     ssrOrb.setAttribute("aria-label", on ? "Tap to stop talking to Steven" : "Tap and I'll talk to you");
     ssrOrb.setAttribute("data-phase", phase);
-    ssrOrb.innerHTML = ICON[phase] || SPEAKER_SVG;
-    const line = document.querySelector("[data-sjc-orb-slot] .sjc-twin-tagline");
+    if (ssrOrb.classList.contains("sjc-answer")) {
+      ssrOrb.innerHTML = (phase === "connecting" ? DOTS_SVG : PHONE_ICON) + `<span>${ANSWER_LABEL[phase]}</span>`;
+      document.querySelector("#scontact")?.setAttribute("data-call", phase);
+    } else ssrOrb.innerHTML = ICON[phase] || SPEAKER_SVG;
+    const line = document.querySelector("[data-sjc-callfoot] .sjc-twin-tagline, [data-sjc-orb-slot] .sjc-twin-tagline");
     if (line) line.textContent = tagline;
   }, [ssrOrb, phase, tagline]);
 
@@ -379,7 +399,7 @@ export default function HomeTwinOrb() {
         data-state={phase}
         style={{ position: "absolute", left: box.left, top: box.top, width: box.width, height: box.height, zIndex: 2 }}
       >
-        <img className="sjc-twin-video" src={poster} alt="Steven Barchetti" style={{ opacity: posterVisible ? 1 : 0 }} />
+        <img className="sjc-twin-video" src={poster} alt="Steven James" style={{ opacity: posterVisible ? 1 : 0 }} />
         <video
           className="sjc-twin-video"
           style={{ opacity: !posterVisible && phase === "listening" ? 1 : 0 }}
@@ -399,13 +419,14 @@ export default function HomeTwinOrb() {
       )}
       {/* LAPTOP: absolute against the twin column, left of the photo, top-aligned with it — never in
           flow, so the hero's height (and everything below it) never moves while a card is showing. */}
-      {isLaptop && (
+      {isLaptop && createPortal(
         <div
           className="sjc-cc-desk"
-          style={{ position: "absolute", top: box.orbTop, left: box.left - CARD_FLOAT_GAP - CARD_FLOAT_WIDTH, width: CARD_FLOAT_WIDTH, zIndex: 6 }}
+          style={{ position: "absolute", top: box.orbTop + box.hostDy, left: box.left + box.hostDx - CARD_FLOAT_GAP - CARD_FLOAT_WIDTH, width: CARD_FLOAT_WIDTH, zIndex: 6 }}
         >
           <CallCard card={activeCard} onTap={tapCard} status={tapStatus} variant="float" />
-        </div>
+        </div>,
+        deskHost(container)
       )}
     </>,
     container

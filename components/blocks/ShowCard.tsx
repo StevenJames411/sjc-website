@@ -67,7 +67,7 @@ export default function ShowCard() {
         )}
       </div>
       <div style={{ flex: 1, minHeight: 0, width: "100%", display: "flex", justifyContent: "center", alignItems: "flex-end", marginTop: "9%" }}>
-        <img src={PHOTO} alt="Steven Barchetti" style={{ height: "100%", width: "auto", maxWidth: "90%", objectFit: "contain", objectPosition: "bottom", transform: "scale(1.24)", transformOrigin: "50% 100%" }} />
+        <img src={PHOTO} alt="Steven James" style={{ height: "100%", width: "auto", maxWidth: "90%", objectFit: "contain", objectPosition: "bottom", transform: "scale(1.24)", transformOrigin: "50% 100%" }} />
       </div>
     </div>,
     host

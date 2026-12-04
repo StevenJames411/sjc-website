@@ -95,7 +95,7 @@ export default function BookDownload({ book = "atd" }: { book?: "atd" | "hse" })
             });
             const note = guideNote.cloneNode(true) as HTMLElement;
             const top = document.createElement("div");
-            top.append(head("Attention To Dollars: Home Service Edition", 0), h0, head("Its study guide", 36), grid, note);
+            top.append(head("Attention To Dollars: Home Service Edition", 0), h0, head("The Home Service Edition study guide", 36), grid, note);
             box.prepend(top);
             bookLabel.textContent = "Bonus: the original Attention To Dollars"; bookLabel.style.marginTop = "56px";
             guideLabel.textContent = "Bonus: the original study guide";

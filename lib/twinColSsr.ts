@@ -11,16 +11,23 @@ import { preload } from "react-dom";
 
 const POSTER = "https://agent-sjc.onrender.com/sjc/roleplay/media/twin-cutout.webp";
 
-// Same markup HomeTwinOrb renders, so the server orb and the live orb are pixel-identical.
-const ORB_SVG =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />' +
-  '<path d="M5.2 9.7v4.6h2.3l3.2 2.8V6.9L7.5 9.7z" /><path d="M13.3 9.6a3.4 3.4 0 0 1 0 4.8" />' +
-  '<path d="M15.4 7.6a6.2 6.2 0 0 1 0 8.8" /><path d="M4.9 4.9 19.1 19.1" /></svg>'; // idle = muted (Steven 09-27)
+// THE INCOMING CALL (Steven, 2026-11-29: the orb + tagline were "uninspiring", and the idle icon read as a muted
+// speaker). The column is now one card: a live dot ("Steven is available"), his face in a copper ring (the films
+// still play over it), his name, one line, a big Click to Talk button and the hint line. (The "what a call ends with" box came off 11-29: "Nobody gives a shit, they just want to talk to me.")
+// The Answer button IS the old orb (same data-sjc-orb-ssr hook), so HomeTwinOrb wires it exactly as before.
+export const PHONE_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
 
 const SLOT =
-  '<div data-sjc-orb-slot="" style="display:flex;flex-direction:column;align-items:center;padding:52px 0 18px">' +
-  `<button type="button" class="sjc-twin-orb" data-sjc-orb-ssr="" aria-label="Tap and I'll talk to you">${ORB_SVG}</button>` +
-  '<div class="sjc-twin-tagline">Tap and talk to me about growing your business.</div></div>';
+  '<div data-sjc-orb-slot="" class="sjc-callhead"><span class="sjc-callstatus"><i></i>Steven is available</span></div>';
+
+const FOOT =
+  '<div class="sjc-callfoot" data-sjc-callfoot="">' +
+  '<div class="sjc-callname">Steven James</div>' +
+  '<p class="sjc-callsub">Ask me what I&rsquo;d fix first in your company.</p>' +
+  `<button type="button" class="sjc-twin-orb sjc-answer" data-sjc-orb-ssr="" aria-label="Click to talk to Steven">${PHONE_SVG}<span>Click to Talk</span></button>` +
+  '<div class="sjc-twin-tagline">Talk out loud, like a phone call. Book 15 minutes when you&rsquo;re ready.</div>' +
+'</div>';
 
 function withStyle(tag: string, css: string): string {
   if (/\sstyle="/.test(tag)) return tag.replace(/\sstyle="([^"]*)"/, (_m, s: string) => ` style="${s}${s && !s.trim().endsWith(";") ? ";" : ""}${css}"`);
@@ -43,6 +50,8 @@ export function prepTwinCol(html: string): string {
   let img = html.slice(imgStart, imgEnd).replace(/\s(?:srcset|sizes)="[^"]*"/g, "");
   img = /\ssrc="/.test(img) ? img.replace(/\ssrc="[^"]*"/, ` src="${POSTER}"`) : img.replace("<img", `<img src="${POSTER}"`);
   img = withStyle(img, "aspect-ratio:10/9;height:auto;object-fit:cover");
+  // his public name (Steven James, never his last name) — the saved design still carries the old alt text
+  img = /\salt="/.test(img) ? img.replace(/\salt="[^"]*"/, ' alt="Steven James"') : img.replace("<img", '<img alt="Steven James"');
   // FIRST PAINT, NOT 1.5-3s LATER (09-27 audit): the imported photo carried loading="lazy", so the
   // poster waited for layout and popped in under the orb. Eager + high priority, and a preload hint
   // so the fetch starts with the HTML instead of after it.
@@ -50,5 +59,9 @@ export function prepTwinCol(html: string): string {
   try { preload(POSTER, { as: "image", fetchPriority: "high" }); } catch { /* not in a render pass */ }
   const wrap = withStyle(html.slice(wrapStart, wrapEnd), "width:100%;padding-top:0;padding-bottom:0");
 
-  return html.slice(0, wrapStart) + SLOT + wrap + html.slice(wrapEnd, imgStart) + img + html.slice(imgEnd);
+  // The card's foot goes right after the photo's wrapper closes.
+  const rest = html.slice(imgEnd);
+  const close = rest.indexOf("</div>");
+  const tail = close < 0 ? rest : rest.slice(0, close + 6) + FOOT + rest.slice(close + 6);
+  return html.slice(0, wrapStart) + SLOT + wrap + html.slice(wrapEnd, imgStart) + img + tail;
 }

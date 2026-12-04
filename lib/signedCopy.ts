@@ -28,7 +28,7 @@ const possessive = (n: string) => (/s$/i.test(n) ? `${n}'` : `${n}'s`);
 const NOTE = (b: Buyer) =>
   // His wording rule (2026-10-08): say it the way a copyright notice says it, "a copyrighted edition, not to be
   // shared". Never "you paid for it, it's your copy": that is understood once the notice is there.
-  `© ${YEAR} Steven Barchetti, Steven James Consulting. All rights reserved. This signature edition was made for ${who(b)}` +
+  `© ${YEAR} Steven James, Steven James Consulting. All rights reserved. This signature edition was made for ${who(b)}` +
   (b.name && b.email ? ` (${b.email})` : "") +
   `. It is a copyrighted edition, not to be shared.`;
 
@@ -55,7 +55,7 @@ const LAYOUT = {
 } as const;
 export type GuideKey = keyof typeof LAYOUT;
 
-export async function signPdf(bytes: Uint8Array, key: GuideKey, buyer: Buyer, code?: string, title = "Attention To Dollars: The 15-Stage Checklist"): Promise<Uint8Array> {
+export async function signPdf(bytes: Uint8Array, key: GuideKey, buyer: Buyer, code?: string, title = "Attention To Dollars: The 15-Stage Checklist", tanCover = false): Promise<Uint8Array> {
   const L = LAYOUT[key];
   const b = { name: plain(buyer.name), email: plain(buyer.email) };
   const pdf = await PDFDocument.load(bytes);
@@ -68,10 +68,10 @@ export async function signPdf(bytes: Uint8Array, key: GuideKey, buyer: Buyer, co
   const cover = pages[0]; const cw = cover.getWidth();
   let line = `SIGNATURE EDITION  ·  SIGNED FOR ${who(b).toUpperCase()}`; let cs: number = L.cover;
   while (bold.widthOfTextAtSize(line, cs) > cw * 0.86 && cs > 4.5) cs -= 0.25;
-  cover.drawText(line, { x: centre(line, bold, cs, cw), y: L.coverY, size: cs, font: bold, color: copper });
+  cover.drawText(line, { x: centre(line, bold, cs, cw), y: L.coverY, size: cs, font: bold, color: tanCover ? rgb(0.54, 0.29, 0.09) : copper });
 
   // every page after the cover: the left footer, beside the page number the template already carries
-  let foot = `${possessive(who(b))} Signature Edition  ·  © Steven Barchetti  ·  Not to be shared`;
+  let foot = `${possessive(who(b))} Signature Edition  ·  © Steven James  ·  Not to be shared`;
   const room = (w: number) => w - L.left * 2 - 26;
   if (sans.widthOfTextAtSize(foot, L.foot) > room(pages[1].getWidth())) foot = `${possessive(who(b))} Signature Edition  ·  Not to be shared`;
   let fs: number = L.foot; while (sans.widthOfTextAtSize(foot, fs) > room(pages[1].getWidth()) && fs > 4.5) fs -= 0.25;
