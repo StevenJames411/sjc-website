@@ -35,7 +35,7 @@ B = "https://services.leadconnectorhq.com"
 GO = "https://agent-sjc.onrender.com/go-admin/api/links?c=sjc"
 CT, UTC = ZoneInfo("America/Chicago"), ZoneInfo("UTC")
 AT, GBP_AT, LATE_AT = "11:30", "13:00", "12:30"
-SIG = "Steven Barchetti, Steven James Consulting"
+SIG = "Steven\nSteven James Consulting"   # public name rule 10-09: never his last name; sign-off like his email (11-29)
 USER_FALLBACK = "aGWUixCwl0AQAFkFNU9Q"   # the agency user that creates SJC's posts (realtor-content-engine agents/sjc/agent.json)
 
 env = dict(l.strip().split("=", 1) for l in open(os.path.expanduser("~/SJC/AI-Employee-Dashboard/.env")) if "=" in l and not l.startswith("#"))
