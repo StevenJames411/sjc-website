@@ -63,10 +63,12 @@ const BLOG_CSS = `
 .sjc-blog h1{font-family:var(--font-heading,inherit);font-weight:600;font-size:clamp(30px,4.6vw,52px);line-height:1.12;color:#fff;margin:0 0 18px}
 .sjc-blog .lede{font-size:18px;line-height:1.65;color:rgba(233,220,203,.78);max-width:62ch;margin:0 0 clamp(32px,4vw,52px)}
 .sjc-blog .grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.sjc-blog .card{display:flex;flex-direction:column;background:#1A0E06;border:1px solid rgba(222,134,52,.22);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
-.sjc-blog .card:hover{border-color:#DE8634;transform:translateY(-2px)}
+.sjc-blog .card{display:flex;flex-direction:column;background:#1A0E06;border:2px solid #DE8634;box-shadow:0 0 26px rgba(222,134,52,.35);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.sjc-blog .card:hover{border-color:#F6BC76;box-shadow:0 0 40px rgba(246,188,118,.55);transform:translateY(-2px)}
 .sjc-blog .card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 10%;display:block}
 .sjc-blog .card .in p{display:none}
+.sjc-blog .card .pic{position:relative;display:block;border-bottom:2px solid #DE8634}
+.sjc-blog .card .pic .sjc-midplay{display:flex;align-items:center;justify-content:center;top:62%;pointer-events:none}
 .sjc-blog .card .in{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
 .sjc-blog .card .meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#DE8634}
 .sjc-blog .card h2{font-size:20px;line-height:1.3;font-weight:600;color:#fff;margin:0}
