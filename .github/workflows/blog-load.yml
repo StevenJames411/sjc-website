@@ -1,0 +1,33 @@
+name: Load blog articles into the live site
+# Steven 2026-12-04: 7 articles a week. The weekly writer pushes blog/articles/*.json to main; this PUTs every
+# article file into /api/blog (an upsert, so re-sending is harmless). Each one goes live on its own publish_date.
+on:
+  push:
+    branches: [main]
+    paths: ["blog/articles/**"]
+  workflow_dispatch:
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the articles
+        run: python3 blog/check.py
+      - name: PUT articles to /api/blog
+        env:
+          TOKEN: ${{ secrets.SITE_EDIT_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::warning::SITE_EDIT_TOKEN repo secret not set; articles not loaded"; exit 0; fi
+          python3 - <<'EOF'
+          import json, glob, os, urllib.request
+          arts = [json.load(open(f)) for f in sorted(glob.glob("blog/articles/*.json"))]
+          for i in range(0, len(arts), 40):
+              req = urllib.request.Request("https://stevenjamesconsulting.com/api/blog", method="PUT",
+                  data=json.dumps({"articles": arts[i:i+40]}).encode(),
+                  headers={"Authorization": "Bearer " + os.environ["TOKEN"], "Content-Type": "application/json"})
+              r = json.load(urllib.request.urlopen(req, timeout=60))
+              if not r.get("ok"):
+                  raise SystemExit(f"load refused: {r}")
+              for u in r["upserted"]:
+                  print(u["slug"], u["publish_date"], u["status"])
+          EOF
