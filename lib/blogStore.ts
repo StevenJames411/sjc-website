@@ -22,6 +22,9 @@ export type BlogArticle = {
   publish_date: string;
   series: string;
   hero_image: string;
+  video_url: string;
+  video_poster: string;
+  video_captions: string;
   created_at: string;
   updated_at: string;
 };
@@ -58,6 +61,13 @@ async function pool(): Promise<pg.Pool | null> {
          updated_at timestamptz not null default now())`
     )
     .then(() =>
+      _pool!.query(
+        `alter table blog_articles add column if not exists video_url text not null default '',
+           add column if not exists video_poster text not null default '',
+           add column if not exists video_captions text not null default ''`
+      )
+    )
+    .then(() =>
       _pool!.query(`create index if not exists blog_articles_publish_date on blog_articles (publish_date desc)`)
     )
     .then(() => {})
@@ -70,7 +80,7 @@ async function pool(): Promise<pg.Pool | null> {
 }
 
 const COLS = `slug, title, meta_description, primary_keyword, secondary_keywords, answer_html, sources, related,
-  to_char(publish_date, 'YYYY-MM-DD') as publish_date, series, hero_image, created_at, updated_at`;
+  to_char(publish_date, 'YYYY-MM-DD') as publish_date, series, hero_image, video_url, video_poster, video_captions, created_at, updated_at`;
 
 // ── validation ────────────────────────────────────────────────────────────────────────────────
 const strs = (v: unknown) => (Array.isArray(v) ? v.map((x) => String(x).trim()).filter(Boolean) : null);
@@ -123,10 +133,15 @@ export function validateArticle(raw: unknown): { ok: true; value: Omit<BlogArtic
   }
   const hero = String(a.hero_image ?? "").trim();
   if (hero && !/^(https:\/\/|\/)/.test(hero)) return bad("hero_image must be an https URL or a site path");
+  const media = (k: string) => String(a[k] ?? "").trim();
+  const video_url = media("video_url"), video_poster = media("video_poster"), video_captions = media("video_captions");
+  for (const [k, v] of [["video_url", video_url], ["video_poster", video_poster], ["video_captions", video_captions]])
+    if (v && !/^(https:\/\/|\/(?!\/))/.test(v)) return bad(`${k} must be an https URL or a site path`);
+  if ((video_poster || video_captions) && !video_url) return bad("video_poster/video_captions need a video_url");
   const series = String(a.series ?? a.category ?? "").trim().slice(0, 80);
   return {
     ok: true,
-    value: { slug, title, meta_description: meta, primary_keyword: pk, secondary_keywords: sk, answer_html: html, sources, related, publish_date: date, series, hero_image: hero },
+    value: { slug, title, meta_description: meta, primary_keyword: pk, secondary_keywords: sk, answer_html: html, sources, related, publish_date: date, series, hero_image: hero, video_url, video_poster, video_captions },
   };
 }
 
@@ -152,14 +167,15 @@ export async function upsertArticles(items: Omit<BlogArticle, "created_at" | "up
     await c.query("begin");
     for (const a of items) {
       await c.query(
-        `insert into blog_articles (slug, title, meta_description, primary_keyword, secondary_keywords, answer_html, sources, related, publish_date, series, hero_image)
-         values ($1,$2,$3,$4,$5::jsonb,$6,$7::jsonb,$8::jsonb,$9,$10,$11)
+        `insert into blog_articles (slug, title, meta_description, primary_keyword, secondary_keywords, answer_html, sources, related, publish_date, series, hero_image, video_url, video_poster, video_captions)
+         values ($1,$2,$3,$4,$5::jsonb,$6,$7::jsonb,$8::jsonb,$9,$10,$11,$12,$13,$14)
          on conflict (slug) do update set title=excluded.title, meta_description=excluded.meta_description,
            primary_keyword=excluded.primary_keyword, secondary_keywords=excluded.secondary_keywords,
            answer_html=excluded.answer_html, sources=excluded.sources, related=excluded.related,
-           publish_date=excluded.publish_date, series=excluded.series, hero_image=excluded.hero_image, updated_at=now()`,
+           publish_date=excluded.publish_date, series=excluded.series, hero_image=excluded.hero_image, video_url=excluded.video_url,
+           video_poster=excluded.video_poster, video_captions=excluded.video_captions, updated_at=now()`,
         [a.slug, a.title, a.meta_description, a.primary_keyword, JSON.stringify(a.secondary_keywords), a.answer_html,
-         JSON.stringify(a.sources), JSON.stringify(a.related), a.publish_date, a.series, a.hero_image]
+         JSON.stringify(a.sources), JSON.stringify(a.related), a.publish_date, a.series, a.hero_image, a.video_url, a.video_poster, a.video_captions]
       );
     }
     await c.query("commit");

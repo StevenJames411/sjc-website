@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogShell, articleUrl, extractFaq, fmtDate, onSjcHost } from "@/lib/blogPage";
+import BlogVideo from "@/components/BlogVideo";
 import { BLOG_ORIGIN, getArticle, titlesFor } from "@/lib/blogStore";
 
 // Dynamic on purpose: an article dated today must appear without a deploy, and a scheduled one
@@ -60,6 +61,18 @@ export default async function BlogArticle({ params }: P) {
     author: { "@type": "Person", name: "Steven Barchetti" },
     publisher: { "@type": "Organization", name: "Steven James Consulting", url: BLOG_ORIGIN },
   };
+  const abs = (u: string) => (u.startsWith("/") ? `${BLOG_ORIGIN}${u}` : u);
+  const videoLd = a.video_url
+    ? {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: a.title,
+        description: a.meta_description,
+        thumbnailUrl: abs(a.video_poster || a.hero_image || "/opengraph-image.png"),
+        contentUrl: abs(a.video_url),
+        uploadDate: a.publish_date,
+      }
+    : null;
   const faqLd = faq.length
     ? {
         "@context": "https://schema.org",
@@ -71,6 +84,7 @@ export default async function BlogArticle({ params }: P) {
   return (
     <BlogShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(posting) }} />
+      {videoLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(videoLd) }} /> : null}
       {faqLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(faqLd) }} /> : null}
       <article className="narrow">
         <p className="eyebrow">
@@ -81,6 +95,7 @@ export default async function BlogArticle({ params }: P) {
         <p className="byline">
           By Steven Barchetti · <time dateTime={a.publish_date}>{fmtDate(a.publish_date)}</time>
         </p>
+        {a.video_url ? <BlogVideo src={a.video_url} poster={a.video_poster} captions={a.video_captions} title={a.title} /> : null}
         {a.hero_image ? <img className="hero" src={a.hero_image} alt="" /> : null}
         <div className="body" dangerouslySetInnerHTML={{ __html: a.answer_html }} />
 
