@@ -63,7 +63,7 @@ e.g. `<a href="/speed-to-lead">`); one natural line in the body on what the disc
 `<h2 id="sources">Sources</h2><ol><li id="src-N"><a href="URL" target="_blank" rel="noopener">Title</a>,
 Publisher</li></ol>`. No `<script>`, `<style>`, `<iframe>`, inline handlers.
 
-`video_script`: plain text Steven's AI twin speaks, 90-145 words (a clip must stay under 60 seconds), drawn ONLY from
+`video_script`: plain text Steven's AI twin speaks, 55-80 words (a clip is about 30 seconds; Steven 2026-12-04: 30s keeps the API near $45/month), drawn ONLY from
 that article's own text (same facts, same cites, nothing new; the same voice and fact laws apply). Short spoken
 lines, a hook first, no HTML, no stage directions. It must end with exactly: `The full answer is on my website,
 stevenjamesconsulting.com.` Example: `blog/articles/how-fast-should-you-respond-to-a-new-lead.json`. Never write
