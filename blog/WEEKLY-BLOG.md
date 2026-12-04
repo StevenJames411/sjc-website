@@ -53,7 +53,7 @@ A week: 7 different series, never two from the same series on back-to-back days.
   keyword), "primary_keyword", "secondary_keywords" (8-15 real search phrases), "answer_html",
   "sources": [{"n","title","publisher","url"}], "related": ["<blog slug>", ...] (only slugs already in blog/articles),
   "series", "publish_date": "YYYY-MM-DD",
-  "video_url", "video_poster", "video_captions" (all three optional: set by the video step, not the writer) }
+  "video_script" (see below), "video_url", "video_poster", "video_captions" (these three optional: set by the video step, never by the writer) }
 ```
 answer_html: a direct 2-3 sentence answer first (`<p><strong>..</strong>..</p>`) so an AI answer engine can lift it;
 then 1,500-2,500 words of real substance in `<h2>`/`<h3>`, lists and at least one `<table>`; inline cites
@@ -63,6 +63,13 @@ e.g. `<a href="/speed-to-lead">`); one natural line in the body on what the disc
 `<h2 id="sources">Sources</h2><ol><li id="src-N"><a href="URL" target="_blank" rel="noopener">Title</a>,
 Publisher</li></ol>`. No `<script>`, `<style>`, `<iframe>`, inline handlers.
 
+`video_script`: plain text Steven's AI twin speaks, 90-145 words (a clip must stay under 60 seconds), drawn ONLY from
+that article's own text (same facts, same cites, nothing new; the same voice and fact laws apply). Short spoken
+lines, a hook first, no HTML, no stage directions. It must end with exactly: `The full answer is on my website,
+stevenjamesconsulting.com.` Example: `blog/articles/how-fast-should-you-respond-to-a-new-lead.json`. Never write
+`video_url`: the cloud job `blog/make_clips.py` (Action `blog-clips.yml`, runs after the load) renders it with HeyGen
+(Avatar 6 Turbo, 1080p, 9:16) with no approval step and fills `video_url`/`video_poster`.
+
 ## The job, in order (every Thursday)
 1. `git pull`. Read every file in `blog/articles/`: the last `publish_date` and every slug and title (never repeat a
    topic; a topic may come back only from a clearly new angle).
@@ -70,5 +77,5 @@ Publisher</li></ol>`. No `<script>`, `<style>`, `<iframe>`, inline handlers.
    verified on the maker's own page within the last 14 days.
 3. Write all 7 (parallel subagents), then fact-check each with a SEPARATE subagent that did not write it: every
    number traced to its cited page, every URL loads, no laws above broken. Fix in place.
-4. `python3 blog/check.py` must print OK (schema, dates, laws, no duplicate slugs).
+4. `python3 blog/check.py` must print OK (schema, dates, laws, video_script length and closing line, no duplicate slugs).
 5. `git add blog/articles && git commit -m "SJC blog: 7 articles <first> to <last>" && git pull --rebase && git push`.

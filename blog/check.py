@@ -28,6 +28,11 @@ for f in sorted(D.glob("*.json")):
     if a.get("series") not in SERIES: probs.append(f"{f.name}: unknown series {a.get('series')}")
     for k in ("video_url", "video_poster", "video_captions"):
         if a.get(k) and not re.match(r"(https://|/(?!/))", a[k]): probs.append(f"{f.name}: {k} must be https URL or /path")
+    vs = a.get("video_script")
+    if vs is not None:
+        n = len(vs.split())
+        if not 90 <= n <= 145: probs.append(f"{f.name}: video_script is {n} words (need 90-145, HeyGen clips stay under 60s)")
+        if not vs.rstrip().endswith("The full answer is on my website, stevenjamesconsulting.com."): probs.append(f"{f.name}: video_script must end with the closing line")
     if len(a.get("meta_description", "")) > 160: probs.append(f"{f.name}: meta_description too long")
     h = a.get("answer_html", "")
     for b in BANNED:

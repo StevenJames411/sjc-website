@@ -1,0 +1,54 @@
+name: Make blog AI-twin clips
+# Steven 2026-12-04: no approval step, ever. After the weekly articles load, render a HeyGen twin clip for every article
+# that has a video_script and no video_url, commit the mp4 + poster, and PUT the updated articles to /api/blog.
+# (A push made with GITHUB_TOKEN does not trigger blog-load.yml, so this job loads the articles itself.)
+on:
+  workflow_run:
+    workflows: ["Load blog articles into the live site"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+concurrency: blog-clips
+permissions:
+  contents: write
+jobs:
+  clips:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Render clips
+        env:
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+        run: |
+          if [ -z "$HEYGEN_API_KEY" ]; then echo "::warning::HEYGEN_API_KEY repo secret not set; no clips made"; exit 0; fi
+          pip install -q requests
+          python3 blog/make_clips.py
+      - name: Commit clips
+        run: |
+          git config user.name "sjc-blog-clips"
+          git config user.email "actions@users.noreply.github.com"
+          git add blog/articles blog/clips_state.json public/blog-video
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "SJC blog: AI-twin clips [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: PUT articles to /api/blog
+        env:
+          TOKEN: ${{ secrets.SITE_EDIT_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::warning::SITE_EDIT_TOKEN not set"; exit 0; fi
+          python3 - <<'PY'
+          import json, glob, os, urllib.request
+          arts = [json.load(open(f)) for f in sorted(glob.glob("blog/articles/*.json")) if json.load(open(f)).get("video_url")]
+          for i in range(0, len(arts), 40):
+              req = urllib.request.Request("https://stevenjamesconsulting.com/api/blog", method="PUT",
+                  data=json.dumps({"articles": arts[i:i+40]}).encode(),
+                  headers={"Authorization": "Bearer " + os.environ["TOKEN"], "Content-Type": "application/json"})
+              r = json.load(urllib.request.urlopen(req, timeout=60))
+              if not r.get("ok"): raise SystemExit(f"load refused: {r}")
+              for u in r["upserted"]: print(u["slug"], u["publish_date"], u["status"])
+          PY
