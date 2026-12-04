@@ -79,6 +79,8 @@ const BLOG_CSS = `
 .sjc-blog .empty{padding:40px 0;color:rgba(233,220,203,.7);font-size:17px}
 .sjc-blog .byline{font-size:14px;color:rgba(233,220,203,.62);margin:0 0 30px}
 .sjc-blog .bv{position:relative;width:min(360px,100%);aspect-ratio:9/16;margin:0 auto 34px;border:2px solid #DE8634;border-radius:18px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 0 34px rgba(222,134,52,.28)}
+.sjc-blog .bv{transition:box-shadow .2s,border-color .2s}
+.sjc-blog .bv:hover{border-color:#F6BC76;box-shadow:0 0 48px rgba(246,188,118,.6)}
 .sjc-blog .bv video{width:100%;height:100%;object-fit:cover;display:block}
 .sjc-blog .bv video:fullscreen,.sjc-blog .bv video:-webkit-full-screen{object-fit:contain;background:#000}
 @media (max-width:480px){.sjc-blog .bv{width:100%}}
