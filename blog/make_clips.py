@@ -21,7 +21,8 @@ DRY = "--dry" in sys.argv
 API = "https://api.heygen.com"
 # Steven's digital twin look + his instant voice clone "Steven James Consulting", found 2026-12-04 via
 # GET /v3/avatars/looks?avatar_type=digital_twin&ownership=private and GET /v3/models/audio/voices?type=private.
-AVATAR_ID = "7ceca49aa7bb4c1db97a2ecb0d5a5bf8"
+# Steven 12-04: the look on his website videos = "Smiling professional in white polo" (office). NOT the digital_twin 7ceca49a (recorded in his RV).
+AVATAR_ID = "e690dc411f054d918dad8cd3238908a3"
 VOICE_ID = "9f2959fafe54431ba06be1cb642fbc90"
 # Coordinator 2026-12-04: Avatar 6 Turbo, 1080p, standard tier = $0.05/sec. Never service_tier fast, never 2k. About 30s each (Steven 12-04), warn over 40s.
 ENGINE, RES, MAX_SEC = "heygen-avatar-6-turbo", "1080p", 40
@@ -46,7 +47,7 @@ def get(path, **kw):
 
 def body(a):
     return {"type": "avatar", "avatar_id": AVATAR_ID, "voice_id": VOICE_ID, "script": a["video_script"].strip(),
-            "title": "SJC blog - " + a["slug"], "engine": {"type": ENGINE}, "resolution": RES, "aspect_ratio": "9:16",
+            "title": "SJC blog - " + a["slug"], "engine": {"type": ENGINE}, "resolution": RES, "aspect_ratio": "16:9",
             "voice_settings": {"engine_settings": {"engine_type": "heygen_voice", "model": "heygen-voice-1"}},
             "caption": {"file_format": "srt", "style": "default"}}
 
@@ -65,7 +66,7 @@ arts = {}
 for f in sorted(ART.glob("*.json")):
     a = json.load(open(f))
     if a.get("video_script") and not a.get("video_url"): arts[a["slug"]] = (f, a)
-todo = list(arts)
+todo = list(arts)[:int(os.environ.get("MAX_CLIPS", "99"))]
 print(f"{len(todo)} article(s) need a clip: {', '.join(todo) or '-'}")
 
 me = get("/v3/users/me")
@@ -88,7 +89,7 @@ for slug in todo:
     f, a = arts[slug]
     st = state.setdefault(slug, {})
     if "video_id" not in st:
-        r = requests.post(API + "/v3/videos", headers={**H, "Idempotency-Key": "sjc-blog-" + slug}, json=body(a), timeout=60)
+        r = requests.post(API + "/v3/videos", headers={**H, "Idempotency-Key": "sjc-blog-" + slug + "-" + AVATAR_ID[:8] + "-wide"}, json=body(a), timeout=60)
         if r.status_code >= 400:
             msg = r.text[:300]
             if r.status_code == 402 or re.search(r"insufficient|credit|balance|quota", msg, re.I):
@@ -112,14 +113,16 @@ for slug in todo:
     dur = v.get("duration") or 0
     if dur > MAX_SEC: print(f"::warning::{slug} clip is {dur:.0f}s (over {MAX_SEC}s); shorten its video_script")
     mp4, jpg = OUT / f"{slug}.mp4", OUT / f"{slug}.jpg"
-    download(v.get("captioned_video_url") or v["video_url"], mp4)
-    if mp4.stat().st_size > MAX_MB << 20 and shutil.which("ffmpeg"):
-        small = OUT / f"{slug}.small.mp4"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-c:v", "libx264", "-vf", "scale=720:-2", "-crf", "27", "-preset", "slow",
-                        "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(small)], check=True)
-        small.replace(mp4)
+    # The white-polo look is a wide (16:9) shot: render wide, crop the centre to a full-height 9:16 phone frame
+    # (no white bars), 720x1280 for the web. Burned captions would be cut by the crop, so use the clean video.
+    raw = OUT / f"{slug}.raw.mp4"
+    download(v["video_url"], raw)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-vf", "crop=ih*9/16:ih,scale=720:1280",
+                    "-c:v", "libx264", "-crf", "23", "-preset", "slow", "-c:a", "aac", "-b:a", "128k",
+                    "-movflags", "+faststart", str(mp4)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(mp4), "-frames:v", "1", "-q:v", "3", str(jpg)], check=True)
+    raw.unlink()
     if mp4.stat().st_size > MAX_MB << 20: sys.exit(f"make_clips: {slug}.mp4 is {mp4.stat().st_size >> 20} MB, too big to commit; host it elsewhere")
-    if v.get("thumbnail_url"): download(v["thumbnail_url"], jpg)
     a["video_url"] = f"/blog-video/{slug}.mp4"
     if jpg.exists(): a["video_poster"] = f"/blog-video/{slug}.jpg"
     f.write_text(json.dumps(a, indent=1, ensure_ascii=False) + "\n")
