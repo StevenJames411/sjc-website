@@ -23,8 +23,8 @@ API = "https://api.heygen.com"
 # GET /v3/avatars/looks?avatar_type=digital_twin&ownership=private and GET /v3/models/audio/voices?type=private.
 AVATAR_ID = "7ceca49aa7bb4c1db97a2ecb0d5a5bf8"
 VOICE_ID = "9f2959fafe54431ba06be1cb642fbc90"
-# Coordinator 2026-12-04: Avatar 6 Turbo, 1080p, standard tier = $0.05/sec. Never service_tier fast, never 2k. Under 60s each.
-ENGINE, RES, MAX_SEC = "heygen-avatar-6-turbo", "1080p", 60
+# Coordinator 2026-12-04: Avatar 6 Turbo, 1080p, standard tier = $0.05/sec. Never service_tier fast, never 2k. About 30s each (Steven 12-04), warn over 40s.
+ENGINE, RES, MAX_SEC = "heygen-avatar-6-turbo", "1080p", 40
 MAX_MB = 24
 SITE = "https://stevenjamesconsulting.com"
 

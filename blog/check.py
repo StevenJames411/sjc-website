@@ -31,7 +31,7 @@ for f in sorted(D.glob("*.json")):
     vs = a.get("video_script")
     if vs is not None:
         n = len(vs.split())
-        if not 90 <= n <= 145: probs.append(f"{f.name}: video_script is {n} words (need 90-145, HeyGen clips stay under 60s)")
+        if not 55 <= n <= 80: probs.append(f"{f.name}: video_script is {n} words (need 55-80, clips are about 30s)")
         if not vs.rstrip().endswith("The full answer is on my website, stevenjamesconsulting.com."): probs.append(f"{f.name}: video_script must end with the closing line")
     if len(a.get("meta_description", "")) > 160: probs.append(f"{f.name}: meta_description too long")
     h = a.get("answer_html", "")
