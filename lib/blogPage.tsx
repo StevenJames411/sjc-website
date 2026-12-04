@@ -38,7 +38,7 @@ const stripTags = (s: string) =>
 export function extractFaq(html: string): { q: string; a: string }[] {
   const start = html.search(/<h2[^>]*>\s*Frequently asked questions\s*<\/h2>/i);
   if (start < 0) return [];
-  const rest = html.slice(start).replace(/^<h2[^>]*>.*?<\/h2>/is, "");
+  const rest = html.slice(start).replace(/^<h2[^>]*>[\s\S]*?<\/h2>/i, "");
   const end = rest.search(/<h2[\s>]/i);
   const block = end < 0 ? rest : rest.slice(0, end);
   const out: { q: string; a: string }[] = [];

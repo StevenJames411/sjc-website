@@ -85,7 +85,7 @@ export default async function BlogArticle({ params }: P) {
         <div className="body" dangerouslySetInnerHTML={{ __html: a.answer_html }} />
 
         {!hasSourcesInBody && a.sources.length ? (
-          <section className="block" id="sources">
+          <div className="block" id="sources">
             <h2>Sources</h2>
             <ol>
               {a.sources.map((s, i) => (
@@ -95,28 +95,28 @@ export default async function BlogArticle({ params }: P) {
                 </li>
               ))}
             </ol>
-          </section>
+          </div>
         ) : null}
 
         {related.length ? (
-          <section className="block">
+          <div className="block">
             <h2>Keep reading</h2>
             <ul>
               {related.map((r) => (
                 <li key={r}><a href={`/blog/${r}`}>{relatedTitles[r]}</a></li>
               ))}
             </ul>
-          </section>
+          </div>
         ) : null}
 
-        <section className="cta">
+        <div className="cta">
           <h2>Want AI employees working inside your business?</h2>
           <p>Tell us about your company and we will tell you honestly whether we are a fit.</p>
           <div className="btns">
             <a className="primary" href="/apply">Apply To Work With Us</a>
             <a className="ghost" href="/contact">Contact Us</a>
           </div>
-        </section>
+        </div>
       </article>
     </BlogShell>
   );
