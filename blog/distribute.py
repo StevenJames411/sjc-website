@@ -1,18 +1,20 @@
 """distribute.py - every SJC blog article gets its social posts, scheduled in SJC's GoHighLevel Social Planner, each with a tracked smart link.
 
-Per article (blog/articles/<slug>.json), the slides come from the article itself, never hand-written:
-  slide 1 the title as the hook, slide 2 the bold opening answer, slides 3-4 the first two H2 headings, last slide the pointer to the site.
-  A second opening (answer first, headings reversed) runs 10 days later.
-Renders 1080x1920 video + 1080x1350 swipe stills + 1080x1080 card -> Desktop/SJC WORK/SJC - Blog Articles - Social Posts.
-Live: uploads each video INTO GHL media (TikTok rejects video from outside domains, 11-11), makes one smart link per platform
-(b-<code>-<fb|ig|tt|yt|li|pin|th|gbp> -> /blog/<slug>), and schedules one post per connected account on publish_date 11:30 AM Central
-(Google Business 1:00 PM, card + Learn more) and again 10 days later. Idempotent via blog/distribute_state.json.
+Per article (blog/articles/<slug>.json), written from the article itself, never by hand:
+  every video platform (Facebook, Instagram, TikTok, YouTube Shorts, LinkedIn, Threads) posts the article's own AI-twin clip
+  (public/blog-video/<slug>.mp4, the video_url field); an article with no video_url gets no video posts.
+  Caption = the title as the hook + the bold opening answer, trimmed per platform. Instagram and TikTok say "Link in bio".
+  Google Business Profile gets the 1080x1080 title card + Learn more. Pinterest is skipped for SJC.
+Live: uploads the clip INTO GHL media (TikTok rejects video from outside domains, 11-11), makes one smart link per platform
+(b-<code>-<fb|ig|tt|yt|li|th|gbp> -> /blog/<slug>), and schedules one post per connected account on publish_date 11:30 AM Central
+(Google Business 1:00 PM) and a second post 10 days later. A time already past moves to tomorrow 12:30 PM Central, never the past.
+Idempotent via blog/distribute_state.json.
 
-usage: python3 blog/distribute.py --dry <slug>...      plan + render, no upload, no links, no scheduling (no slug = every article)
+usage: python3 blog/distribute.py --dry <slug>...      plan only, no upload, no links, no scheduling (no slug = every article)
        python3 blog/distribute.py <slug>...            the real thing
        --articles DIR  read articles from another folder (testing)
 """
-import hashlib, html, json, os, re, subprocess, sys
+import hashlib, html, json, os, re, sys
 from datetime import datetime, timedelta
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
@@ -23,6 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ARGS = sys.argv[1:]
 DRY = "--dry" in ARGS
 ARTDIR = ARGS[ARGS.index("--articles") + 1] if "--articles" in ARGS else os.path.join(HERE, "articles")
+SAMPLE = "--sample" in ARGS
+VERBOSE = "--verbose" in ARGS
 SLUGS = [a for i, a in enumerate(ARGS) if not a.startswith("--") and (i == 0 or ARGS[i - 1] != "--articles")]
 OUT = "/Users/stevenbarchetti/Desktop/SJC WORK/SJC - Blog Articles - Social Posts"
 STATE = os.path.join(HERE, "distribute_state.json")
@@ -30,7 +34,7 @@ SITE = "https://stevenjamesconsulting.com"
 B = "https://services.leadconnectorhq.com"
 GO = "https://agent-sjc.onrender.com/go-admin/api/links?c=sjc"
 CT, UTC = ZoneInfo("America/Chicago"), ZoneInfo("UTC")
-AT, GBP_AT = "11:30", "13:00"
+AT, GBP_AT, LATE_AT = "11:30", "13:00", "12:30"
 SIG = "Steven Barchetti, Steven James Consulting"
 USER_FALLBACK = "aGWUixCwl0AQAFkFNU9Q"   # the agency user that creates SJC's posts (realtor-content-engine agents/sjc/agent.json)
 
@@ -41,13 +45,11 @@ H = {"Authorization": f"Bearer {TOK}", "Version": "2021-07-28", "Accept": "appli
 
 # platform key -> (abbrev, label); keys come from the accounts GHL lists at run time
 PLAT = {"facebook": ("fb", "Facebook"), "instagram": ("ig", "Instagram"), "tiktok": ("tt", "TikTok"), "youtube": ("yt", "YouTube"),
-        "linkedin": ("li", "LinkedIn"), "linkedin_page": ("lipg", "LinkedIn page"), "pinterest": ("pin", "Pinterest"),
+        "linkedin": ("li", "LinkedIn"), "linkedin_page": ("lipg", "LinkedIn page"),
         "threads": ("th", "Threads"), "google": ("gbp", "Google Business Profile")}
 SERIES = {"speed-to-lead": "Speed to Lead", "websites": "Websites", "reviews": "Five Star Reviews", "crm-mastery": "CRM Mastery",
           "content": "Content Engine", "paid-ads": "Paid Ads", "ai-this-week": "AI this week", "the-playbook": "The playbook",
           "legacy-software": "Legacy software"}
-MUSIC = {"speed-to-lead": "buyer-bright-pop", "reviews": "buyer-bright-pop", "paid-ads": "buyer-bright-pop",
-         "websites": "own-numbers-corporate-warm", "crm-mastery": "own-numbers-corporate-warm", "legacy-software": "own-numbers-corporate-warm"}
 state = json.load(open(STATE)) if os.path.exists(STATE) else {}
 def save(): json.dump(state, open(STATE, "w"), indent=1)
 
@@ -77,21 +79,34 @@ def clean(t): return re.sub(r"\s+", " ", html.unescape(t)).strip()
 def sentences(t): return re.split(r"(?<=[.!?])\s+(?=[A-Z\"'])", t)
 
 
-def pieces(a):
+BAD = re.compile(r"\$|\b(fuck|shit|damn|bitch|ass(hole)?)\b|AI agents?", re.I)
+LIMIT = {"threads": 460, "instagram": 1500, "tiktok": 1500, "facebook": 1500, "linkedin": 1500, "linkedin_page": 1500, "youtube": 1500}
+
+
+def answer_of(a):
     p = P(); p.feed(a["answer_html"])
     answer = clean(p.first_strong or "")
-    heads = [clean(h) for h in p.h2 if not re.match(r"(frequently|sources|faq)", clean(h), re.I) and clean(h)][:2]
     if not answer: raise ValueError(f"{a['slug']}: no bold opening answer in answer_html")
-    ss = sentences(answer); short = ss[0]
-    for s_ in ss[1:]:
-        if len(short) + len(s_) < 260: short += " " + s_
-    kick = SERIES.get(a.get("series"), "Steven James Consulting")
-    last = ("dark", {"kicker": "Steven James Consulting", "big": "Full answer on stevenjamesconsulting.com"})
-    hs = lambda hh: [("dark" if i % 2 == 0 else "tan", {"kicker": "Inside", "big": h}) for i, h in enumerate(hh)]
-    o1 = [("dark", {"kicker": kick, "big": a["title"]}), ("light", {"kicker": "The short answer", "mid": short})] + hs(heads) + [last]
-    o2 = [("dark", {"kicker": kick, "big": ss[0]}), ("light", {"kicker": "The question", "mid": a["title"]})] + hs(heads[::-1]) + [last]
-    caption = short if len(short) <= 300 else ss[0]
-    return [{"n": 1, "slides": o1}, {"n": 2, "slides": o2}], caption
+    ss = [x for x in sentences(answer) if not BAD.search(x)]
+    if not ss: raise ValueError(f"{a['slug']}: every opening sentence trips the caption laws")
+    return ss
+
+
+def caption(a, plat, n, link_line):
+    ss = answer_of(a); title = a["title"]
+    head = title if n == 1 else ss[0]
+    rest = ss if n == 1 else ss[1:] + [title]
+    tail = f"\n\n{SIG}\n{link_line}"
+    room = LIMIT.get(plat, 1500) - len(head) - len(tail) - 4
+    body = ""
+    for x in rest:
+        if len(body) + len(x) + 1 <= room: body = (body + " " + x).strip()
+    return f"{head}\n\n{body}{tail}" if body else f"{head}{tail}"
+
+
+def video_path(a):
+    v = a.get("video_url")
+    return os.path.join(HERE, "..", "public", v.lstrip("/")) if v else None
 
 
 # ---------- render (look copied from realtor-content-engine/engine/sjc_render.py) ----------
@@ -142,32 +157,18 @@ def slide(st, s, W, Ht):
     return img
 
 
-def render(name, sl, series):
-    os.makedirs(OUT, exist_ok=True); tmp = os.path.join(OUT, f".{name}"); os.makedirs(tmp, exist_ok=True)
-    for i, (st, s) in enumerate(sl, 1):
-        slide(st, s, 1080, 1350).save(f"{OUT}/{name}-slide-{i}.jpg", quality=92)
-        slide(st, s, 1080, 1920).save(f"{tmp}/v{i}.png")
-    slide(*sl[0], 1080, 1080).save(f"{OUT}/{name}-card.jpg", quality=92)
-    durs = [4.2] + [4.2] * (len(sl) - 1); ins, flt = [], []
-    for i, dur in enumerate(durs, 1):
-        ins += ["-loop", "1", "-t", str(dur), "-i", f"{tmp}/v{i}.png"]; fr = int(dur * 30)
-        flt.append(f"[{i-1}:v]scale=1188:2112,zoompan=z='1+0.06*on/{fr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={fr}:s=1080x1920:fps=30,format=yuv420p,setsar=1[s{i}]")
-    chain, last, t = [], "s1", durs[0]
-    for i in range(2, len(durs) + 1):
-        chain.append(f"[{last}][s{i}]xfade=transition=fade:duration=0.5:offset={t - 0.5:.2f}[x{i}]"); last, t = f"x{i}", t + durs[i - 1] - 0.5
-    track = os.path.join(HERE, "music", MUSIC.get(series, "backyard-cinematic-calm") + ".mp3")
-    fc = ";".join(flt + chain) + f";[{len(durs)}:a]atrim=0:{t:.2f},volume=0.55,afade=t=in:d=0.6,afade=t=out:st={max(0, t - 1.5):.2f}:d=1.5[aud]"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *ins, "-i", track, "-filter_complex", fc, "-map", f"[{last}]", "-map", "[aud]",
-                    "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-c:a", "aac", "-shortest", "-movflags", "+faststart", f"{OUT}/{name}.mp4"], check=True)
-    for f_ in os.listdir(tmp): os.remove(os.path.join(tmp, f_))
-    os.rmdir(tmp)
+def render_card(a):
+    os.makedirs(OUT, exist_ok=True)
+    kick = SERIES.get(a.get("series"), "Steven James Consulting")
+    slide("dark", {"kicker": kick, "big": a["title"]}, 1080, 1080).save(f"{OUT}/{a['slug']}-card.jpg", quality=92)
 
 
 # ---------- GHL ----------
 def utc(day, hm):
-    t = datetime.strptime(f"{day} {hm}", "%Y-%m-%d %H:%M").replace(tzinfo=CT).astimezone(UTC)
-    t = max(t, datetime.now(UTC) + timedelta(minutes=15))   # GHL refuses past times
-    return t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    t = datetime.strptime(f"{day} {hm}", "%Y-%m-%d %H:%M").replace(tzinfo=CT)
+    if t.astimezone(UTC) < datetime.now(UTC) + timedelta(minutes=30):
+        t = datetime.strptime(f"{(datetime.now(CT) + timedelta(days=1)).strftime('%Y-%m-%d')} {LATE_AT}", "%Y-%m-%d %H:%M").replace(tzinfo=CT)
+    return t.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
 def accounts():
@@ -209,23 +210,18 @@ def post(body):
     return ((r.json().get("results") or {}).get("post") or {}).get("_id") or "ok"
 
 
-def body(plat, acct, user, pin, caption, hook, url, video, card, at, art_url):
+def body(plat, acct, user, cap, hook, video, card, at):
     if plat == "google":
-        return {"accountIds": [acct["id"]], "userId": user, "type": "post", "status": "scheduled", "summary": f"{caption}\n\n{SIG}",
+        return {"accountIds": [acct["id"]], "userId": user, "type": "post", "status": "scheduled", "summary": cap,
                 "scheduleDate": at, "media": [{"url": card, "type": "image/jpeg"}],
-                "gmbPostDetails": {"gmbEventType": "STANDARD", "actionType": "learn_more", "url": url}}
-    b = {"accountIds": [acct["id"]], "userId": user, "type": "post", "status": "scheduled", "scheduleDate": at,
-         "summary": f"{caption}\n\n{SIG}\nFull answer: {url}",
+                "gmbPostDetails": {"gmbEventType": "STANDARD", "actionType": "learn_more", "url": cap.rsplit("Full answer: ", 1)[-1].strip()}}
+    b = {"accountIds": [acct["id"]], "userId": user, "type": "post", "status": "scheduled", "scheduleDate": at, "summary": cap,
          "media": [{"url": video, "type": "video/mp4"}], "mediaOptimization": True}
     if plat == "facebook": b["facebookPostDetails"] = {"type": "reel"}
     if plat == "instagram": b["instagramPostDetails"] = {"type": "reel"}
     if plat == "youtube": b["youtubePostDetails"] = {"privacyLevel": "public", "type": "short", "title": hook[:100]}
     if plat == "tiktok": b["tiktokPostDetails"] = {"privacyLevel": "PUBLIC_TO_EVERYONE", "promoteOtherBrand": False, "enableComment": True,
                                                    "enableDuet": True, "enableStitch": True, "videoDisclosure": False, "promoteYourBrand": False}
-    if plat == "pinterest":
-        if not pin: raise RuntimeError("no Pinterest board found on an earlier pin; make one pin by hand so the board can be copied")
-        b["pinterestPostDetails"] = {"link": url, "title": hook[:100], "pinterestBoards": pin["pinterestBoards"], "boardIds": pin["boardIds"]}
-    if plat == "threads": b["media"] = [{"url": card, "type": "image/jpeg"}]
     return b
 
 
@@ -237,57 +233,61 @@ def main():
     arts = {}
     for f in sorted(os.listdir(ARTDIR)) if os.path.isdir(ARTDIR) else []:
         if f.endswith(".json"): a = json.load(open(os.path.join(ARTDIR, f))); arts[a["slug"]] = a
-    todo = [arts[s] for s in (SLUGS or arts) if s in arts]
+    todo = [arts[s] for s in (SLUGS or sorted(arts, key=lambda k: arts[k]["publish_date"])) if s in arts]
     for s in SLUGS:
         if s not in arts: print(f"NOT FOUND: {s}")
     if not todo: print(f"no articles in {ARTDIR}"); return
     accts = accounts()
     print("connected accounts:", {k: f"{PLAT[k][0]} ({v.get('name') or v.get('type')})" for k, v in accts.items()})
-    user = USER_FALLBACK; pin = None
+    print("not connected:", [PLAT[k][1] for k in PLAT if k not in accts])
+    user = USER_FALLBACK
     if not DRY:
-        rp = recent_posts()
-        user = next((p["createdBy"] for p in rp if p.get("createdBy")), USER_FALLBACK)
-        pin = next((p["pinterestPostDetails"] for p in rp if p["platform"] == "pinterest" and p.get("pinterestPostDetails")), None)
+        user = next((p["createdBy"] for p in recent_posts() if p.get("createdBy")), USER_FALLBACK)
     failed, n = [], 0
     for a in todo:
         slug, url_dest = a["slug"], f"{SITE}/blog/{a['slug']}"
         code = f"b-{code_for(slug)}"
-        pcs, caption = pieces(a)
+        vp = video_path(a); has_video = bool(vp and os.path.exists(vp))
         days = [a["publish_date"], (datetime.strptime(a["publish_date"], "%Y-%m-%d") + timedelta(days=10)).strftime("%Y-%m-%d")]
-        print(f"\n=== {slug}  ({a.get('series')})  publish {days[0]}, second opening {days[1]}\n    caption: {caption}")
-        for pc in pcs: print(f"    opening {pc['n']} slides:", " | ".join((s.get('big') or s.get('mid'))[:60] for _, s in pc["slides"]))
+        print(f"\n=== {slug}  ({a.get('series')})  publish {days[0]}, second post {days[1]}")
+        if not has_video: print("    NO video_url / file missing: video posts skipped, Google Business post only")
+        plats = {k: v for k, v in accts.items() if k == "google" or has_video}
         s = state.setdefault(slug, {}) if not DRY else state.get(slug, {})
-        for pc in pcs:
-            name = f"{slug}-o{pc['n']}"
-            if not os.path.exists(f"{OUT}/{name}.mp4") or DRY or not s.get(f"video{pc['n']}"): render(name, pc["slides"], a.get("series"))
-        for plat in accts:
+        render_card(a)
+        for plat in plats:
             ab = PLAT[plat][0]; lslug = f"{code}-{ab}"
-            print(f"    {PLAT[plat][1]:24s} link /go/{lslug}  " + "  ".join(f"o{pc['n']} {days[i]} {GBP_AT if plat == 'google' else AT} CT -> {utc(days[i], GBP_AT if plat == 'google' else AT)}" for i, pc in enumerate(pcs)))
-        if DRY: continue
-        for plat, acct in accts.items():
-            ab = PLAT[plat][0]; lslug = f"{code}-{ab}"
+            print(f"    {PLAT[plat][1]:24s} link /go/{lslug}  " + "  ".join(f"p{i+1} {days[i]} {GBP_AT if plat == 'google' else AT} CT -> {utc(days[i], GBP_AT if plat == 'google' else AT)}" for i in range(2)))
+        def cap(plat, k):
+            ab = PLAT[plat][0]
+            line = "Link in bio" if plat in ("instagram", "tiktok") else f"Full answer: {SITE}/go/{code}-{ab}"
+            return caption(a, plat, k, line)
+        if DRY:
+            for plat in plats:
+                if SAMPLE and a is todo[0] or plat in ("instagram", "threads", "google", "linkedin") and VERBOSE: print(f"    --- {PLAT[plat][1]} caption 1 ({len(cap(plat, 1))} chars):\n" + cap(plat, 1).replace("\n", "\n      "))
+            continue
+        for plat in plats:
+            ab = PLAT[plat][0]
             if not s.get("links", {}).get(ab):
-                try: link(lslug, url_dest, f"Blog - {a['title'][:60]} - {PLAT[plat][1]}"); s.setdefault("links", {})[ab] = True; save()
-                except Exception as e: failed.append(f"{slug} link {ab}: {e}"); continue
-        for i, pc in enumerate(pcs):
-            k = pc["n"]; name = f"{slug}-o{k}"
-            try:
-                if not s.get(f"video{k}"): s[f"video{k}"] = upload(f"{OUT}/{name}.mp4", "video/mp4"); save()
-                if "google" in accts and not s.get(f"card{k}"): s[f"card{k}"] = upload(f"{OUT}/{name}-card.jpg", "image/jpeg"); save()
-            except Exception as e: failed.append(f"{name} upload: {e}"); continue
-            hook = (pc["slides"][0][1].get("big") or a["title"])
-            for plat, acct in accts.items():
+                try: link(f"{code}-{ab}", url_dest, f"Blog - {a['title'][:60]} - {PLAT[plat][1]}"); s.setdefault("links", {})[ab] = True; save()
+                except Exception as e: failed.append(f"{slug} link {ab}: {e}")
+        try:
+            if has_video and not s.get("video"): s["video"] = upload(vp, "video/mp4"); save()
+            if "google" in plats and not s.get("card"): s["card"] = upload(f"{OUT}/{slug}-card.jpg", "image/jpeg"); save()
+        except Exception as e: failed.append(f"{slug} upload: {e}"); continue
+        for i in range(2):
+            k = i + 1
+            for plat, acct in plats.items():
                 key = f"o{k}:{PLAT[plat][0]}"
                 if s.get(key) or not s.get("links", {}).get(PLAT[plat][0]): continue
                 try:
                     at = utc(days[i], GBP_AT if plat == "google" else AT)
-                    s[key] = post(body(plat, acct, user, pin, caption, hook, f"{SITE}/go/{code}-{PLAT[plat][0]}", s[f"video{k}"], s.get(f"card{k}"), at, url_dest)); save(); n += 1
-                except Exception as e: failed.append(f"{name} {plat}: {e}")
+                    s[key] = post(body(plat, acct, user, cap(plat, k), a["title"], s.get("video"), s.get("card"), at)); save(); n += 1
+                except Exception as e: failed.append(f"{slug} p{k} {plat}: {e}")
         if not s.get("verified") and s.get("links", {}).get("fb"):
             r = requests.get(f"{SITE}/go/{code}-fb", allow_redirects=False, timeout=30)
             s["verified"] = r.status_code; save(); print(f"    redirect check /go/{code}-fb -> {r.status_code} {r.headers.get('location', '')[:120]}")
     if not DRY: print("RESULT", json.dumps({"posts_scheduled": n, "failed": failed}))
-    else: print("\nDRY RUN: rendered to", OUT, "- nothing uploaded, no links, nothing scheduled")
+    else: print("\nDRY RUN: card rendered to", OUT, "- nothing uploaded, no links, nothing scheduled")
 
 
 if __name__ == "__main__":
