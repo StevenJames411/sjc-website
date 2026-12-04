@@ -37,7 +37,9 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
         <h1>Frontier AI on top of<br />the software you already pay for.</h1>
         <div className="why">
           <p className="lede">
-            Two words you are going to hear a lot this year, and what they mean for your business.
+            Two terms you will hear a lot this year,
+            <br />
+            and what they mean for your business.
           </p>
           <p>
             <strong>Legacy software</strong> is the software you already run your business on. Your website, your phone
