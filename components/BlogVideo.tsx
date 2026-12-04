@@ -15,6 +15,9 @@ export default function BlogVideo({ src, poster, captions, title }: { src: strin
     v.muted = false;
     setStarted(true);
     v.play().catch(() => {});
+    // Steven 12-04: full screen on a PHONE only; on a laptop/desktop it plays right there on the page.
+    const phone = window.matchMedia("(pointer: coarse)").matches && Math.min(window.innerWidth, window.innerHeight) < 820;
+    if (!phone) return;
     if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
     else if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
   };
@@ -33,7 +36,7 @@ export default function BlogVideo({ src, poster, captions, title }: { src: strin
         {captions ? <track kind="captions" srcLang="en" label="English" src={captions} /> : null}
       </video>
       {!started ? (
-        <button type="button" className="sjc-midplay" aria-label="Play the video full screen" onClick={(e) => { e.stopPropagation(); go(); }}>
+        <button type="button" className="sjc-midplay" aria-label="Play the video" onClick={(e) => { e.stopPropagation(); go(); }}>
           <div style={{ width: 0, height: 0, borderTop: "16px solid transparent", borderBottom: "16px solid transparent", borderLeft: "26px solid #DE8634", marginLeft: 7 }} />
         </button>
       ) : null}
