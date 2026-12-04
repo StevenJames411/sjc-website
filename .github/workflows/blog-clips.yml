@@ -25,8 +25,8 @@ jobs:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
         run: |
           if [ -z "$HEYGEN_API_KEY" ]; then echo "::warning::HEYGEN_API_KEY repo secret not set; no clips made"; exit 0; fi
-          pip install -q requests
-          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q requests pillow
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core)
           python3 blog/make_clips.py
       - name: Commit clips
         if: always()
