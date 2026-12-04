@@ -121,6 +121,12 @@ for slug in todo:
                     "-movflags", "+faststart", str(mp4)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(mp4), "-frames:v", "1", "-q:v", "3", str(jpg)], check=True)
     raw.unlink()
+    # Steven 12-04: captions burned in, inside the social safe zone (blog/caption.py), from HeyGen's own timings.
+    if v.get("subtitle_url"):
+        srt = OUT / f"{slug}.srt"; download(v["subtitle_url"], srt)
+        capd = OUT / f"{slug}.cap.mp4"
+        subprocess.run([sys.executable, str(HERE / "caption.py"), str(mp4), str(srt), str(capd)], check=True)
+        capd.replace(mp4); srt.unlink()
     if mp4.stat().st_size > MAX_MB << 20: sys.exit(f"make_clips: {slug}.mp4 is {mp4.stat().st_size >> 20} MB, too big to commit; host it elsewhere")
     a["video_url"] = f"/blog-video/{slug}.mp4"
     if jpg.exists(): a["video_poster"] = f"/blog-video/{slug}.jpg"
