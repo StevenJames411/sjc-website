@@ -17,6 +17,7 @@ jobs:
         env:
           TOKEN: ${{ secrets.SITE_EDIT_TOKEN }}
         run: |
+          if [ -z "$TOKEN" ]; then echo "::warning::SITE_EDIT_TOKEN repo secret not set; articles not loaded"; exit 0; fi
           python3 - <<'EOF'
           import json, glob, os, urllib.request
           arts = [json.load(open(f)) for f in sorted(glob.glob("blog/articles/*.json"))]
