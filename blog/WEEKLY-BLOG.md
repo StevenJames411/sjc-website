@@ -52,7 +52,8 @@ A week: 7 different series, never two from the same series on back-to-back days.
 { "slug", "title" (the H1, phrased the way a searcher asks it), "meta_description" (<=155 chars, has the primary
   keyword), "primary_keyword", "secondary_keywords" (8-15 real search phrases), "answer_html",
   "sources": [{"n","title","publisher","url"}], "related": ["<blog slug>", ...] (only slugs already in blog/articles),
-  "series", "publish_date": "YYYY-MM-DD" }
+  "series", "publish_date": "YYYY-MM-DD",
+  "video_url", "video_poster", "video_captions" (all three optional: set by the video step, not the writer) }
 ```
 answer_html: a direct 2-3 sentence answer first (`<p><strong>..</strong>..</p>`) so an AI answer engine can lift it;
 then 1,500-2,500 words of real substance in `<h2>`/`<h3>`, lists and at least one `<table>`; inline cites

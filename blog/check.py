@@ -26,6 +26,8 @@ for f in sorted(D.glob("*.json")):
     try: datetime.date.fromisoformat(a.get("publish_date", ""))
     except Exception: probs.append(f"{f.name}: bad publish_date")
     if a.get("series") not in SERIES: probs.append(f"{f.name}: unknown series {a.get('series')}")
+    for k in ("video_url", "video_poster", "video_captions"):
+        if a.get(k) and not re.match(r"(https://|/(?!/))", a[k]): probs.append(f"{f.name}: {k} must be https URL or /path")
     if len(a.get("meta_description", "")) > 160: probs.append(f"{f.name}: meta_description too long")
     h = a.get("answer_html", "")
     for b in BANNED:

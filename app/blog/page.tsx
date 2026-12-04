@@ -45,7 +45,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
           <div className="grid">
             {rows.map((a) => (
               <a key={a.slug} className="card" href={`/blog/${a.slug}`}>
-                {a.hero_image ? <img src={a.hero_image} alt="" loading="lazy" /> : null}
+                {a.hero_image || a.video_poster ? <img src={a.hero_image || a.video_poster} alt="" loading="lazy" /> : null}
                 <div className="in">
                   <span className="meta">{[a.series, fmtDate(a.publish_date)].filter(Boolean).join(" · ")}</span>
                   <h2>{a.title}</h2>
