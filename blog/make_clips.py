@@ -22,7 +22,7 @@ API = "https://api.heygen.com"
 # Steven's digital twin look + his instant voice clone "Steven James Consulting", found 2026-12-04 via
 # GET /v3/avatars/looks?avatar_type=digital_twin&ownership=private and GET /v3/models/audio/voices?type=private.
 # Steven 12-04: the look on his website videos = "Smiling professional in white polo" (office). NOT the digital_twin 7ceca49a (recorded in his RV).
-AVATAR_ID = "e690dc411f054d918dad8cd3238908a3"
+AVATAR_ID = "a062d4692850478a879f66b559d44860"  # White polo - TALL 9x16 (blog clips), Look Studio Portrait, 12-04
 VOICE_ID = "9f2959fafe54431ba06be1cb642fbc90"
 # Coordinator 2026-12-04: Avatar 6 Turbo, 1080p, standard tier = $0.05/sec. Never service_tier fast, never 2k. About 30s each (Steven 12-04), warn over 40s.
 ENGINE, RES, MAX_SEC = "heygen-avatar-6-turbo", "1080p", 40
@@ -47,7 +47,7 @@ def get(path, **kw):
 
 def body(a):
     return {"type": "avatar", "avatar_id": AVATAR_ID, "voice_id": VOICE_ID, "script": a["video_script"].strip(),
-            "title": "SJC blog - " + a["slug"], "engine": {"type": ENGINE}, "resolution": RES, "aspect_ratio": "16:9",
+            "title": "SJC blog - " + a["slug"], "engine": {"type": ENGINE}, "resolution": RES, "aspect_ratio": "9:16",
             "voice_settings": {"engine_settings": {"engine_type": "heygen_voice", "model": "heygen-voice-1"}},
             "caption": {"file_format": "srt", "style": "default"}}
 
@@ -113,11 +113,10 @@ for slug in todo:
     dur = v.get("duration") or 0
     if dur > MAX_SEC: print(f"::warning::{slug} clip is {dur:.0f}s (over {MAX_SEC}s); shorten its video_script")
     mp4, jpg = OUT / f"{slug}.mp4", OUT / f"{slug}.jpg"
-    # The white-polo look is a wide (16:9) shot: render wide, crop the centre to a full-height 9:16 phone frame
-    # (no white bars), 720x1280 for the web. Burned captions would be cut by the crop, so use the clean video.
+    # The TALL white-polo look renders a native 9:16 (no bars, no crop); shrink to 720x1280 for the web.
     raw = OUT / f"{slug}.raw.mp4"
     download(v["video_url"], raw)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-vf", "crop=ih*9/16:ih,scale=720:1280",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-vf", "scale=720:-2",
                     "-c:v", "libx264", "-crf", "23", "-preset", "slow", "-c:a", "aac", "-b:a", "128k",
                     "-movflags", "+faststart", str(mp4)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(mp4), "-frames:v", "1", "-q:v", "3", str(jpg)], check=True)
