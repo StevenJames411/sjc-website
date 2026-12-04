@@ -8,10 +8,10 @@ answer engines (AEO).
 
 This file is the whole job. Articles live in `blog/articles/<slug>.json` in this repo (the record). Pushing them to
 `main` loads them into the live site (GitHub Action `.github/workflows/blog-load.yml` PUTs every changed file to
-`/api/blog`). Each article goes live by itself on its `publish_date` (America/Chicago). No deploy.
+`/api/blog`). All 7 go live on the site the day they are loaded (`publish_date` = that Thursday for all 7, Steven 12-04: "add the first week's content and then drip it out from Go HighLevel"). `promote_on` (one per day, the 7 days after) is when GoHighLevel posts it to social. No deploy.
 
 ## Who is writing
-Steven Barchetti, Steven James Consulting: an AI implementation company. Forty years across five businesses
+Steven James (public name; never his last name), Steven James Consulting: an AI implementation company. Forty years across five businesses
 (restaurant, mortgage, roofing, trucking, now tech), the tech lead in every one. SJC has a team: write "my team and
 I", never as a one-man shop. First person, plain words, a 40-year operator talking to an owner across the table.
 
@@ -52,7 +52,7 @@ A week: 7 different series, never two from the same series on back-to-back days.
 { "slug", "title" (the H1, phrased the way a searcher asks it), "meta_description" (<=155 chars, has the primary
   keyword), "primary_keyword", "secondary_keywords" (8-15 real search phrases), "answer_html",
   "sources": [{"n","title","publisher","url"}], "related": ["<blog slug>", ...] (only slugs already in blog/articles),
-  "series", "publish_date": "YYYY-MM-DD",
+  "series", "publish_date": "YYYY-MM-DD" (the load day, same for all 7), "promote_on": "YYYY-MM-DD" (one per day),
   "video_script" (see below), "video_url", "video_poster", "video_captions" (these three optional: set by the video step, never by the writer) }
 ```
 answer_html: a direct 2-3 sentence answer first (`<p><strong>..</strong>..</p>`) so an AI answer engine can lift it;
@@ -71,9 +71,9 @@ stevenjamesconsulting.com.` Example: `blog/articles/how-fast-should-you-respond-
 (Avatar 6 Turbo, 1080p, 9:16) with no approval step and fills `video_url`/`video_poster`.
 
 ## The job, in order (every Thursday)
-1. `git pull`. Read every file in `blog/articles/`: the last `publish_date` and every slug and title (never repeat a
+1. `git pull`. Read every file in `blog/articles/`: the last `promote_on` (or `publish_date` if none) and every slug and title (never repeat a
    topic; a topic may come back only from a clearly new angle).
-2. Pick 7 topics for the 7 days after the last date, one a day, 7 different series. `ai-this-week` only from news
+2. Pick 7 topics, `promote_on` = the 7 days after that last date, one a day; `publish_date` = today for all 7, 7 different series. `ai-this-week` only from news
    verified on the maker's own page within the last 14 days.
 3. Write all 7 (parallel subagents), then fact-check each with a SEPARATE subagent that did not write it: every
    number traced to its cited page, every URL loads, no laws above broken. Fix in place.

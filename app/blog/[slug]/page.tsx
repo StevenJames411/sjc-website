@@ -58,7 +58,7 @@ export default async function BlogArticle({ params }: P) {
     mainEntityOfPage: articleUrl(a.slug),
     image,
     keywords: [a.primary_keyword, ...a.secondary_keywords].join(", "),
-    author: { "@type": "Person", name: "Steven Barchetti" },
+    author: { "@type": "Person", name: "Steven James" },
     publisher: { "@type": "Organization", name: "Steven James Consulting", url: BLOG_ORIGIN },
   };
   const abs = (u: string) => (u.startsWith("/") ? `${BLOG_ORIGIN}${u}` : u);
@@ -93,7 +93,7 @@ export default async function BlogArticle({ params }: P) {
         </p>
         <h1>{a.title}</h1>
         <p className="byline">
-          By Steven Barchetti · <time dateTime={a.publish_date}>{fmtDate(a.publish_date)}</time>
+          By Steven James · <time dateTime={a.publish_date}>{fmtDate(a.publish_date)}</time>
         </p>
         {a.video_url ? <BlogVideo src={a.video_url} poster={a.video_poster} captions={a.video_captions} title={a.title} /> : null}
         {a.hero_image ? <img className="hero" src={a.hero_image} alt="" /> : null}
