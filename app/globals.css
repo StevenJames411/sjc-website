@@ -2539,3 +2539,4 @@ html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[cla
 
 /* Steven 12-04: the numbered pill on the system pages fills the whole pill width before a word wraps (no balanced short lines). */
 .rounded-full[data-sjc-ownbg][style*="text-wrap:balance"] { text-wrap: wrap !important; }
+.rounded-full[data-sjc-ownbg][style*="text-wrap:balance"] > span:last-child { font-size: 18px !important; }
