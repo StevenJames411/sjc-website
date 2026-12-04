@@ -34,7 +34,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
     <BlogShell>
       <div className="wrap">
         <p className="eyebrow">The Blog</p>
-        <h1>The software you already pay for can do ten times more. Here is how.</h1>
+        <h1>The software you already pay for can do far more than it does today. Here is why that matters.</h1>
         <div className="why">
           <p className="lede">
             Every business owner I know pays for a website, a phone system, a booking calendar, a customer list and a
