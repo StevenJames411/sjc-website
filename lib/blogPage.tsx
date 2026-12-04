@@ -68,7 +68,7 @@ const BLOG_CSS = `
 .sjc-blog .card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 8%;display:block}
 .sjc-blog .vthumb{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#000;border-bottom:2px solid #DE8634}
 .sjc-blog .vthumb img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 12%;display:block}
-.sjc-blog .vthumb .sjc-midplay{display:flex;align-items:center;justify-content:center;pointer-events:none}
+.sjc-blog .vthumb .sjc-midplay{top:66%;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .sjc-blog .vbadge{position:absolute;left:14px;bottom:14px;z-index:3;background:#DE8634;color:#140A03;font-weight:700;font-size:14px;letter-spacing:.02em;padding:8px 14px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 .sjc-blog .card.has-video{border:2px solid #DE8634;box-shadow:0 0 30px rgba(222,134,52,.28)}
 @media (max-width:640px){.sjc-blog .card.has-video .in p{display:none}.sjc-blog .card.has-video .in{padding:16px 18px 20px}}
