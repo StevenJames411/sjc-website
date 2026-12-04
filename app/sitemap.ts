@@ -5,6 +5,26 @@ import { readPages } from "@/lib/pageRegistry";
 import { readPuckPublished } from "@/lib/puckContent";
 import { isChrome , isNoindex } from "@/lib/puckPages";
 import { SJC_HOST } from "@/lib/hostShared";
+import { SJC } from "@/lib/siteKeys";
+import { BLOG_ORIGIN, listArticles } from "@/lib/blogStore";
+
+// /blog and every published article. A scheduled article is not listed until its date.
+async function blogEntries(): Promise<MetadataRoute.Sitemap> {
+  try {
+    const { rows } = await listArticles({ limit: 500 });
+    return [
+      { url: `${BLOG_ORIGIN}/blog`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 0.8 },
+      ...rows.map((a) => ({
+        url: `${BLOG_ORIGIN}/blog/${a.slug}`,
+        lastModified: new Date(a.updated_at),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+    ];
+  } catch {
+    return [];
+  }
+}
 
 // /sitemap.xml — the map crawlers (and AI indexers) use to find every page worth reading.
 // Referenced from robots.ts.
@@ -67,7 +87,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .map(async (p) => ((await readPuckPublished(p.slug, h.site.id)) ? p : null))
     );
 
-    return published
+    const blog = h.site.id === SJC ? await blogEntries() : [];
+    const pageEntries = published
       .filter((p): p is NonNullable<typeof p> => Boolean(p))
       .map((p, i) => ({
         // The FIRST page is the site's front door and lives at the bare address, whatever it's
@@ -77,13 +98,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
         priority: i === 0 ? 1 : 0.7,
       }));
+    return [...pageEntries, ...blog];
   }
 
   // The studio before a site claims its domain, and SJC itself.
-  return SJC_PAGES.map(({ path, priority }) => ({
+  const base = SJC_PAGES.map(({ path, priority }) => ({
     url: `${SJC_BASE}${path}`,
     lastModified,
     changeFrequency: "monthly" as const,
     priority,
   }));
+  return [...base, ...(h.kind === "sjc" ? await blogEntries() : [])];
 }
