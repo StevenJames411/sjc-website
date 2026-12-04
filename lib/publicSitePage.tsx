@@ -14,6 +14,7 @@ import { isChrome , isNoindex } from "@/lib/puckPages";
 import { defaultChrome } from "@/lib/siteChrome";
 import { findSite } from "@/lib/sites";
 import { SJC } from "@/lib/siteKeys";
+import { withHeroTalkCard } from "@/lib/heroTalkCard";
 import HomeTwinOrb from "@/components/blocks/HomeTwinOrb";
 import ShowCard from "@/components/blocks/ShowCard";
 import BookCheckout from "@/components/blocks/BookCheckout";
@@ -544,7 +545,7 @@ export async function SitePageBody({
       business={site?.business}
       url={site ? publicUrlFor(site) : ""}
     >
-      <Render config={config} data={data as never} />
+      <Render config={config} data={(siteId === SJC ? withHeroTalkCard(data, page) : data) as never} />
     </SiteProvider>
   );
 

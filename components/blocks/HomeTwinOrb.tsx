@@ -351,7 +351,7 @@ export default function HomeTwinOrb() {
     ssrOrb.setAttribute("data-phase", phase);
     if (ssrOrb.classList.contains("sjc-answer")) {
       ssrOrb.innerHTML = (phase === "connecting" ? DOTS_SVG : PHONE_ICON) + `<span>${ANSWER_LABEL[phase]}</span>`;
-      document.querySelector("#scontact")?.setAttribute("data-call", phase);
+      document.querySelector("#scontact, [data-sjc-herocard]")?.setAttribute("data-call", phase);
     } else ssrOrb.innerHTML = ICON[phase] || SPEAKER_SVG;
     const line = document.querySelector("[data-sjc-callfoot] .sjc-twin-tagline, [data-sjc-orb-slot] .sjc-twin-tagline");
     if (line) line.textContent = tagline;

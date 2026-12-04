@@ -21,10 +21,12 @@ export const PHONE_SVG =
 const SLOT =
   '<div data-sjc-orb-slot="" class="sjc-callhead"><span class="sjc-callstatus"><i></i>Steven is available</span></div>';
 
-const FOOT =
+const SUB = "Ask me what I&rsquo;d fix first in your company.";
+
+const foot = (sub: string) =>
   '<div class="sjc-callfoot" data-sjc-callfoot="">' +
   '<div class="sjc-callname">Steven James</div>' +
-  '<p class="sjc-callsub">Ask me what I&rsquo;d fix first in your company.</p>' +
+  `<p class="sjc-callsub">${sub}</p>` +
   `<button type="button" class="sjc-twin-orb sjc-answer" data-sjc-orb-ssr="" aria-label="Click to talk to Steven">${PHONE_SVG}<span>Click to Talk</span></button>` +
   '<div class="sjc-twin-tagline">Talk out loud, like a phone call. Book 15 minutes when you&rsquo;re ready.</div>' +
 '</div>';
@@ -37,6 +39,7 @@ function withStyle(tag: string, css: string): string {
 export function prepTwinCol(html: string): string {
   const col = html.indexOf("data-sjc-twin-col");
   if (col < 0 || html.includes("data-sjc-orb-slot")) return html;
+  const sub = /data-sjc-callsub="([^"]*)"/.exec(html.slice(col, col + 400))?.[1] || SUB;
   const imgAt = html.indexOf('data-sjc-img="i1"', col);
   if (imgAt < 0) return html;
   const imgStart = html.lastIndexOf("<img", imgAt);
@@ -62,6 +65,6 @@ export function prepTwinCol(html: string): string {
   // The card's foot goes right after the photo's wrapper closes.
   const rest = html.slice(imgEnd);
   const close = rest.indexOf("</div>");
-  const tail = close < 0 ? rest : rest.slice(0, close + 6) + FOOT + rest.slice(close + 6);
+  const tail = close < 0 ? rest : rest.slice(0, close + 6) + foot(sub) + rest.slice(close + 6);
   return html.slice(0, wrapStart) + SLOT + wrap + html.slice(wrapEnd, imgStart) + img + tail;
 }
