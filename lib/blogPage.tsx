@@ -62,7 +62,9 @@ const BLOG_CSS = `
 .sjc-blog .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#DE8634;margin:0 0 14px}
 .sjc-blog h1{font-family:var(--font-heading,inherit);font-weight:600;font-size:clamp(30px,4.6vw,52px);line-height:1.12;color:#fff;margin:0 0 18px}
 .sjc-blog .lede{font-size:19px;line-height:1.65;color:rgba(233,220,203,.92);max-width:68ch;margin:0 0 18px}
-.sjc-blog .why{max-width:68ch;margin:0 0 clamp(36px,4.5vw,56px);border-left:3px solid #DE8634;padding-left:22px}
+.sjc-blog .eyebrow,.sjc-blog .wrap > h1{text-align:center}
+.sjc-blog .why{max-width:72ch;margin:0 auto clamp(40px,5vw,64px);text-align:center;border-top:2px solid #DE8634;border-bottom:2px solid #DE8634;padding:26px 0 8px}
+.sjc-blog .why .lede{margin-left:auto;margin-right:auto;font-size:21px;color:#fff}
 .sjc-blog .why p:not(.lede){font-size:18px;line-height:1.7;color:rgba(233,220,203,.85);margin:0 0 18px}
 .sjc-blog .why strong{color:#F6BC76}
 .sjc-blog .grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
