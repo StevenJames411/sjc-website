@@ -233,7 +233,7 @@ def main():
     arts = {}
     for f in sorted(os.listdir(ARTDIR)) if os.path.isdir(ARTDIR) else []:
         if f.endswith(".json"): a = json.load(open(os.path.join(ARTDIR, f))); arts[a["slug"]] = a
-    todo = [arts[s] for s in (SLUGS or sorted(arts, key=lambda k: arts[k]["publish_date"])) if s in arts]
+    todo = [arts[s] for s in (SLUGS or sorted(arts, key=lambda k: arts[k].get("promote_on") or arts[k]["publish_date"])) if s in arts]
     for s in SLUGS:
         if s not in arts: print(f"NOT FOUND: {s}")
     if not todo: print(f"no articles in {ARTDIR}"); return
@@ -248,7 +248,8 @@ def main():
         slug, url_dest = a["slug"], f"{SITE}/blog/{a['slug']}"
         code = f"b-{code_for(slug)}"
         vp = video_path(a); has_video = bool(vp and os.path.exists(vp))
-        days = [a["publish_date"], (datetime.strptime(a["publish_date"], "%Y-%m-%d") + timedelta(days=10)).strftime("%Y-%m-%d")]
+        pd = a.get("promote_on") or a["publish_date"]
+        days = [pd, (datetime.strptime(pd, "%Y-%m-%d") + timedelta(days=10)).strftime("%Y-%m-%d")]
         print(f"\n=== {slug}  ({a.get('series')})  publish {days[0]}, second post {days[1]}")
         if not has_video: print("    NO video_url / file missing: video posts skipped, Google Business post only")
         plats = {k: v for k, v in accts.items() if k == "google" or has_video}

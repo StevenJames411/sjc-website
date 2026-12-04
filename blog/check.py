@@ -47,8 +47,8 @@ for f in sorted(D.glob("*.json")):
 for a in arts:
     for r in a.get("related", []) or []:
         if r not in slugs: probs.append(f"{a.get('slug')}: related '{r}' not in blog/articles")
-dates = [a.get("publish_date") for a in arts]
+dates = [a.get("promote_on") or a.get("publish_date") for a in arts]
 for d in set(dates):
-    if dates.count(d) > 1: probs.append(f"two articles on {d}")
+    if dates.count(d) > 1: probs.append(f"two articles promoted on {d}")
 print("OK" if not probs else "PROBLEMS:\n" + "\n".join(probs))
 sys.exit(1 if probs else 0)
