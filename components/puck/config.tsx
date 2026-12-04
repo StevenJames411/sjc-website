@@ -545,7 +545,7 @@ export const SIX_SYSTEMS = [
   { slug: "/premium-smart-websites", name: "We Build The Website You Own", sub: "Premium Smart Websites", line: "The website under the new name, a page for every service and town, and booking right on the page." },
   { slug: "/speed-to-lead", name: "We Answer Every Call And Book The Job", sub: "Speed to Lead", line: "Every call, text and form answered in seconds, day or night, by AI employees who book the job on your calendar." },
   { slug: "/crm-mastery", name: "We Sell Again to the People Who Already Know You", sub: "CRM Mastery", line: "Past customers brought back with tune-ups, maintenance plans and the replacement before the old system fails." },
-  { slug: "/automated-five-star-reviews", name: "We Build Your Five Star Reputation", sub: "Automated Five Star Reviews", line: "Every happy customer asked for a review, every time." },
+  { slug: "/automated-five-star-reviews", name: "We Build Your Five Star Reputation", sub: "Automated Five Star Reviews", line: "Every customer asked for a review, every time." },
   { slug: "/booked-appointments", name: "We Fill The Calendar With Paid Ads", sub: "Paid Ads = Booked Appointments", line: "Once the other systems are running, ads put more jobs on your calendar." },
   { slug: "/ai-implementation", name: "AI Implementation", sub: "", line: "The layer that connects the other six systems so they get better every day." },
 ];
