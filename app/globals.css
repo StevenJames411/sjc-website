@@ -2536,3 +2536,7 @@ html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[cla
 }
 html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="listening"] svg,
 html body #scontact button.sjc-twin-orb.sjc-twin-orb.sjc-twin-orb.sjc-answer[class][data-phase="speaking"] svg { fill: #fff !important; color: #fff !important; }
+
+/* Steven 12-04: the numbered pill on the system pages fills the whole pill width before a word wraps (no balanced short lines). */
+.rounded-full[data-sjc-ownbg][style*="text-wrap:balance"] { text-wrap: wrap !important; }
+.rounded-full[data-sjc-ownbg][style*="text-wrap:balance"] > span:last-child { font-size: 18px !important; }

@@ -114,12 +114,26 @@ function fit() {
   }
 }
 
+// Steven 12-04: a numbered pill on a system page stays on ONE line; if its words do not fit, the text
+// steps down a pixel at a time (never below 14px) instead of leaving one word alone on a second line.
+function fitPills() {
+  document.querySelectorAll<HTMLElement>('.rounded-full[data-sjc-ownbg][style*="text-wrap"]').forEach((pill) => {
+    const sp = pill.querySelector<HTMLElement>(":scope > span:last-child");
+    if (!sp) return;
+    sp.style.removeProperty("font-size");
+    const one = () => sp.getClientRects().length <= 1;
+    let fs = parseFloat(getComputedStyle(sp).fontSize);
+    while (!one() && fs > 14) { fs -= 1; sp.style.setProperty("font-size", fs + "px", "important"); }
+  });
+}
+
 export default function FoldFit() {
   useEffect(() => {
     let t = 0;
     let first = true;
     const run = () => {
       fit();
+      fitPills();
       // The page was opened on an anchor (#apply): the browser jumped before the heights settled.
       if (first && window.location.hash.length > 1) {
         document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView();
@@ -128,7 +142,7 @@ export default function FoldFit() {
     };
     const later = () => {
       window.clearTimeout(t);
-      t = window.setTimeout(fit, 150);
+      t = window.setTimeout(() => { fit(); fitPills(); }, 150);
     };
     run();
     // A video-sales-letter frame draws its own big play button over the poster. Once the video has
