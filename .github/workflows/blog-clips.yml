@@ -26,8 +26,10 @@ jobs:
         run: |
           if [ -z "$HEYGEN_API_KEY" ]; then echo "::warning::HEYGEN_API_KEY repo secret not set; no clips made"; exit 0; fi
           pip install -q requests
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           python3 blog/make_clips.py
       - name: Commit clips
+        if: always()
         run: |
           git config user.name "sjc-blog-clips"
           git config user.email "actions@users.noreply.github.com"

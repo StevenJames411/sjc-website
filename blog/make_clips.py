@@ -115,7 +115,7 @@ for slug in todo:
     download(v.get("captioned_video_url") or v["video_url"], mp4)
     if mp4.stat().st_size > MAX_MB << 20 and shutil.which("ffmpeg"):
         small = OUT / f"{slug}.small.mp4"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-c:v", "libx264", "-crf", "28", "-preset", "slow",
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-c:v", "libx264", "-vf", "scale=720:-2", "-crf", "27", "-preset", "slow",
                         "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(small)], check=True)
         small.replace(mp4)
     if mp4.stat().st_size > MAX_MB << 20: sys.exit(f"make_clips: {slug}.mp4 is {mp4.stat().st_size >> 20} MB, too big to commit; host it elsewhere")
