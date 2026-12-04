@@ -34,37 +34,43 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
     <BlogShell>
       <div className="wrap">
         <p className="eyebrow">The Blog</p>
-        <h1>The software you already pay for<br />can do far more than it does today.</h1>
+        <h1>Frontier AI on top of<br />the software you already pay for.</h1>
         <div className="why">
           <p className="lede">
-            Every business owner I know pays for a website, a phone system, a booking calendar, a customer list and a
-            Google profile. Most of it sits there half used. Not because the software is bad, but because the work
-            inside it takes people, and people cost money.
+            Two terms you will hear a lot this year,
+            <br />
+            and what they mean for your business.
           </p>
           <p>
-            <strong>Somebody has to answer every call and every form, fast.</strong> Somebody has to follow up until
-            the customer decides. Somebody has to ask every happy customer for a review, call last year's customers
-            back, and post something useful every day so people remember your name. That is the same sales and
-            marketing playbook that has worked for a hundred years. The only thing that ever stopped a small business
-            from running it every day was the payroll.
+            <strong>Legacy software</strong> is the software you already run your business on. Your website, your phone
+            system, your booking calendar, your CRM (the list of every customer and lead you have ever had) and your
+            Google profile. You pay for it every month, your team knows it, and it is not going anywhere. It cannot
+            easily be replaced. But most of it sits there half used, because the work inside it takes people, and
+            people cost money.
           </p>
           <p>
-            <strong>That just changed.</strong> The newest AI, the same kind you have heard about in the news, can now
-            do that work for you. We call them AI employees. They do not replace your software and they do not
-            replace your people. They sit on top of the tools you already have and do the work nobody has time for:
-            they answer in seconds, day or night, book the appointment, ask for the review and bring old customers
-            back. Nothing gets ripped out and nobody on your team has to learn a new program.
+            <strong>Frontier models</strong> are the newest, smartest AI, built by companies like OpenAI, Google and
+            Anthropic. The same AI you have been hearing about in the news. For the first time it can read, write,
+            talk and make decisions well enough to do real work inside a business. We put it to work as AI employees.
           </p>
           <p>
-            <strong>Why it matters to you:</strong> you will not be replaced by AI. You will be replaced by the
-            company down the street that uses it. Because of AI, you can run the same playbook that has worked for a
-            hundred years, at scale, for a fraction of what a new hire costs.
+            <strong>Put the two together and here is what happens.</strong> The AI employees sit on top of the software
+            you already pay for and do the work nobody has time for. They answer every call, text and web form in
+            seconds, day or night, and book the appointment. They follow up until the customer decides. They ask every
+            happy customer for a review. They go back through your customer list and bring past customers back. Your
+            legacy software does not get replaced. It gets improved.
           </p>
           <p>
-            <strong>That is what this blog is for.</strong> A new article every day, in plain English, on one piece
-            of that playbook: your website, answering leads, reviews, your customer list, daily content and paid ads.
-            What works, why it works, and how AI makes it affordable for a business your size. My team and I build
-            this for a living. Here we show you the why, for free.
+            <strong>Why you should care.</strong> That is the same sales and marketing playbook that has worked for a
+            hundred years. The only thing that ever stopped a small business from running it every day was the
+            payroll. Now you can run it at scale, for a fraction of what a new hire costs. You will not be replaced by
+            AI. You will be replaced by the company down the street that uses it.
+          </p>
+          <p>
+            <strong>That is what this blog is for.</strong> A new article every day, in plain English, on one piece of
+            that playbook: your website, answering leads, reviews, your customer list, daily content and paid ads.
+            What works, why it works, and how frontier AI makes it affordable for a business your size. My team and I
+            build this for a living. Here we show you the why, for free.
           </p>
         </div>
         {rows.length === 0 ? (
