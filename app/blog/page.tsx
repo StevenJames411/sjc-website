@@ -44,8 +44,16 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
         ) : (
           <div className="grid">
             {rows.map((a) => (
-              <a key={a.slug} className="card" href={`/blog/${a.slug}`}>
-                {a.hero_image || a.video_poster ? <img src={a.hero_image || a.video_poster} alt="" loading="lazy" /> : null}
+              <a key={a.slug} className={a.video_url ? "card has-video" : "card"} href={`/blog/${a.slug}`}>
+                {a.video_url && a.video_poster ? (
+                  <span className="vthumb">
+                    <img src={a.video_poster} alt="" loading="lazy" />
+                    <span className="sjc-midplay" aria-hidden="true">
+                      <span style={{ display: "block", width: 0, height: 0, borderTop: "16px solid transparent", borderBottom: "16px solid transparent", borderLeft: "26px solid #DE8634", marginLeft: 7 }} />
+                    </span>
+                    <span className="vbadge">&#9654; Watch the video</span>
+                  </span>
+                ) : a.hero_image || a.video_poster ? <img src={a.hero_image || a.video_poster} alt="" loading="lazy" /> : null}
                 <div className="in">
                   <span className="meta">{[a.series, fmtDate(a.publish_date)].filter(Boolean).join(" · ")}</span>
                   <h2>{a.title}</h2>
