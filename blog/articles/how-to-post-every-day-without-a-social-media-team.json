@@ -64,7 +64,7 @@
   "series": "content",
   "publish_date": "2026-12-04",
   "video_script": "Show up where your customers are, say something useful, and do it so often they think of you first. That worked in 1986 and it works now. The difference is that the biggest audiences are free, and AI made the daily work cheap. One video a week becomes dozens of posts, and every one points back to the website you own. The full answer is on my website, stevenjamesconsulting.com.",
-  "video_url": "/blog-video/how-to-post-every-day-without-a-social-media-team.mp4",
-  "video_poster": "/blog-video/how-to-post-every-day-without-a-social-media-team.jpg",
+  "video_url": "https://v7rvru03czhvgn1e.public.blob.vercel-storage.com/sites/sjc/blog-video/how-to-post-every-day-without-a-social-media-team.mp4",
+  "video_poster": "https://v7rvru03czhvgn1e.public.blob.vercel-storage.com/sites/sjc/blog-video/how-to-post-every-day-without-a-social-media-team.jpg",
   "promote_on": "2026-12-10"
 }

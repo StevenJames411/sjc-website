@@ -1,15 +1,19 @@
 "use client";
 // The video with a big play button in the middle (Steven 11-25). Hidden while playing, back on pause.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export default function Player({ src, poster }: { src: string; poster: string }) {
+export default function Player({ src, mobileSrc, poster }: { src: string; mobileSrc: string; poster: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [file, setFile] = useState(src);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 768px)").matches) setFile(mobileSrc);
+  }, [mobileSrc]);
   return (
     <div style={{ position: "relative", width: "100%", maxWidth: 1200 }}>
       <video
         ref={ref}
-        src={src}
+        src={file}
         poster={poster}
         controls={playing}
         playsInline
