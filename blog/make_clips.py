@@ -4,19 +4,19 @@
 Steven 2026-12-04: no approval step, ever. Runs in GitHub Actions (blog-clips.yml); locally reads HEYGEN_API_KEY from env or
 ~/SJC/AI-Employee-Dashboard/.env. Never prints the key.
 Per article: POST /v3/videos (Avatar 6 Turbo, 1080p, 9:16, standard tier) -> poll -> download mp4 + poster ->
-public/blog-video/<slug>.mp4 + .jpg (committed to the repo, so Vercel serves a permanent URL) -> video_url/video_poster
+Vercel Blob sites/sjc/blog-video/<slug>.mp4 + .jpg (client-sites store, BLOB_READ_WRITE_TOKEN) -> video_url/video_poster
 written into blog/articles/<slug>.json. State in blog/clips_state.json: a slug already submitted is never submitted twice.
 Wallet empty -> one-line message, exit 0.
 
 usage: python3 blog/make_clips.py --dry      resolve ids, show request bodies, no spend
        python3 blog/make_clips.py            the real thing
 """
-import json, os, pathlib, re, shutil, subprocess, sys, time
+import json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 import requests
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
-ART, STATE, OUT = HERE / "articles", HERE / "clips_state.json", ROOT / "public" / "blog-video"
+ART, STATE, OUT = HERE / "articles", HERE / "clips_state.json", pathlib.Path(tempfile.mkdtemp())
 DRY = "--dry" in sys.argv
 API = "https://api.heygen.com"
 # Steven's digital twin look + his instant voice clone "Steven James Consulting", found 2026-12-04 via
@@ -26,7 +26,13 @@ AVATAR_ID = "a062d4692850478a879f66b559d44860"  # White polo - TALL 9x16 (blog c
 VOICE_ID = "9f2959fafe54431ba06be1cb642fbc90"
 # Coordinator 2026-12-04: Avatar 6 Turbo, 1080p, standard tier = $0.05/sec. Never service_tier fast, never 2k. About 30s each (Steven 12-04), warn over 40s.
 ENGINE, RES, MAX_SEC = "heygen-avatar-6-turbo", "1080p", 40
-MAX_MB = 24
+
+def blob_put(path, name, ctype):
+    r = requests.put(f"https://blob.vercel-storage.com/sites/sjc/blog-video/{name}", data=path.read_bytes(), timeout=300,
+        headers={"authorization": "Bearer " + os.environ["BLOB_READ_WRITE_TOKEN"], "x-api-version": "7", "x-add-random-suffix": "0",
+                 "x-allow-overwrite": "1", "x-content-type": ctype, "x-cache-control-max-age": "31536000"})
+    r.raise_for_status()
+    return r.json()["url"]
 SITE = "https://stevenjamesconsulting.com"
 
 key = os.environ.get("HEYGEN_API_KEY", "")
@@ -127,9 +133,9 @@ for slug in todo:
         capd = OUT / f"{slug}.cap.mp4"
         subprocess.run([sys.executable, str(HERE / "caption.py"), str(mp4), str(srt), str(capd)], check=True)
         capd.replace(mp4); srt.unlink()
-    if mp4.stat().st_size > MAX_MB << 20: sys.exit(f"make_clips: {slug}.mp4 is {mp4.stat().st_size >> 20} MB, too big to commit; host it elsewhere")
-    a["video_url"] = f"/blog-video/{slug}.mp4"
-    if jpg.exists(): a["video_poster"] = f"/blog-video/{slug}.jpg"
+    a["video_url"] = blob_put(mp4, f"{slug}.mp4", "video/mp4")
+    if jpg.exists(): a["video_poster"] = blob_put(jpg, f"{slug}.jpg", "image/jpeg")
+    mp4.unlink(); jpg.unlink(missing_ok=True)
     f.write_text(json.dumps(a, indent=1, ensure_ascii=False) + "\n")
     st["done"] = True; st["duration"] = dur; save()
     print(f"{slug}: done {dur:.0f}s {mp4.stat().st_size >> 20} MB -> {a['video_url']}")
