@@ -172,7 +172,10 @@ export default function FoldFit() {
       const box =(e.target as HTMLElement | null)?.closest?.("[data-sjc-vsl-player]");
       const v = box?.querySelector("video");
       if (!v) return;
-      if (e.clientY > v.getBoundingClientRect().bottom - 56) return;
+      const pb = box?.querySelector("[data-sjc-vsl-play]")?.getBoundingClientRect();
+      const onDrawnPlay = !!pb && e.clientX >= pb.left && e.clientX <= pb.right && e.clientY >= pb.top && e.clientY <= pb.bottom;
+      // The drawn play button sits low on the home hero, on top of the browser's own control bar where it is dead space.
+      if (!onDrawnPlay && e.clientY > v.getBoundingClientRect().bottom - 56) return;
       e.preventDefault();
       if (v.paused) void v.play();
       else v.pause();
