@@ -26,6 +26,7 @@ jobs:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: |
           if [ -z "$HEYGEN_API_KEY" ]; then echo "::warning::HEYGEN_API_KEY repo secret not set; no clips made"; exit 0; fi
+          if [ -z "$BLOB_READ_WRITE_TOKEN" ]; then echo "::warning::BLOB_READ_WRITE_TOKEN repo secret not set; no clips made"; exit 0; fi
           pip install -q requests pillow
           command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core)
           python3 blog/make_clips.py

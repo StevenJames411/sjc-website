@@ -11,12 +11,12 @@ Wallet empty -> one-line message, exit 0.
 usage: python3 blog/make_clips.py --dry      resolve ids, show request bodies, no spend
        python3 blog/make_clips.py            the real thing
 """
-import json, os, pathlib, re, shutil, subprocess, sys, time
+import json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 import requests
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
-ART, STATE, OUT = HERE / "articles", HERE / "clips_state.json", ROOT / "public" / "blog-video"
+ART, STATE, OUT = HERE / "articles", HERE / "clips_state.json", pathlib.Path(tempfile.mkdtemp())
 DRY = "--dry" in sys.argv
 API = "https://api.heygen.com"
 # Steven's digital twin look + his instant voice clone "Steven James Consulting", found 2026-12-04 via

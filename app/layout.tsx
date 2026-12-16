@@ -209,14 +209,14 @@ const organizationSchema = {
   email: "support@stevenjamesconsulting.com",
   telephone: "+1-210-851-4906",
   founder: steven,
-  slogan: "Make the company you bought tech-enabled.",
+  slogan: "Put AI employees to work on the software you already run.",
   areaServed: { "@type": "Country", name: "United States" },
   sameAs: [
     "https://www.youtube.com/@stevenjamesconsulting",
     "https://www.facebook.com/stevenjamesconsulting",
   ],
   description:
-    "Steven James Consulting is an AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Founded by Steven James, who has run five businesses over forty years.",
+    "Steven James Consulting is an AI implementation company. My team builds AI employees on top of the software your business already runs, for home service companies, real estate teams and med spas. Founded by Steven James, who has run five businesses over forty years.",
 };
 
 const provider = { "@type": "Organization", name: "Steven James Consulting", url: SITE_URL };
@@ -225,12 +225,12 @@ const doneForYouSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Done For You",
-  serviceType: "Marketing and AI implementation agency",
+  serviceType: "AI implementation",
   provider,
   areaServed: "United States",
   url: `${SITE_URL}/done-for-you`,
   description:
-    "My team installs all fifteen stages in every company you buy: the website under the new name, the reviews, the customer list and tune-up campaigns, the content, and AI employees answering every call and booking the job. A build fee for each company and a monthly management fee, set on a discovery call.",
+    "My team installs all fifteen stages in your business: the website, the reviews, the customer list and campaigns, the content, and AI employees answering every call and booking the appointment. A build fee and a monthly management fee, set on a discovery call.",
 };
 
 // ⛔ No FAQPage block. Google only accepts it when the same questions and answers are printed on
