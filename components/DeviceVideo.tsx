@@ -11,6 +11,8 @@ import { useEffect } from "react";
 const TALL = new Set([
   "2026-11-28-home-hero", "2026-11-28-content-engine", "2026-11-28-websites", "2026-11-28-speed-to-lead",
   "2026-11-28-crm-mastery", "2026-11-28-five-star-reviews", "2026-11-28-paid-ads",
+  "2026-12-16-sys1-content-engine", "2026-12-16-sys2-websites", "2026-12-16-sys3-speed-to-lead",
+  "2026-12-16-sys4-crm-mastery", "2026-12-16-sys5-five-star-reviews", "2026-12-16-sys6-paid-ads",
 ]);
 const RE = /\/sites\/sjc-website\/video\/([a-z0-9-]+)\.mp4$/;
 
