@@ -2362,6 +2362,8 @@ img[src$="1787778083280-1.webp"] { aspect-ratio: 60.38 / 56; width: auto; }
 
 /* The play button drawn over a video-sales-letter poster goes away once the video has started (FoldFit marks the frame). */
 [data-sjc-vsl-player][data-started] [data-sjc-vsl-play] { display: none !important; }
+/* The drawn play button takes the click itself: on the home hero it sits over the browser's control bar, which swallows clicks on its dead space (Steven 12-16). */
+[data-sjc-vsl-player] [data-sjc-vsl-play] { pointer-events: auto !important; }
 
 /* The mouse shows the video is clickable (Steven, 2026-10-06: "they want to see their mouse do something").
    The whole frame gets the hand; before it starts, the drawn play button grows and glows and the frame
