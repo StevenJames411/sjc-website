@@ -209,14 +209,14 @@ const organizationSchema = {
   email: "support@stevenjamesconsulting.com",
   telephone: "+1-210-851-4906",
   founder: steven,
-  slogan: "Make the company you bought tech-enabled.",
+  slogan: "Put AI employees to work on the software you already run.",
   areaServed: { "@type": "Country", name: "United States" },
   sameAs: [
     "https://www.youtube.com/@stevenjamesconsulting",
     "https://www.facebook.com/stevenjamesconsulting",
   ],
   description:
-    "Steven James Consulting is an AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company they buy, so the team they inherited books more work and the company they sell is worth more. Founded by Steven James, who has run five businesses over forty years.",
+    "Steven James Consulting is an AI implementation company. My team builds AI employees on top of the software your business already runs, for home service companies, real estate teams and med spas. Founded by Steven James, who has run five businesses over forty years.",
 };
 
 const provider = { "@type": "Organization", name: "Steven James Consulting", url: SITE_URL };

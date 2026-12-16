@@ -19,14 +19,14 @@ export const SITE_NAME = "Steven James Consulting";
 // The site-wide defaults, also imported by app/layout.tsx so the inherited values and the
 // fallbacks here can never drift into disagreeing with each other.
 export const SITE_DEFAULTS = {
-  title: "Make The Company You Bought Tech-Enabled | Steven James Consulting",
+  title: "AI Employees On The Software You Already Run | Steven James Consulting",
   description:
-    "An AI implementation company for investors who buy home service companies. We install the website, the marketing and the AI employees in every company you buy.",
-  ogTitle: "Steven James Consulting: Make The Company You Bought Tech-Enabled",
+    "Steven James Consulting is an AI implementation company. My team builds AI employees on top of the software your business already runs, for home service companies, real estate teams and med spas.",
+  ogTitle: "Steven James Consulting: AI Employees On The Software You Already Run",
   ogDescription:
-    "For investors buying HVAC, plumbing and home service companies. We install the systems that make every company you buy tech-enabled.",
+    "AI employees on top of the software your business already runs, for home service companies, real estate teams and med spas.",
   twitterDescription:
-    "We install the systems that make every home service company you buy tech-enabled.",
+    "AI employees on top of the software your business already runs.",
 };
 
 export type PageMetaFallback = {
