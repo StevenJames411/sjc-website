@@ -225,12 +225,12 @@ const doneForYouSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Done For You",
-  serviceType: "Marketing and AI implementation agency",
+  serviceType: "AI implementation",
   provider,
   areaServed: "United States",
   url: `${SITE_URL}/done-for-you`,
   description:
-    "My team installs all fifteen stages in every company you buy: the website under the new name, the reviews, the customer list and tune-up campaigns, the content, and AI employees answering every call and booking the job. A build fee for each company and a monthly management fee, set on a discovery call.",
+    "My team installs all fifteen stages in your business: the website, the reviews, the customer list and campaigns, the content, and AI employees answering every call and booking the appointment. A build fee and a monthly management fee, set on a discovery call.",
 };
 
 // ⛔ No FAQPage block. Google only accepts it when the same questions and answers are printed on
