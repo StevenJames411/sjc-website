@@ -15,7 +15,7 @@ export const SHOW = {
   feed: "https://stevenjamesconsulting.com/podcast.xml",
   cover: "https://ddhmhtqvn5lepkpr.public.blob.vercel-storage.com/podcast/steven-james-consulting-podcast-cover-3000.jpg",
   description:
-    "How real businesses are run, from home service operators and investors. Long conversations about the technology, systems and processes behind companies that grow, hosted by Steven James of Steven James Consulting, an AI implementation company.",
+    "How real businesses are run, from the owners who grew them. Long conversations about the technology, systems and processes behind companies that grow, hosted by Steven James of Steven James Consulting, an AI implementation company.",
 };
 
 export type Episode = { slug: string; title: string; date: string; seconds: number; bytes: number; description: string };

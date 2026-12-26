@@ -172,12 +172,44 @@ export default function FoldFit() {
       const box =(e.target as HTMLElement | null)?.closest?.("[data-sjc-vsl-player]");
       const v = box?.querySelector("video");
       if (!v) return;
-      if (e.clientY > v.getBoundingClientRect().bottom - 56) return;
+      const pb = box?.querySelector("[data-sjc-vsl-play]")?.getBoundingClientRect();
+      const onDrawnPlay = !!pb && e.clientX >= pb.left && e.clientX <= pb.right && e.clientY >= pb.top && e.clientY <= pb.bottom;
+      // The drawn play button sits low on the home hero, on top of the browser's own control bar where it is dead space.
+      if (!onDrawnPlay && e.clientY > v.getBoundingClientRect().bottom - 56) return;
       e.preventDefault();
       if (v.paused) void v.play();
       else v.pause();
     };
     document.addEventListener("click", clickPlay, true);
+    // PHONES: the home hero shows the wide poster in place; a tap opens the TALL video in a full-screen overlay
+    // (Steven 2026-12-16). An overlay with playsinline is the one thing that behaves the same on iPhone Safari and Android.
+    const openTall = (e: Event) => {
+      const btn = (e.target as HTMLElement | null)?.closest?.("[data-sjc-fs-open]") as HTMLElement | null;
+      if (!btn || !window.matchMedia("(max-width: 767px)").matches) return;
+      const src = btn.getAttribute("data-sjc-fs-src");
+      if (!src || document.getElementById("sjc-fs-overlay")) return;
+      e.preventDefault();
+      const wrap = document.createElement("div");
+      wrap.id = "sjc-fs-overlay";
+      wrap.setAttribute("data-sjc-vsl-player", "");
+      wrap.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center";
+      const v = document.createElement("video");
+      v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+      v.setAttribute("controlslist", "nodownload noplaybackrate");
+      v.style.cssText = "width:100%;height:100%;object-fit:contain;background:#000";
+      const x = document.createElement("button");
+      x.type = "button"; x.setAttribute("aria-label", "Close the video"); x.textContent = "\u00d7";
+      x.style.cssText = "position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:999px;border:2px solid #F6BC76;background:rgba(11,9,6,.78);color:#F6BC76;font-size:30px;line-height:38px;padding:0;z-index:2";
+      const close = () => { try { v.pause(); } catch { /* closing */ } wrap.remove(); document.documentElement.style.overflow = ""; };
+      x.addEventListener("click", close);
+      v.addEventListener("ended", close);
+      wrap.append(v, x);
+      document.body.appendChild(wrap);
+      document.documentElement.style.overflow = "hidden";
+      void v.play().catch(() => {});
+    };
+    document.addEventListener("click", openTall, true);
     // Welcome-video counters: counts only, no cookies, no ids. Each event once per video per page load.
     const sent = new Set<string>();
     const beacon = (v: HTMLVideoElement, event: string) => {
@@ -225,6 +257,7 @@ export default function FoldFit() {
       window.clearTimeout(t);
       document.removeEventListener("play", started, true);
       document.removeEventListener("click", clickPlay, true);
+      document.removeEventListener("click", openTall, true);
       document.removeEventListener("touchstart", touched, true);
       document.removeEventListener("touchend", touched, true);
       document.removeEventListener("play", vPlay, true);

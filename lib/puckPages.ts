@@ -91,5 +91,13 @@ export const NOINDEX_SLUGS = new Set([
   // Reached only by handing over a name and an email for the book (2026-10-03). A stranger landing on
   // the download from a search would skip the one thing the book is given away for.
   "book-thank-you",
+  // The Attention To Dollars books went on the back burner (Steven, 2026-12-16). Pages stay live for old links and buyers; nothing links to them and they stay out of search.
+  "home-service-book-thank-you",
+  "attention-to-dollars",
+  "get-the-book",
+  "get-the-home-service-book",
+  "the-first-90-days-playbook",
+  "waiting-list",
+  "book-waitlist",
 ]);
 export const isNoindex = (slug: string) => NOINDEX_SLUGS.has(slug);
