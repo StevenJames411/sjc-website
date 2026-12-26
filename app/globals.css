@@ -2612,7 +2612,7 @@ body:has([data-sjc-site-copper]) form button[class*="bg-[color:var(--color-sjc-b
 body:has([data-sjc-site-copper]) #apply button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_):disabled{opacity:.55;filter:saturate(.45);transform:none!important}
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_) svg{fill:#ffd9b0!important}
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_) span{color:#ffd9b0!important}
-body:has([data-sjc-site-copper]) .sjc-talknow:not(#_):not(#_){position:absolute!important;z-index:4;transition:opacity .5s ease,transform .5s ease,filter .15s ease!important}
+body:has([data-sjc-site-copper]) .sjc-talknow:not(#_):not(#_):not(#_){position:absolute!important;z-index:4;transition:opacity .5s ease,transform .5s ease,filter .15s ease!important}
 body:has([data-sjc-site-copper]) [data-sjc-talk-line] > .sjc-talknow{animation:sjctalkglow 1.4s ease-in-out infinite}
 @keyframes sjctalkglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
 body:has([data-sjc-site-copper]) .sjc-talknow-face{border-color:#e6a468}
