@@ -2564,9 +2564,9 @@ html body :is(#scontact,[data-sjc-herocard]) button.sjc-twin-orb.sjc-twin-orb.sj
 
 /* ==== MAIN BUTTON (Steven 12-25: "I want a nicer 3D call to action button... Use number five.") ====
    Deep enamel inside a real metal frame. Black enamel, copper frame. This sheet is shared by every site here, so the :has() keeps it on Steven James Consulting only.
-   Main actions only: buy, book, apply, call, send. Menus, text links and secondary buttons keep their own look.
+   12-26: EVERY button on the site wears it ("make all the clickable links look the same"), and nothing that is not clickable looks like a pill (see SECTION LABELS).
    Frame and light are drawn inside the button, so its size never changes. */
-body:has([data-sjc-site-copper]) a.sjc-cta:is([href^="/apply"],[href="#apply"],[href="#start"],[href^="/get-the-book"]):not(#_):not(#_),
+body:has([data-sjc-site-copper]) :is(a.sjc-cta,a[href^="#stage-"],.sjc-blog a.primary,.sjc-blog a.ghost,.sjc-blog .card .more,.sjc-talknow):not(#_):not(#_),
 body:has([data-sjc-site-copper]) a.btn.btn--primary:is([href^="/apply"],[href="#apply"],[href="#start"]):not(#_):not(#_),
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_),
 body:has([data-sjc-site-copper]) form button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_),
@@ -2576,42 +2576,52 @@ body:has([data-sjc-site-copper]) #apply button[class*="bg-[color:var(--color-sjc
   background:linear-gradient(100deg,var(--m-md) 0,var(--m-dk) 5%,var(--m-lt) 12%,var(--m) 24%,var(--m) 38%,var(--m-md) 47%,var(--m-lt) 50%,var(--m-md) 53%,var(--m) 62%,var(--m) 78%,var(--m-lt) 90%,var(--m-dk) 96%,var(--m-md) 100%) border-box!important;
   box-shadow:inset 0 0 0 .75px var(--m-dk),inset 0 0 0 1.5px color-mix(in srgb,var(--m-lt) 45%,transparent),inset 0 0 0 2.3px color-mix(in srgb,var(--m-dk) 50%,transparent),0 1px 1px rgba(0,0,0,.5),0 5px 9px -2px rgba(0,0,0,.5),0 10px 18px -6px rgba(0,0,0,.5),0 0 22px rgba(224,138,60,.28)!important;
   transition:filter .15s ease,transform .15s ease!important}
-body:has([data-sjc-site-copper]) a.sjc-cta:is([href^="/apply"],[href="#apply"],[href="#start"],[href^="/get-the-book"]):not(#_):not(#_)::before,
+body:has([data-sjc-site-copper]) :is(a.sjc-cta,a[href^="#stage-"],.sjc-blog a.primary,.sjc-blog a.ghost,.sjc-blog .card .more,.sjc-talknow):not(#_):not(#_)::before,
 body:has([data-sjc-site-copper]) a.btn.btn--primary:is([href^="/apply"],[href="#apply"],[href="#start"]):not(#_):not(#_)::before,
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_)::before,
 body:has([data-sjc-site-copper]) form button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_)::before,
 body:has([data-sjc-site-copper]) #apply button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_)::before{content:"";position:absolute;z-index:-1;inset:var(--rim);border-radius:29.5px;pointer-events:none;
   background:linear-gradient(var(--cta-hi),var(--cta) 45%,var(--cta-lo) 80%,var(--cta));
   box-shadow:0 0 0 1px var(--m-ln),0 0 0 1.75px color-mix(in srgb,var(--m-lt) 75%,transparent),inset 0 2px 3px rgba(0,0,0,.5),inset 0 -1px 2px rgba(240,175,102,.4)}
-body:has([data-sjc-site-copper]) a.sjc-cta:is([href^="/apply"],[href="#apply"],[href="#start"],[href^="/get-the-book"]):not(#_):not(#_)::after,
+body:has([data-sjc-site-copper]) :is(a.sjc-cta,a[href^="#stage-"],.sjc-blog a.primary,.sjc-blog a.ghost,.sjc-blog .card .more,.sjc-talknow):not(#_):not(#_)::after,
 body:has([data-sjc-site-copper]) a.btn.btn--primary:is([href^="/apply"],[href="#apply"],[href="#start"]):not(#_):not(#_)::after,
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_)::after,
 body:has([data-sjc-site-copper]) form button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_)::after,
 body:has([data-sjc-site-copper]) #apply button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_)::after{content:"";position:absolute;z-index:-1;inset:calc(var(--rim) + 2.5px);border-radius:27px;pointer-events:none;
   background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.03) 72%) top/100% min(46%,22px) no-repeat;
   -webkit-mask:radial-gradient(ellipse 58% 36% at 50% 100%,transparent 97%,#000) top/100% min(46%,22px) no-repeat;mask:radial-gradient(ellipse 58% 36% at 50% 100%,transparent 97%,#000) top/100% min(46%,22px) no-repeat}
-@media (hover:hover){body:has([data-sjc-site-copper]) a.sjc-cta:is([href^="/apply"],[href="#apply"],[href="#start"],[href^="/get-the-book"]):not(#_):not(#_):hover,
+@media (hover:hover){body:has([data-sjc-site-copper]) :is(a.sjc-cta,a[href^="#stage-"],.sjc-blog a.primary,.sjc-blog a.ghost,.sjc-blog .card .more,.sjc-talknow):not(#_):not(#_):hover,
 body:has([data-sjc-site-copper]) a.btn.btn--primary:is([href^="/apply"],[href="#apply"],[href="#start"]):not(#_):not(#_):hover,
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_):hover,
 body:has([data-sjc-site-copper]) form button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_):hover,
 body:has([data-sjc-site-copper]) #apply button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_):hover{filter:brightness(1.14)}}
-body:has([data-sjc-site-copper]) a.sjc-cta:is([href^="/apply"],[href="#apply"],[href="#start"],[href^="/get-the-book"]):not(#_):not(#_):active,
+body:has([data-sjc-site-copper]) :is(a.sjc-cta,a[href^="#stage-"],.sjc-blog a.primary,.sjc-blog a.ghost,.sjc-blog .card .more,.sjc-talknow):not(#_):not(#_):active,
 body:has([data-sjc-site-copper]) a.btn.btn--primary:is([href^="/apply"],[href="#apply"],[href="#start"]):not(#_):not(#_):active,
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_):active,
 body:has([data-sjc-site-copper]) form button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_):active,
 body:has([data-sjc-site-copper]) #apply button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_):active{transform:translateY(2px)!important;filter:brightness(.92);box-shadow:inset 0 0 0 .75px var(--m-dk),inset 0 1px 1px color-mix(in srgb,var(--m-lt) 80%,transparent),0 1px 2px rgba(38,32,14,.42)!important}
-body:has([data-sjc-site-copper]) a.sjc-cta:is([href^="/apply"],[href="#apply"],[href="#start"],[href^="/get-the-book"]):not(#_):not(#_):focus-visible,
+body:has([data-sjc-site-copper]) :is(a.sjc-cta,a[href^="#stage-"],.sjc-blog a.primary,.sjc-blog a.ghost,.sjc-blog .card .more,.sjc-talknow):not(#_):not(#_):focus-visible,
 body:has([data-sjc-site-copper]) a.btn.btn--primary:is([href^="/apply"],[href="#apply"],[href="#start"]):not(#_):not(#_):focus-visible,
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_):focus-visible,
 body:has([data-sjc-site-copper]) form button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_):focus-visible,
 body:has([data-sjc-site-copper]) #apply button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_):focus-visible{outline:3px solid #fff!important;outline-offset:3px}
-body:has([data-sjc-site-copper]) a.sjc-cta:is([href^="/apply"],[href="#apply"],[href="#start"],[href^="/get-the-book"]):not(#_):not(#_):disabled,
+body:has([data-sjc-site-copper]) :is(a.sjc-cta,a[href^="#stage-"],.sjc-blog a.primary,.sjc-blog a.ghost,.sjc-blog .card .more,.sjc-talknow):not(#_):not(#_):disabled,
 body:has([data-sjc-site-copper]) a.btn.btn--primary:is([href^="/apply"],[href="#apply"],[href="#start"]):not(#_):not(#_):disabled,
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_):disabled,
 body:has([data-sjc-site-copper]) form button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_):disabled,
 body:has([data-sjc-site-copper]) #apply button[class*="bg-[color:var(--color-sjc-blue)]"]:not(#_):not(#_):disabled{opacity:.55;filter:saturate(.45);transform:none!important}
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_) svg{fill:#ffd9b0!important}
 body:has([data-sjc-site-copper]) button.sjc-answer[data-phase="idle"]:not(#_):not(#_) span{color:#ffd9b0!important}
+body:has([data-sjc-site-copper]) .sjc-talknow:not(#_):not(#_){position:absolute!important;z-index:4;transition:opacity .5s ease,transform .5s ease,filter .15s ease!important}
+body:has([data-sjc-site-copper]) [data-sjc-talk-line] > .sjc-talknow{animation:sjctalkglow 1.4s ease-in-out infinite}
+@keyframes sjctalkglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+body:has([data-sjc-site-copper]) .sjc-talknow-face{border-color:#e6a468}
+/* ==== SECTION LABELS (Steven 12-26: "everything looks like a damn clickable link") ====
+   A label is words beside a solid copper bar: no box, no pill, no outline. Only buttons are pill shaped. */
+body:has([data-sjc-site-copper]) :is(.label,div.inline-block.rounded-full[data-sjc-ownbg]):not(#_):not(#_){background:none!important;border:0!important;border-left:5px solid #DE8634!important;border-radius:0!important;box-shadow:none!important;padding:3px 0 3px 14px!important}
+/* centered over the home headline: a bar on both sides */
+body:has([data-sjc-site-copper]) [data-sjc-hero-label] .label:not(#_):not(#_){border-right:5px solid #DE8634!important;padding-right:14px!important}
+/* ==== SECTION LABELS END ==== */
 /* ==== MAIN BUTTON END ==== */
 
 /* ==== MENU BUTTONS, phone menu and laptop drop-downs (Steven 12-25: "What about the mobile menu for the websites?") ====
