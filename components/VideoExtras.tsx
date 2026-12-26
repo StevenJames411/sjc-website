@@ -92,9 +92,10 @@ export default function VideoExtras() {
           if (phone.matches) { if (v.duration) at = v.duration - 3; return; } // no caption track on a phone; he asks in the last 3 seconds
           if (BURNED.has(name)) { if (v.duration) at = v.duration - 3; return; }
           const cues = v.textTracks[0]?.cues;
-          if (!cues || !cues.length) return;
+          if (!cues || !cues.length || !v.duration) return;
           for (let i = 0; i < cues.length; i++) {
             const c = cues[i] as VTTCue;
+            if (c.startTime < v.duration * 0.75) continue; // only the closing line counts ("now let's talk about..." opens one of them)
             if (TALK_LINE.test(c.text)) { at = c.startTime; return; }
           }
           if (v.duration) at = v.duration * 0.85; // the line isn't in this one: the last stretch of the video
