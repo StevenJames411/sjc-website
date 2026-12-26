@@ -2524,18 +2524,16 @@ html body button.sjc-midplay.sjc-midplay > div { border-left-color: #FFF3E3 !imp
   html body [data-sjc-clip], html body [data-sjc-clip] video { cursor: pointer; }
 }
 
-/* "Talk to me now" is on the video from the start (11-29); at "Got a question?" it pulses so the eye goes to it. */
+/* "Talk to me now" arrives at "Got a question?" (12-26) and pulses so the eye goes to it. */
 [data-sjc-talk-line] > .sjc-talknow { animation: sjctalkpulse 1.4s ease-in-out infinite; }
 @keyframes sjctalkpulse { 0%,100% { box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 18px rgba(222,134,52,.45); } 50% { box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 40px rgba(246,188,118,.95); } }
 
 /* "Talk to me now" sits in the TOP-right corner of the video (Steven 11-29: at the bottom it covered the captions). */
 html body .sjc-talknow { top: 4%; right: 3%; bottom: auto; }
-/* 12-26: the new videos carry picture cards in the top right while he talks, so once a video starts the button sits on
-   the left, under the company name. Before play, and from "Got a question?" to the end, it sits top right (Steven 12-26). Laptops only.
-   The home video marks its frame data-started, the system videos data-sjc-playing. */
-@media (min-width: 768px) { html body :is([data-sjc-playing],[data-started]):not(.bv):not([data-sjc-talk-line]) > .sjc-talknow { right: auto; left: 2.7%; top: 12%; } }
-/* The home cover has his head in the top-right corner, so there the button waits top left until "Got a question?". */
-html body [data-sjc-vsl-player]:not([data-sjc-talk-line]) > .sjc-talknow { right: auto; left: 3%; }
+/* 12-26 (Steven): it only shows at the very end, when the picture cards are gone, so it needs no other spot while he talks.
+   Phone home page: the cover comes back when he finishes and his head is top right, so there it sits top left. */
+@media (max-width: 767px) { html body [data-sjc-vsl-player] > .sjc-talknow { right: auto; left: 10px; }
+  html body #sjc-fs-overlay > .sjc-talknow { left: 14px; top: max(14px, env(safe-area-inset-top)); } }
 /* /contact: the call card sat almost on the footer (Steven 11-29: "add some padding to the bottom of the page"). */
 html body section:is(#scontact,[data-sjc-herocard]) { padding-bottom: 120px !important; }
 @media (max-width: 767px) { html body section:is(#scontact,[data-sjc-herocard]) { padding-bottom: 72px !important; } }
