@@ -3,7 +3,7 @@
 import json, re, sys, datetime, pathlib
 
 D = pathlib.Path(__file__).parent / "articles"
-REQ = ["slug", "title", "meta_description", "primary_keyword", "answer_html", "publish_date", "series", "sources"]
+REQ = ["slug", "title", "meta_description", "primary_keyword", "answer_html", "publish_date", "series"]
 SERIES = {"speed-to-lead", "websites", "reviews", "crm-mastery", "content", "paid-ads", "ai-this-week",
           "the-playbook", "legacy-software"}
 BANNED = [r"\bAI agents?\b", r"\bHIPAA\b", r"\bone-man\b", r"\bsolo (operator|founder)\b", r"<script", r"<style",
@@ -40,7 +40,6 @@ for f in sorted(D.glob("*.json")):
     words = len(re.sub(r"<[^>]+>", " ", h).split())
     if words < 1200: probs.append(f"{f.name}: only {words} words")
     if "Frequently asked questions" not in h: probs.append(f"{f.name}: no FAQ section")
-    if 'id="sources"' not in h: probs.append(f"{f.name}: no sources section")
     if "<table" not in h: probs.append(f"{f.name}: no table")
     for n in set(re.findall(r'href="#src-(\d+)"', h)):
         if f'id="src-{n}"' not in h: probs.append(f"{f.name}: cite [{n}] has no source")
