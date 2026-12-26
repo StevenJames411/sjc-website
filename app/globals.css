@@ -2530,6 +2530,9 @@ html body button.sjc-midplay.sjc-midplay > div { border-left-color: #FFF3E3 !imp
 
 /* "Talk to me now" sits in the TOP-right corner of the video (Steven 11-29: at the bottom it covered the captions). */
 html body .sjc-talknow { top: 4%; right: 3%; bottom: auto; }
+/* 12-26: the new videos carry picture cards in the top right while he talks, so once a video starts the button sits on
+   the left, under the company name. Before play it stays right, clear of the words on the cover. Laptops only. */
+@media (min-width: 768px) { html body [data-sjc-playing] > .sjc-talknow { right: auto; left: 2.7%; top: 12%; } }
 /* /contact: the call card sat almost on the footer (Steven 11-29: "add some padding to the bottom of the page"). */
 html body section:is(#scontact,[data-sjc-herocard]) { padding-bottom: 120px !important; }
 @media (max-width: 767px) { html body section:is(#scontact,[data-sjc-herocard]) { padding-bottom: 72px !important; } }
