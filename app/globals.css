@@ -2620,7 +2620,7 @@ body:has([data-sjc-site-copper]) .sjc-talknow-face{border-color:#e6a468}
    A label is words beside a solid copper bar: no box, no pill, no outline. Only buttons are pill shaped. */
 body:has([data-sjc-site-copper]) :is(.label,div.inline-block.rounded-full[data-sjc-ownbg]):not(#_):not(#_){background:none!important;border:0!important;border-left:5px solid #DE8634!important;border-radius:0!important;box-shadow:none!important;padding:3px 0 3px 14px!important}
 /* centered over the home headline: a bar on both sides */
-body:has([data-sjc-site-copper]) [data-sjc-hero-label] .label:not(#_):not(#_){border-right:5px solid #DE8634!important;padding-right:14px!important}
+body:has([data-sjc-site-copper]) [data-sjc-hero-label] .label:not(#_):not(#_):not(#_){border-right:5px solid #DE8634!important;padding-right:14px!important}
 /* ==== SECTION LABELS END ==== */
 /* ==== MAIN BUTTON END ==== */
 
