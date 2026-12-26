@@ -2651,3 +2651,6 @@ body:has([data-sjc-site-copper]) #global-header#global-header .sjc-drop a:hover 
 @keyframes sjc-logo-turn { from { transform: rotate(0deg); } to { transform: rotate(720deg); } }
 #global-header img[src*="1787778083280-1"] { animation: sjc-logo-turn 2s cubic-bezier(.15,.6,.25,1) .25s 1 both; }
 @media (prefers-reduced-motion: reduce) { #global-header img[src*="1787778083280-1"] { animation: none; } }
+
+/* SJC FORMS: the progress bar and the picked answer are copper, not the default blue (Steven 2026-12-26). */
+body:has([data-sjc-site-copper]) form{--color-sjc-blue:#DA9450}
