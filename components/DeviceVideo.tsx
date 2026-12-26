@@ -22,6 +22,19 @@ export default function DeviceVideo() {
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
     const apply = () => {
+      // 12-26 (Steven): the rule for EVERY video: in place on a laptop, full screen on a phone. The podcast and /watch
+      // players have no tall twin, so they only need the full-screen half (iPhone: no playsinline; Android: on play).
+      document.querySelectorAll<HTMLVideoElement>("video.vid__player, video[data-phone-full]").forEach((v) => {
+        if (mq.matches) v.removeAttribute("playsinline"); else v.setAttribute("playsinline", "");
+        if (v.dataset.fsWired) return;
+        v.dataset.fsWired = "1";
+        v.addEventListener("play", () => {
+          if (!mq.matches || document.fullscreenElement) return;
+          const el = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+          if (v.requestFullscreen) v.requestFullscreen().catch(() => el.webkitEnterFullscreen?.());
+          else el.webkitEnterFullscreen?.();
+        });
+      });
       document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
         const wide = v.dataset.wideSrc || v.getAttribute("src") || "";
         const m = wide.match(RE);

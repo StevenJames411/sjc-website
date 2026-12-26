@@ -17,6 +17,7 @@ export default function Player({ src, mobileSrc, poster }: { src: string; mobile
         poster={poster}
         controls={playing}
         playsInline
+        data-phone-full=""
         preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
