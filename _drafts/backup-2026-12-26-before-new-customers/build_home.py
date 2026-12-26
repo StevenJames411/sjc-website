@@ -40,21 +40,27 @@ T(hero,t1='Grow Your Business With More Customers',t4='We find them, answer them
   t25="They're on your calendar before they try the next company.",t23='My team builds it and runs it. Your team does the work.')
 
 # 2 two roads
+def road(h,rows,w,t): return f'''<div class="w3-card" data-sjc-ownbg><h3 class="font-[var(--font-family-heading)]">{{{{t:{h}}}}}</h3>'''+"".join(f'''<p class="font-[var(--font-family-body)]"><strong style="display:block;color:#F6BC76">{{{{t:{a}}}}}</strong>{{{{t:{c}}}}}</p>''' for a,c in rows)+f'''<a href="{{{{h:{w}}}}}" {BTN} data-sjc-link="{w}">{{{{t:{t}}}}}</a></div>'''
 roads=new('home-two-services','home-two-roads',f'''<section class="code-section py-16 lg:py-20" id="sroads">
   {cards_css('sroads',2)}
+  <style>#sroads .w3-card p{{margin-bottom:14px}}#sroads .w3-card a{{margin-top:auto}}</style>
   <div class="container mx-auto px-4">
     {HEAD}
     {P%'t3'}
     <div class="w3-grid">
-      <div class="w3-card" data-sjc-ownbg><h3 class="font-[var(--font-family-heading)]">{{{{t:t21}}}}</h3><p class="font-[var(--font-family-body)]">{{{{t:t22}}}}</p><a href="{{{{h:w1}}}}" {BTN} data-sjc-link="w1">{{{{t:t23}}}}</a></div>
-      <div class="w3-card" data-sjc-ownbg><h3 class="font-[var(--font-family-heading)]">{{{{t:t31}}}}</h3><p class="font-[var(--font-family-body)]">{{{{t:t32}}}}</p><a href="{{{{h:w2}}}}" {BTN} data-sjc-link="w2">{{{{t:t33}}}}</a></div>
+      {road('t21',[('t22','t23'),('t24','t25'),('t26','t27')],'w1','t28')}
+      {road('t31',[('t32','t33'),('t34','t35'),('t36','t37')],'w2','t38')}
     </div>
   </div>
 </section>''',dict(t1='Where New Customers Come From',t2='New customers come in two ways. We do both.',
- t3='Some find you on their own. Some see your ad. Either way, they end up in the same place: your business.',
- t21='They Find You (Organic)',t22="Somebody searches Google, watches a short video or reads your reviews, and there you are. My team turns the work you already do into videos and posts on every platform, every day, and each one sends people to your website. The posts are free to run, and they keep working long after they go up.",t23='See How They Find You',
- t31='You Reach Them (Paid Ads)',t32="Your ad goes in front of the people who need what you sell this week, on Google, Facebook, Instagram and TikTok. My team makes the ads, runs them and watches every dollar. It is the fastest way to put new customers on the calendar, and you can turn it up when you want more.",t33='See How Ads Fill The Calendar'),
- [('w1','/automated-organic-content-engine','See How They Find You'),('w2','/booked-appointments','See How Ads Fill The Calendar')])
+ t3='You pick the road. Here is what to expect from each one.',
+ t21='Paid Ads',t22='How fast:',t23='The fastest way to get new customers. Your ad goes in front of the people who need what you sell this week.',
+ t24='What it costs:',t25='You pay for every one, and when you stop paying, they stop coming.',
+ t26='What it takes from you:',t27='A budget. My team makes the ads and runs them.',t28='See How Ads Fill The Calendar',
+ t31='Organic',t32='How fast:',t33='Slower. It builds month after month, and it can bring in as many new customers as ads do.',
+ t34='What it costs:',t35='More work instead of more ad money. What you post keeps working after it goes up.',
+ t36='What it takes from you:',t37='You and your team have to show up on camera. My team and the AI employees do the rest.',t38='See How They Find You'),
+ [('w1','/booked-appointments','See How Ads Fill The Calendar'),('w2','/automated-organic-content-engine','See How They Find You')])
 
 # 3 speed to lead
 STEPS=[('t11','t12'),('t13','t14'),('t15','t16')]
@@ -116,6 +122,18 @@ T(six,t1='The Whole Road',t2='Six systems. One job: more customers.',
  t14='Every customer asked for a review after every visit, every time.',t15='You get: The proof that makes a new customer pick you.',
  t17='Ads in front of people who need you this week, and everyone who calls gets an appointment.',t18='You get: New customers fast, and more when you want more.',
  t20='This is what connects the six. AI employees do the answering, the booking and the follow-up on top of the software you already run.',t21='You get: One team working day and night, without adding to the payroll.')
+
+T(six,t2='Six systems. The order your customer goes through them.',t3='Two bring new customers in. Two turn them into appointments. Two make every customer worth more.')
+O6=['/booked-appointments','/automated-organic-content-engine','/premium-smart-websites','/speed-to-lead','/automated-five-star-reviews','/crm-mastery']
+import re
+q=six['props'];hk={l['key']:l['href'] for l in q['links']}
+cs=list(re.finditer(r'<div class="bg-\[#3b7fb8\].*?</a>\s*</div>',q['html'],re.S));assert len(cs)==6
+by={hk[re.search(r'\{\{h:(h\d+)\}\}',m.group(0)).group(1)]:m.group(0) for m in cs};assert set(by)==set(O6)
+hh=q['html']
+for i in range(5,-1,-1):
+    t,n6=re.subn(r'>[1-6]</span>',f'>{i+1}</span>',by[O6[i]]);assert n6==1
+    hh=hh[:cs[i].start()]+t+hh[cs[i].end():]
+q['html']=hh
 
 # 6 who we work with
 who=copy.deepcopy(B['home-who-we-work-with'])
