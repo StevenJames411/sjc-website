@@ -26,7 +26,8 @@ cost. The six systems SJC builds, connected as one revenue engine:
 - CRM Mastery: database reactivation, cross-sells, upsells (/crm-mastery)
 - Paid Ads = Booked Appointments (/booked-appointments)
 - AI Implementation is the layer that connects them, never a seventh system (/ai-implementation)
-The three doors (use them as the worked examples, rotate them): home service companies and the investors who buy
+⭐ JANUARY THROUGH MARCH 2027: EVERY ARTICLE TALKS TO HEALTH AND WELLNESS PRACTICE OWNERS WHO WANT TO EXPLODE THEIR PRACTICE (Steven, 2026-12-26). They have a staff, a payroll and ads already running, and they are stuck because they are the bottleneck and the business has no systems to catch, book and keep customers. A med spa owner reading it should see where to go next: they started small and never added more products and services to offer the customers they already have. Women only, men only or both is the owner's choice; never tell them who to serve, and write customers as "people" and "they". No medical promises. Never name or hint at a client. Link to /clinics-and-med-spas. End every article with an action: call, message, or fill out the application (/apply).
+The three doors on the website (examples again from April 2027): home service companies and the investors who buy
 them (/home-service-acquisitions), real estate teams (/real-estate-teams), med spas (/clinics-and-med-spas).
 
 ## Series (one per article)
@@ -46,8 +47,11 @@ A week: 7 different series, never two from the same series on back-to-back days.
 - NO results numbers about SJC clients (no "we doubled", no client revenue, no guarantees).
 - No compliance, HIPAA or legal-risk talk. No prices for SJC services (prices are said on the discovery call).
 - Never "solo", "one-man shop". Never name, count or describe SJC clients, and never say "two working models".
-- Order of everything: new customers first (paid ads, organic), then the foundation, speed to lead, then the customers they already have (reviews, CRM Mastery, the customer hub). Med spas, real estate teams and home service companies get equal weight as examples; rotate them.
+- Order of everything: new customers first (paid ads, organic), then the foundation, speed to lead, then the customers they already have (reviews, CRM Mastery, the customer hub). From April 2027 on, med spas, real estate teams and home service companies get equal weight as examples; rotate them.
 - Never "clinic" for a med spa. Never "nothing gets ripped out".
+- **2027 (Steven, 12-26):** lead generation gets the attention, the foundation captures it, and the business's OWN APP in the customer's pocket is the Trojan weapon ("the website is just window dressing, you still have to have it"). Every week: at least 3 of the 7 are about getting customers and at least 1 is about the business having its own app. Take a side, controversial, in his voice. Never knock coaches.
+- **The website is always needed** (Steven, 12-26): people check it before they buy; the app comes after they buy. Never make it sound optional. Call out the business built only on social media: a house on somebody else's land.
+- **Dumb it down:** say "somebody who called" and "the guy down the street", not "lead" and "competitor", wherever a search phrase does not need the word. Never "local", never "leak(s)" about money or business.
 - No closing call-to-action and no phone number: the page adds the Apply / Contact block.
 
 ## Each article: `blog/articles/<slug>.json`
