@@ -2631,3 +2631,9 @@ body:has([data-sjc-site-copper]) #global-header#global-header [data-landingsite-
 body:has([data-sjc-site-copper]) #global-header#global-header [data-landingsite-mobile-menu] a{--bw:2px;color:#ffd9b0!important}
 /* ==== PHONE MENU BUTTONS END ==== */
 }
+
+/* 12-26 (Steven): the round SJC logo in the menu spins like a coin each time the page loads, then stops facing front.
+   Matched by the SJC logo file, because this stylesheet is shared by every site. */
+@keyframes sjc-logo-coin { from { transform: perspective(500px) rotateY(0deg); } to { transform: perspective(500px) rotateY(1080deg); } }
+#global-header img[src*="1787778083280-1"] { animation: sjc-logo-coin 2s cubic-bezier(.15,.6,.25,1) .25s 1 both; }
+@media (prefers-reduced-motion: reduce) { #global-header img[src*="1787778083280-1"] { animation: none; } }
