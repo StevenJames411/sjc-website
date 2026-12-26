@@ -2654,3 +2654,6 @@ body:has([data-sjc-site-copper]) #global-header#global-header .sjc-drop a:hover 
 
 /* SJC FORMS: the progress bar and the picked answer are copper, not the default blue (Steven 2026-12-26). */
 body:has([data-sjc-site-copper]) form{--color-sjc-blue:#DA9450}
+body:has([data-sjc-site-copper]) form button[aria-pressed="true"]:not(#_):not(#_){background:rgba(218,148,80,.22)!important;border-color:#DA9450!important;box-shadow:inset 0 0 0 1.5px #DA9450!important;color:#fff!important;font-weight:700}
+body:has([data-sjc-site-copper]) form button.shrink-0[type="button"]:not(#_):not(#_){color:#ffd9b0!important;border-color:rgba(218,148,80,.6)!important}
+body:has([data-sjc-site-copper]) form div:has(> button[type="submit"]) + p{margin-top:18px!important}
