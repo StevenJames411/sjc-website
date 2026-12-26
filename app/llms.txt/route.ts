@@ -73,7 +73,7 @@ Steven James has owned and run five businesses over forty years (restaurant, mor
 
 ## Contact
 - Website: https://stevenjamesconsulting.com
-- Apply to work with us: https://stevenjamesconsulting.com/apply-done-for-you
+- Apply to work with us: https://stevenjamesconsulting.com/apply
 `;
 
 // A client's own site gets NO llms.txt. There is nothing curated to serve, and inventing a summary
