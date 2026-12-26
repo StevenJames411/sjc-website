@@ -47,12 +47,12 @@ Most good businesses were built by an owner who is great at the work: a med spa,
 - Any business with a small team in place can apply. We work with a handful of businesses at a time.
 
 ## The six business systems
+- [Paid Ads = Booked Appointments](https://stevenjamesconsulting.com/booked-appointments): the fastest way to get new customers; ads that put booked appointments on the calendar.
+- [Automated Organic Content Engine](https://stevenjamesconsulting.com/automated-organic-content-engine): the team's daily work turned into content on every channel, every piece sending people back to the website the company owns. Slower than ads and more work, and it keeps working.
 - [Premium Smart Websites](https://stevenjamesconsulting.com/premium-smart-websites): the website the business owns, fast on a phone, found on Google, with booking right on the page. Every other system connects to it.
 - [Speed to Lead](https://stevenjamesconsulting.com/speed-to-lead): every call, text and form answered in seconds, day or night, by AI employees who book the appointment on the calendar.
 - [Automated Five Star Reviews](https://stevenjamesconsulting.com/automated-five-star-reviews): every customer asked for a review after every visit, every time.
 - [CRM Mastery](https://stevenjamesconsulting.com/crm-mastery): the customer list put back to work: database reactivation, the next visit, cross-sells and upsells.
-- [Automated Organic Content Engine](https://stevenjamesconsulting.com/automated-organic-content-engine): the team's daily work turned into content on every channel, every piece sending people back to the website the company owns.
-- [Paid Ads = Booked Appointments](https://stevenjamesconsulting.com/booked-appointments): last, once the other systems are in place; ads that put appointments on the calendar.
 - [AI Implementation](https://stevenjamesconsulting.com/ai-implementation): not a seventh service. The layer that connects the other six on top of the software the business already runs.
 
 ## Proof: two working models

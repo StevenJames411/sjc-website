@@ -541,13 +541,15 @@ export const IMAGE_DEFAULTS = {
 // website, because free social media is how this buyer gets attention; paid ads are LAST ("might die altogether").
 // This supersedes the customer-journey order described in the comment above. The nav, the home page and the number
 // on each system page were moved the same day; the strip below numbers by position.
+// ⭐ 2026-12-26 (Steven): CUSTOMER ORDER WINS. Paid ads first (fastest), organic second, website, speed to lead,
+// reviews, CRM Mastery + customer hub last. Replaces the 10-04 order above. Nav, home and page numbers match.
 export const SIX_SYSTEMS = [
-  { slug: "/automated-organic-content-engine", name: "We Get You Seen Every Day", sub: "Automated Organic Content Engine", line: "Your team's work becomes content on every platform, every day, each piece sending people to the website you own." },
-  { slug: "/premium-smart-websites", name: "We Build The Website You Own", sub: "Premium Smart Websites", line: "A website under your own name, a page for every service and area, and booking right on the page." },
+  { slug: "/booked-appointments", name: "We Fill The Calendar With Paid Ads", sub: "Paid Ads = Booked Appointments", line: "The fastest way to get new customers. Everyone who calls gets answered and booked." },
+  { slug: "/automated-organic-content-engine", name: "We Get You Seen Every Day", sub: "Automated Organic Content Engine", line: "New customers who find you on their own. It takes longer and more work, and it keeps working." },
+  { slug: "/premium-smart-websites", name: "We Build The Website You Own", sub: "Premium Smart Websites", line: "Where every ad and every post sends people, with booking right on the page." },
   { slug: "/speed-to-lead", name: "We Answer Every Call And Book The Job", sub: "Speed to Lead", line: "Every call, text and form answered in seconds, day or night, by AI employees who book the appointment on your calendar." },
-  { slug: "/crm-mastery", name: "We Sell Again to the People Who Already Know You", sub: "CRM Mastery", line: "Past customers brought back for the next visit, the next sale and the referral, on the software you already run." },
-  { slug: "/automated-five-star-reviews", name: "We Build Your Five Star Reputation", sub: "Automated Five Star Reviews", line: "Every customer asked for a review, every time." },
-  { slug: "/booked-appointments", name: "We Fill The Calendar With Paid Ads", sub: "Paid Ads = Booked Appointments", line: "Once the other systems are running, ads put more appointments on your calendar." },
+  { slug: "/automated-five-star-reviews", name: "We Build Your Five Star Reputation", sub: "Automated Five Star Reviews", line: "Every customer asked for a review, every time, so the next one picks you." },
+  { slug: "/crm-mastery", name: "We Sell Again to the People Who Already Know You", sub: "CRM Mastery and Your Customer Hub", line: "Your customers get a page of their own that brings them back for the next visit and the next sale." },
   { slug: "/ai-implementation", name: "AI Implementation", sub: "", line: "The layer that connects the other six systems so they get better every day." },
 ];
 
