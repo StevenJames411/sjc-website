@@ -99,11 +99,5 @@ export const NOINDEX_SLUGS = new Set([
   "the-first-90-days-playbook",
   "waiting-list",
   "book-waitlist",
-  // Retired offers (2026-12-26). Off the menu since 11-28; they told search and AI assistants we still sell them.
-  // The pages still open for anyone with the link. apply-done-for-you only forwards to /apply.
-  "revenue-share",
-  "apply-revenue-share",
-  "for-coaches-authors-and-influencers",
-  "apply-done-for-you",
 ]);
 export const isNoindex = (slug: string) => NOINDEX_SLUGS.has(slug);
