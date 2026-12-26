@@ -13,6 +13,8 @@ const TALL = new Set([
   "2026-11-28-crm-mastery", "2026-11-28-five-star-reviews", "2026-11-28-paid-ads",
   "2026-12-16-sys1-content-engine", "2026-12-16-sys2-websites", "2026-12-16-sys3-speed-to-lead",
   "2026-12-16-sys4-crm-mastery", "2026-12-16-sys5-five-star-reviews", "2026-12-16-sys6-paid-ads",
+  // -b: 12-26, the company name on a dark strip
+  "2026-12-26-sys1-paid-ads-b", "2026-12-26-sys2-organic-b", "2026-12-26-sys3-websites-b", "2026-12-26-sys4-speed-to-lead-b", "2026-12-26-sys5-five-star-reviews-b", "2026-12-26-sys6-crm-mastery-b",
   "2026-12-26-sys1-paid-ads", "2026-12-26-sys2-organic", "2026-12-26-sys3-websites", "2026-12-26-sys4-speed-to-lead",
   "2026-12-26-sys5-five-star-reviews", "2026-12-26-sys6-crm-mastery",
 ]);

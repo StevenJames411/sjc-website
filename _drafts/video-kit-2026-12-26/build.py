@@ -45,8 +45,8 @@ for i,(s,_,e) in enumerate(C[n]):
 for i in range(len(cards)-1):
     if cards[i+1][1]-cards[i][2]<.6: cards[i][2]=cards[i+1][1]+.05
 print(n,round(dur,1),[(round(s,1),round(e,1)) for _,s,e in cards])
-lg=Image.new('RGBA',(640,60),(0,0,0,0));d=ImageDraw.Draw(lg);F=ImageFont.truetype('/System/Library/Fonts/Avenir Next.ttc',33,index=8)
-d.text((3,7),'STEVEN JAMES CONSULTING',font=F,fill=(0,0,0,170));d.text((0,4),'STEVEN JAMES CONSULTING',font=F,fill=(240,176,112));lg.save(f'tmp/{n}/logo.png')
+from plate import plate
+plate(f'tmp/{n}/logo.png')  # 12-26: white and copper on a solid dark strip with a copper bar; plain copper letters washed into the ceiling lights
 def render(out,base,cw,cx,cy,extra,crf):
     ins=['-i',raw];fl=[f'[0:v]{base}[v0]'];last='v0'
     for i,(g,s,e) in enumerate(cards):
@@ -58,11 +58,12 @@ def render(out,base,cw,cx,cy,extra,crf):
         ins+=['-i',png];fl.append(f"[{last}][{k+j}:v]overlay={x}:{y}:enable='between(t,{s:.3f},{e:.3f})'[e{j}]");last=f'e{j}'
     r=subprocess.run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fl)+f';[{last}]format=yuv420p[v]','-map','[v]','-map','0:a','-t',f'{dur:.2f}','-threads','4','-c:v','libx264','-preset','fast','-crf',crf,'-maxrate','2600k','-bufsize','5200k','-c:a','aac','-b:a','128k','-movflags','+faststart',out],capture_output=True,text=True)
     if r.returncode or r.stderr: print(r.stderr[-800:])
-wide=[(f'tmp/{n}/logo.png',52,44,0,dur)]
+wide=[(f'tmp/{n}/logo.png',44,36,0,dur)]
 if n=='0-home':  # the home hero has its own player with no caption track, so its words are burned in
     for j,(t,s,e) in enumerate(chunk(6,30)):
         g=f'tmp/{n}/w{j}.png';caption_png(t,1500,64,g);wide.append((g,'(W-w)/2',890,s,e))
 render(f'out/{n}-wide.mp4','null',660,1222,92,wide,'21')
+if 'wide' in sys.argv: raise SystemExit
 caps=[]
 for j,(t,s,e) in enumerate(chunk(4,22)):
     g=f'tmp/{n}/c{j}.png';caption_png(t,1000,72,g);caps.append((g,'(W-w)/2',1395,s,e))

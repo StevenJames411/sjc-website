@@ -15,12 +15,14 @@ const NAMES = new Set([
   "2026-11-28-crm-mastery", "2026-11-28-five-star-reviews", "2026-11-28-paid-ads",
   "2026-12-16-sys1-content-engine", "2026-12-16-sys2-websites", "2026-12-16-sys3-speed-to-lead",
   "2026-12-16-sys4-crm-mastery", "2026-12-16-sys5-five-star-reviews", "2026-12-16-sys6-paid-ads",
+  // -b: 12-26, the company name on a dark strip
+  "2026-12-26-sys1-paid-ads-b", "2026-12-26-sys2-organic-b", "2026-12-26-sys3-websites-b", "2026-12-26-sys4-speed-to-lead-b", "2026-12-26-sys5-five-star-reviews-b", "2026-12-26-sys6-crm-mastery-b",
   "2026-12-26-sys1-paid-ads", "2026-12-26-sys2-organic", "2026-12-26-sys3-websites", "2026-12-26-sys4-speed-to-lead",
   "2026-12-26-sys5-five-star-reviews", "2026-12-26-sys6-crm-mastery",
-  "2026-12-26-hero-new-customers",
+  "2026-12-26-hero-new-customers", "2026-12-26-hero-new-customers-b",
 ]);
 // captions already drawn into the picture on the computer file too: no track, or they show twice. He says "Got a question?" in the last 3 seconds.
-const BURNED = new Set(["2026-12-26-hero-new-customers"]);
+const BURNED = new Set(["2026-12-26-hero-new-customers", "2026-12-26-hero-new-customers-b"]);
 // all seven, the home hero too (Steven 11-29: "add that to the home page video... it jumps them right over to the proper page")
 const TALK_ON = NAMES;
 const RE = /\/sites\/sjc-website\/video\/([a-z0-9-]+?)(?:-tall)?\.mp4$/;
