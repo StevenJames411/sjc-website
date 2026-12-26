@@ -17,7 +17,10 @@ const NAMES = new Set([
   "2026-12-16-sys4-crm-mastery", "2026-12-16-sys5-five-star-reviews", "2026-12-16-sys6-paid-ads",
   "2026-12-26-sys1-paid-ads", "2026-12-26-sys2-organic", "2026-12-26-sys3-websites", "2026-12-26-sys4-speed-to-lead",
   "2026-12-26-sys5-five-star-reviews", "2026-12-26-sys6-crm-mastery",
+  "2026-12-26-hero-new-customers",
 ]);
+// captions already drawn into the picture on the computer file too: no track, or they show twice. He says "Got a question?" in the last 3 seconds.
+const BURNED = new Set(["2026-12-26-hero-new-customers"]);
 // all seven, the home hero too (Steven 11-29: "add that to the home page video... it jumps them right over to the proper page")
 const TALK_ON = NAMES;
 const RE = /\/sites\/sjc-website\/video\/([a-z0-9-]+?)(?:-tall)?\.mp4$/;
@@ -47,7 +50,7 @@ export default function VideoExtras() {
       // burned in, and the phone's own full-screen player shows any track it finds, whatever its mode says.
       const setMode = () => {
         const has = v.querySelector("track");
-        if (phone.matches) { has?.remove(); return; }
+        if (phone.matches || BURNED.has(name)) { has?.remove(); return; }
         if (!has) {
           const t = document.createElement("track");
           t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.default = true;
@@ -86,6 +89,7 @@ export default function VideoExtras() {
         box.setAttribute("data-sjc-talk", "");
         let at = -1;
         const findLine = () => {
+          if (BURNED.has(name)) { if (v.duration) at = v.duration - 3; return; }
           const cues = v.textTracks[0]?.cues;
           if (!cues || !cues.length) return;
           for (let i = 0; i < cues.length; i++) {
@@ -100,7 +104,14 @@ export default function VideoExtras() {
           box.toggleAttribute("data-sjc-talk-line", at >= 0 && v.currentTime >= at);
         };
         v.addEventListener("timeupdate", tick);
-        v.addEventListener("ended", () => box.setAttribute("data-sjc-talk", ""));
+        v.addEventListener("ended", () => {
+          box.setAttribute("data-sjc-talk", "");
+          // On a phone the video plays full screen, where the button can't sit. When he finishes, the page comes back with the button on it (12-26).
+          if (!phone.matches) return;
+          const el = v as HTMLVideoElement & { webkitExitFullscreen?: () => void; webkitDisplayingFullscreen?: boolean };
+          if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+          else if (el.webkitDisplayingFullscreen) el.webkitExitFullscreen?.();
+        });
       }
     };
     const scan = () => document.querySelectorAll<HTMLVideoElement>("video").forEach(wire);
