@@ -49,6 +49,8 @@ A week: 7 different series, never two from the same series on back-to-back days.
 - Order of everything: new customers first (paid ads, organic), then the foundation, speed to lead, then the customers they already have (reviews, CRM Mastery, the customer hub). Med spas, real estate teams and home service companies get equal weight as examples; rotate them.
 - Never "clinic" for a med spa. Never "nothing gets ripped out".
 - **2027 (Steven, 12-26):** lead generation gets the attention, the foundation captures it, and the business's OWN APP in the customer's pocket is the Trojan weapon ("the website is just window dressing, you still have to have it"). Every week: at least 3 of the 7 are about getting customers and at least 1 is about the business having its own app. Take a side, controversial, in his voice. Never knock coaches.
+- **The website is always needed** (Steven, 12-26): people check it before they buy; the app comes after they buy. Never make it sound optional. Call out the business built only on social media: a house on somebody else's land.
+- **Dumb it down:** say "somebody who called" and "the guy down the street", not "lead" and "competitor", wherever a search phrase does not need the word. Never "local", never "leak(s)" about money or business.
 - No closing call-to-action and no phone number: the page adds the Apply / Contact block.
 
 ## Each article: `blog/articles/<slug>.json`

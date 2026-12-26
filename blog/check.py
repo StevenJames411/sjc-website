@@ -37,6 +37,9 @@ for f in sorted(D.glob("*.json")):
     h = a.get("answer_html", "")
     for b in BANNED:
         if re.search(b, h, re.I) or re.search(b, a.get("title", ""), re.I): probs.append(f"{f.name}: banned /{b}/")
+    if a.get("publish_date", "") >= "2026-12-26":
+        for b in (r"\blocal\b", r"\bclinic\b", r"business leaks|money leaks|foundation leaks"):
+            if re.search(b, re.sub(r"<[^>]+>", " ", h) + a.get("title", "") + (a.get("video_script") or ""), re.I): probs.append(f"{f.name}: banned /{b}/")
     words = len(re.sub(r"<[^>]+>", " ", h).split())
     if words < 1200: probs.append(f"{f.name}: only {words} words")
     if "Frequently asked questions" not in h: probs.append(f"{f.name}: no FAQ section")
