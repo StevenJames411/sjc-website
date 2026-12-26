@@ -167,7 +167,8 @@ T(call,t2="Let's talk about your next hundred customers.",
 
 rep(hero,'<div class="label" style="text-align:center;margin-bottom:14px">{{t:t3}}</div>','<div data-sjc-hero-label style="display:flex;justify-content:center;margin-bottom:14px"><div class="label" style="margin:0!important;text-align:center">{{t:t3}}</div></div>')
 rep(hero,'#svslhero h1{margin-bottom:12px!important}','#svslhero h1{margin-bottom:12px!important}@media(max-width:639px){#svslhero h1{max-width:270px;margin-left:auto!important;margin-right:auto!important}#svslhero .label{font-size:11px!important;letter-spacing:.04em!important}}@media(min-width:360px) and (max-width:639px){#svslhero .label{white-space:nowrap}}@media(max-width:639px){#svslhero [data-sjc-hero-sub]{max-width:250px;margin-left:auto!important;margin-right:auto!important}}')
-doc['content']=[hero,roads,speed,hub,six,who,see,us,work,call]
+from found import foundation,TXT
+doc['content']=[hero,roads,foundation(TXT['home']),speed,hub,six,who,see,us,work,call]
 doc['root']['props'].update(title='Grow Your Business With More Customers | Steven James Consulting',
  description='New customers come in two ways: they find you, or your ads find them. My team builds and runs both, answers every one in seconds and books them on your calendar.')
 T(hero,t23='My team builds it and runs it.',t26='Your team does the work.')

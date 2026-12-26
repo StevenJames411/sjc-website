@@ -55,9 +55,8 @@ Most good businesses were built by an owner who is great at the work: a med spa,
 - [CRM Mastery](https://stevenjamesconsulting.com/crm-mastery): the customer list put back to work: database reactivation, the next visit, cross-sells and upsells.
 - [AI Implementation](https://stevenjamesconsulting.com/ai-implementation): not a seventh service. The layer that connects the other six on top of the software the business already runs.
 
-## Proof: two working models
-- [Case Study: Real Estate](https://stevenjamesconsulting.com/real-estate-teams): the system running for a real estate agent.
-- [Case Study: Med Spa](https://stevenjamesconsulting.com/clinics-and-med-spas): the system running for a med spa.
+## Examples of our work
+- [Portfolio](https://stevenjamesconsulting.com/portfolio): websites we built, each one open to use the way a customer would.
 
 ## Other pages
 - [Home](https://stevenjamesconsulting.com/): An AI implementation company: AI employees on top of the software your business already runs, for home service companies, real estate teams and med spas.
@@ -65,7 +64,6 @@ Most good businesses were built by an owner who is great at the work: a med spa,
 - [Funnel Hack Live](https://stevenjamesconsulting.com/funnel-hack-live): live every weekday, walking a real business (a med spa, a real estate team or a home service company) the way a customer does and showing the owner what to fix first.
 - [Podcast](https://stevenjamesconsulting.com/podcast): long conversations with owners who grew a business from small to big, about the systems and processes behind it.
 - [About](https://stevenjamesconsulting.com/about): Steven James, forty years and five businesses.
-- [Portfolio](https://stevenjamesconsulting.com/portfolio): live websites we built.
 
 ## What it costs
 - A build fee and a monthly management fee, priced against the hire you would make next. The price is set on a discovery call.
@@ -75,7 +73,7 @@ Steven James has owned and run five businesses over forty years (restaurant, mor
 
 ## Contact
 - Website: https://stevenjamesconsulting.com
-- Apply to work with us: https://stevenjamesconsulting.com/apply-done-for-you
+- Apply to work with us: https://stevenjamesconsulting.com/apply
 `;
 
 // A client's own site gets NO llms.txt. There is nothing curated to serve, and inventing a summary

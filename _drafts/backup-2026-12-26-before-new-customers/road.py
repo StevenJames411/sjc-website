@@ -174,6 +174,49 @@ n['html']=h
 PO={'booked-appointments':('6-paid-ads','paid-ads'),'automated-organic-content-engine':('1-content-engine','content-engine'),'premium-smart-websites':('2-websites','websites'),'speed-to-lead':('3-speed-to-lead','speed-to-lead'),'automated-five-star-reviews':('5-five-star-reviews','five-star-reviews'),'crm-mastery':('4-crm-mastery','crm-mastery')}
 for p,(a,b) in PO.items():
     q=blk(p,'design-hero-twin');o=f'2026-12-16-sys{a}-poster.jpg';assert q['html'].count(o)>=1,p;q['html']=q['html'].replace(o,f'2026-12-26-sys-{b}-poster-b.jpg')
+from found import foundation,TXT
+for p in PO:
+    c=doc(p)['content']; i=[k for k,x in enumerate(c) if x['type']=='Section' and 'strip' in x['props']['id']][0]; c.insert(i+1,foundation(TXT[p]))
+from found import roads
+def after_hero(p,*bs):
+    c=doc(p)['content']
+    for i,b in enumerate(bs): c.insert(1+i,b)
+# ── HOME SERVICE ──
+p='home-service-acquisitions'
+SEO(p,'More Booked Jobs For Your Home Service Company | Steven James Consulting','New customers for your home service company from paid ads and organic, every call answered in seconds and booked. For owners who want to grow and investors buying home service companies.')
+S(p,'ret-hero',t1='For Home Service Companies',t2='More Booked Jobs For Your Home Service Company',t4='New customers find you, your phone gets answered day or night, and the job lands on the calendar. My team builds it and runs it, whether you have run your company for twenty years or you just bought it. Your team does the work.')
+S(p,'ret-who',t2='You run one company, or you are buying several. Both need more booked jobs.',
+ t3='Maybe you built the company yourself and you want it to grow past your own hours. Maybe you are buying one, three or five mom-and-pop companies: HVAC, plumbing, the trades people need every season. Either way there is a small team, a customer list going back years, and a phone that somebody has to answer.',
+ t4='Most of these are good businesses that never had systems. The website is dated, the reviews come in when somebody remembers to ask, the customer list sits in a drawer, and the marketing plan is the owner\'s reputation. That holds until the owner is busy, tired or gone.',
+ t5='We put the website, the marketing and the AI employees under the team you already have, the same way every time, in every company you own.')
+S(p,'ret-zillow',t1='If you ever sell',t4='The trucks, the team and the customer list are already there. What is missing is the machine that turns them into booked work, without anybody remembering to do it.')
+S(p,'ret-five-holes',t91='Five places a home service company loses the job.',t103='A site somebody\'s nephew built in 2014. Slow on a phone, no booking, and half the services are missing.',
+ t105='A premium website with a page for every service and every town you cover, and booking right on the page. If you just bought the company, the new name goes on once and goes on right.',t107='The homeowner who looks you up sees a professional company they can book right then.')
+R(p,'ret-five-holes','t135','We call it CRM Mastery.','They also get a customer hub, a page of their own on their phone, where they see the next visit and what else you do. We call it CRM Mastery.')
+S(p,'ret-see-it-working',t8='Two completely different businesses, running the same systems. A home service company has the team ready to handle the work it books, and that is where the system does the most.')
+S(p,'ret-how-it-works',t4='A discovery call about your company, the jobs you want more of, and any companies you plan to buy.',t6='A couple of hours with whoever runs the company day to day. We pull the rest from what is already online and in the customer list.')
+R(p,'ret-how-it-works','t10','The next company you buy gets the same playbook, faster.','If you buy another company, it gets the same playbook, faster.')
+S(p,'ret-the-math',t4='You get your price on the discovery call.',t5='We work with a handful of businesses at a time, so every one gets my team\'s full attention and me personally on the account.')
+S(p,'ret-later',t1='If you own more than one',t2='One playbook for every company you own.')
+after_hero(p,roads(t23='The fastest way to get new customers. Your ad goes in front of the homeowner whose air conditioner quit today.',t37='Short videos from the job. My team and the AI employees do the rest.'),
+ foundation("Run ads with nobody answering the phone and you paid for a job the next company got. Post every day with a website that can't book and it's the same story. So my team puts the foundation in place first, and then we bring the customers."))
+# ── REAL ESTATE ──
+p='real-estate-teams'
+S(p,'ret-hero',t4='New buyers and sellers find your team, somebody answers in seconds, and the appointment lands on the right agent\'s calendar. My team already built it for an agent with twenty years in the business, and we build the same system for your team.')
+R(p,'ret-five-holes','t145','We call it CRM Mastery.','They also get a client hub, a page of their own on their phone with your team\'s name on it. We call it CRM Mastery.')
+after_hero(p,roads(t2='New buyers and sellers come in two ways. We do both.',t23='The fastest way to get new buyers and sellers. Your ad goes in front of people thinking about a move right now.',t33='Slower. It builds month after month, and it can bring in as many buyers and sellers as ads do.',t37='You and your agents have to show up on camera. My team and the AI employees do the rest.'),
+ foundation("Buy leads with nobody ready to answer, and they sign with the agent who did. Post every listing with a website that can't book, and the buyer goes back to Zillow. So my team puts the foundation in place first, and then we bring the buyers and sellers.",pull='Foundation first. Then we bring the buyers and sellers.'))
+# ── MED SPAS ──
+p='clinics-and-med-spas'
+SEO(p,'Med Spas: More New Clients, Booked On Your Calendar | Steven James Consulting','New med spa clients from paid ads and organic, every lead answered in seconds and every consult booked, already running in a weight-loss med spa in Texas.')
+S(p,'cms-hero',t2='More New Clients, Booked On Your Calendar',t4='New clients find you, every lead gets answered in seconds, and the consultation lands on your calendar. A weight-loss med spa in Texas runs on the system my team built, and we build the same one for you. Your providers do the work.')
+R(p,'cms-five-holes','t145','We call it CRM Mastery:','They also get a wellness hub, a page of their own on their phone with your name on it, where they see their next visit and what else you offer. We call it CRM Mastery:')
+after_hero(p,roads(t2='New clients come in two ways. We do both.',t23='The fastest way to get new clients. Your ad goes in front of the woman looking for a treatment this week.',t33='Slower. It builds month after month, and it can bring in as many new clients as ads do.',t37='You and your providers have to show up on camera. My team and the AI employees do the rest.'),
+ foundation("Run ads with nobody answering at 9 PM, and she books with the next med spa. Post every day with nobody watching the messages, and it's the same story. So my team puts the foundation in place first, and then we bring the clients.",pull='Foundation first. Then we bring the clients.'))
+# ── THREE MORE PAGES CARRY THE FOUNDATION ──
+after_hero('done-for-you',foundation("Everybody wants the new customers. If the business can't answer them, book them and remember them, the ads and the posts are wasted. That is why Done For You is fifteen stages and not one. My team builds the foundation, and then we bring the customers to it."))
+after_hero('funnel-hack-live',foundation("This is what I look for on every show. The owner wants more customers, so they buy ads or start posting. Then I call the business and nobody picks up. I open the website and I can't book. The customers were there. The foundation wasn't."))
+after_hero('ai-implementation',foundation("Paid ads and daily posts bring new customers in. AI Implementation is what gets the business ready to handle them. If nobody answers, nobody books and nothing is written down, more customers only means more people you lose."))
 if __name__=='__main__':
     for p,d in docs.items():
         for b in d['content']:

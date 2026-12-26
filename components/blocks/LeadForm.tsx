@@ -397,10 +397,6 @@ export default function LeadForm(props: LeadFormProps) {
   // the browser marks those events trusted and a script's are not. No field, nothing to misfire.
   const touched = useRef(false);
 
-  const missing = list.filter(
-    (f, i) => isRequired(f, list) && !(values[keyFor(f, i)] || "").trim()
-  );
-
   // ── THE SURVEY ──────────────────────────────────────────────────────────────────────────────
   // Steven: *"nobody wants to see a wall of fifteen questions and nobody wants to do one at a
   // time."* So a long form becomes a few screens INSIDE ITS OWN SECTION — the page never
@@ -428,7 +424,7 @@ export default function LeadForm(props: LeadFormProps) {
    * pointing at it goes stale; the visitor should walk the ordinary path, not hit a dead end on
    * the client's live page. The editor is where a stale rule should be surfaced, not the customer.
    */
-  const nextFrom = (i: number): number => {
+  const nextFrom = (i: number, guess = false): number => {
     const cur = screens[i];
     if (!cur) return i + 1;
     // A declared ending stops the walk. Checked BEFORE the rules so a terminal screen can still
@@ -438,14 +434,33 @@ export default function LeadForm(props: LeadFormProps) {
       const rules = (f as { routes?: { when: string; goTo: string }[] }).routes;
       if (!rules?.length) continue;
       const answer = (values[keyFor(f, list.indexOf(f))] || "").trim();
-      if (!answer) continue;
-      const hit = rules.find((r) => r.when === answer);
+      if (!answer && !guess) continue;
+      const hit = answer ? rules.find((r) => r.when === answer) : rules[0];
       if (!hit) continue;
       const idx = screens.findIndex((sc) => sc.title === hit.goTo);
       if (idx >= 0) return idx;
     }
     return i + 1;
   };
+
+  // THE SCREENS THIS PERSON ACTUALLY WALKS, in order, given the answers so far. A form that branches
+  // (the /apply form asks a med spa, a real estate team and a home service company different
+  // questions) must not demand, count or send the questions on a branch they never saw. A form
+  // without routes walks every screen, so nothing changes for it.
+  const walk = (guess: boolean): number[] => {
+    const out: number[] = [];
+    for (let i = 0; i < screens.length && !out.includes(i); i = nextFrom(i, guess)) out.push(i);
+    return out;
+  };
+  const path = walk(false);
+  // Only for "Step 1 of 5": a branch question nobody has answered yet counts as one branch, not all.
+  const steps = Math.max(walk(true).length, 1);
+  const onPath = new Set(stepped ? path.flatMap((i) => screens[i].fields) : list);
+  const pos = Math.max(0, path.indexOf(at));
+
+  const missing = list.filter(
+    (f, i) => onPath.has(f) && isRequired(f, list) && !(values[keyFor(f, i)] || "").trim()
+  );
 
   // ⛔ "LAST" IS NOW A ROUTING QUESTION, NOT AN INDEX ONE. A branch can end the form from the
   // middle — the happy path on a review funnel is screen 2 of 4 — so the button has to read Send
@@ -539,7 +554,9 @@ export default function LeadForm(props: LeadFormProps) {
             ...list.map((f, i) => ({
               key: keyFor(f, i),
               label: f?.label || `Question ${i + 1}`,
-              value: (values[keyFor(f, i)] || "").trim(),
+              // Blank, never dropped: the key still names its spreadsheet column. An answer typed on
+              // a branch they then backed out of is not sent.
+              value: onPath.has(f) ? (values[keyFor(f, i)] || "").trim() : "",
             })),
           ],
         }),
@@ -677,7 +694,7 @@ export default function LeadForm(props: LeadFormProps) {
             <div
               className="h-full rounded-full transition-all duration-500 ease-out"
               style={{
-                width: `${((at + 1) / screens.length) * 100}%`,
+                width: `${Math.min(1, (pos + 1) / steps) * 100}%`,
                 backgroundColor: buttonColor ? resolveColor(buttonColor) : "var(--color-sjc-blue)",
               }}
             />
@@ -693,7 +710,7 @@ export default function LeadForm(props: LeadFormProps) {
               {screens[at]?.title || ""}
             </span>
             <span className={`text-xs ${dark ? "text-slate-400" : "text-[color:var(--color-sjc-mute)]"}`}>
-              Step {at + 1} of {screens.length}
+              Step {pos + 1} of {Math.max(steps, pos + 1)}
             </span>
           </div>
         </div>
@@ -833,7 +850,7 @@ export default function LeadForm(props: LeadFormProps) {
         {stepped && at > 0 ? (
           <button
             type="button"
-            onClick={() => go(at - 1)}
+            onClick={() => go(path[pos - 1] ?? 0)}
             className={
               dark
                 ? "shrink-0 rounded-xl border border-white/20 px-5 py-4 text-lg font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10 active:translate-y-0"

@@ -13,8 +13,6 @@ const LINES: Record<string, string> = {
   "home-service-acquisitions": "Ask me what I&rsquo;d fix first in your company.",
   "real-estate-teams": "Ask me how to fill your team&rsquo;s calendar.",
   "clinics-and-med-spas": "Ask me how to book every consult.",
-  "for-coaches-authors-and-influencers": FALLBACK,
-  "revenue-share": FALLBACK,
 };
 
 const POSTER = "https://agent-sjc.onrender.com/sjc/roleplay/media/twin-cutout.webp";

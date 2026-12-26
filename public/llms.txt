@@ -1,13 +1,13 @@
 # Steven James Consulting
 
-> Steven James Consulting is a marketing and AI implementation agency for business owners and influencers who already have people paying attention and something to sell. The formula: Attention + Your Offer = Dollars.
+> Steven James Consulting is an AI implementation company. My team builds AI employees on top of the software your business already runs, for home service companies, real estate teams and med spas.
 
 The full, current summary is served at https://stevenjamesconsulting.com/llms.txt
 
 ## Who it is for
 - Real estate teams: https://stevenjamesconsulting.com/real-estate-teams
-- Clinics and med spas: https://stevenjamesconsulting.com/clinics-and-med-spas
-- Coaches, authors and influencers: https://stevenjamesconsulting.com/for-coaches-authors-and-influencers
+- Med spas: https://stevenjamesconsulting.com/clinics-and-med-spas
+- Home service companies: https://stevenjamesconsulting.com/home-service-acquisitions
 
 ## Contact
 - Website: https://stevenjamesconsulting.com

@@ -57,6 +57,7 @@ const nextConfig: NextConfig = {
       { source: "/database-reactivation", destination: "/crm-mastery", permanent: true, has: sjcHost },
       // ONE apply page (Steven, 2026-11-28): "I don't want two different pages to apply." /apply holds the form.
       { source: "/apply-done-for-you", destination: "/apply", permanent: true, has: sjcHost },
+      { source: "/apply-real-estate-teams", destination: "/apply", permanent: true, has: sjcHost },
       // Crawlers, readers and the 404 page ask for these fixed addresses; the tab icon itself is
       // declared in <head> from the site record. Same picture, so nothing 404s.
       { source: "/favicon.ico", destination: siteIcon, permanent: false, has: sjcHost },

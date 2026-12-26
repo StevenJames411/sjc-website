@@ -13,6 +13,10 @@ const TALL = new Set([
   "2026-11-28-crm-mastery", "2026-11-28-five-star-reviews", "2026-11-28-paid-ads",
   "2026-12-16-sys1-content-engine", "2026-12-16-sys2-websites", "2026-12-16-sys3-speed-to-lead",
   "2026-12-16-sys4-crm-mastery", "2026-12-16-sys5-five-star-reviews", "2026-12-16-sys6-paid-ads",
+  // -b: 12-26, the company name on a dark strip
+  "2026-12-26-sys1-paid-ads-b", "2026-12-26-sys2-organic-b", "2026-12-26-sys3-websites-b", "2026-12-26-sys4-speed-to-lead-b", "2026-12-26-sys5-five-star-reviews-b", "2026-12-26-sys6-crm-mastery-b",
+  "2026-12-26-sys1-paid-ads", "2026-12-26-sys2-organic", "2026-12-26-sys3-websites", "2026-12-26-sys4-speed-to-lead",
+  "2026-12-26-sys5-five-star-reviews", "2026-12-26-sys6-crm-mastery",
 ]);
 const RE = /\/sites\/sjc-website\/video\/([a-z0-9-]+)\.mp4$/;
 
@@ -20,6 +24,19 @@ export default function DeviceVideo() {
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
     const apply = () => {
+      // 12-26 (Steven): the rule for EVERY video: in place on a laptop, full screen on a phone. The podcast and /watch
+      // players have no tall twin, so they only need the full-screen half (iPhone: no playsinline; Android: on play).
+      document.querySelectorAll<HTMLVideoElement>("video.vid__player, video[data-phone-full]").forEach((v) => {
+        if (mq.matches) v.removeAttribute("playsinline"); else v.setAttribute("playsinline", "");
+        if (v.dataset.fsWired) return;
+        v.dataset.fsWired = "1";
+        v.addEventListener("play", () => {
+          if (!mq.matches || document.fullscreenElement) return;
+          const el = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+          if (v.requestFullscreen) v.requestFullscreen().catch(() => el.webkitEnterFullscreen?.());
+          else el.webkitEnterFullscreen?.();
+        });
+      });
       document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
         const wide = v.dataset.wideSrc || v.getAttribute("src") || "";
         const m = wide.match(RE);
