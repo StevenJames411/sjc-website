@@ -14,6 +14,7 @@ import { isChrome , isNoindex } from "@/lib/puckPages";
 import { defaultChrome } from "@/lib/siteChrome";
 import { findSite } from "@/lib/sites";
 import { SJC } from "@/lib/siteKeys";
+import { SJC_LAYOUT_CSS } from "@/lib/sjcLayout";
 import { withHeroTalkCard } from "@/lib/heroTalkCard";
 import HomeTwinOrb from "@/components/blocks/HomeTwinOrb";
 import ShowCard from "@/components/blocks/ShowCard";
@@ -574,6 +575,7 @@ export async function SitePageBody({
       ) : ownHeader ? null : (
         <Nav />
       )}
+      {siteId === SJC ? <style id="sjc-layout" dangerouslySetInnerHTML={{ __html: SJC_LAYOUT_CSS }} /> : null}
       <main>
         {/* Blocks read the site from here rather than from an editable field — the lead form's
             destination in particular must never depend on someone typing it correctly. */}
