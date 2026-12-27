@@ -21,6 +21,7 @@ import ShowCard from "@/components/blocks/ShowCard";
 import BookCheckout from "@/components/blocks/BookCheckout";
 import BookDownload from "@/components/blocks/BookDownload";
 import BuyerBeacon from "@/components/blocks/BuyerBeacon";
+import PageBeacon from "@/components/blocks/PageBeacon";
 import FoldFit from "@/components/blocks/FoldFit";
 import { fillBusinessTokens } from "@/lib/businessTokens";
 import { SiteProvider } from "@/components/blocks/SiteContext";
@@ -595,6 +596,7 @@ export async function SitePageBody({
       {siteId === SJC && page === "home-service-book-thank-you" ? <BookDownload book="hse" /> : null}
       {/* A book buyer's page views, logged under their name (lib/bookBuyers.ts). Silent for everyone else. */}
       {siteId === SJC ? <BuyerBeacon /> : null}
+      {siteId === SJC && !preview ? <PageBeacon /> : null}
       {/* Wrapped in its own SiteProvider, same as the body: a footer routinely carries
           {{business.phone}} and an unwrapped Render would ship the raw token to a visitor. */}
       {chrome.footer ? (
