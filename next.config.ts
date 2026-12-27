@@ -23,6 +23,22 @@ const nextConfig: NextConfig = {
           destination: "https://agent-sjc.onrender.com/go/sjc/:slug",
           has: [{ type: "host" as const, value: "(www\\.)?stevenjamesconsulting\\.com" }],
         },
+        // Our own page-visit counter and numbers page, the same as Kay's (Steven 12-26).
+        {
+          source: "/hit",
+          destination: "https://agent-sjc.onrender.com/hit/sjc",
+          has: [{ type: "host" as const, value: "(www\\.)?stevenjamesconsulting\\.com" }],
+        },
+        {
+          source: "/dashboard",
+          destination: "https://agent-sjc.onrender.com/client/sjc",
+          has: [{ type: "host" as const, value: "(www\\.)?stevenjamesconsulting\\.com" }],
+        },
+        {
+          source: "/dashboard/api/:path*",
+          destination: "https://agent-sjc.onrender.com/client/sjc/api/:path*",
+          has: [{ type: "host" as const, value: "(www\\.)?stevenjamesconsulting\\.com" }],
+        },
       ],
       afterFiles: [
         // The phone-first mock-up of the Skool About page (a static file in public/skool-phone).
