@@ -81,7 +81,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: Promis
               <a key={a.slug} className="card" href={`/blog/${a.slug}`}>
                 {a.hero_image || a.video_poster ? (
                   <span className="pic">
-                    <img src={a.hero_image || a.video_poster} alt="" loading="lazy" />
+                    <img src={a.video_poster || a.hero_image} alt="" loading="lazy" />
                     {a.video_url ? (
                       <span className="sjc-midplay" aria-hidden="true">
                         <span style={{ display: "block", width: 0, height: 0, borderTop: "16px solid transparent", borderBottom: "16px solid transparent", borderLeft: "26px solid #DE8634", marginLeft: 7 }} />

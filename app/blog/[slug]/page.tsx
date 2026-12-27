@@ -96,7 +96,7 @@ export default async function BlogArticle({ params }: P) {
           By Steven James · <time dateTime={a.publish_date}>{fmtDate(a.publish_date)}</time>
         </p>
         {a.video_url ? <BlogVideo src={a.video_url} poster={a.video_poster} captions={a.video_captions} title={a.title} /> : null}
-        {a.hero_image ? <img className="hero" src={a.hero_image} alt="" /> : null}
+        {a.hero_image && !a.video_url ? <img className="hero" src={a.hero_image} alt="" /> : null}
         <div className="body" dangerouslySetInnerHTML={{ __html: a.answer_html }} />
 
         {!hasSourcesInBody && a.sources.length ? (
