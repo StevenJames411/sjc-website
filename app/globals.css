@@ -1280,7 +1280,8 @@ html[data-sjc-preview][data-talking-hero] #global-header#global-header img[data-
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 0 22px 34px;
-    /* ⛔ NO SCRIM, NO BLUR, NO TINT — NOTHING. Steven, 2026-09-01: *"You don't need that gradient
+    /* ⚠️ On Steven James Consulting this is REPLACED 2026-12-29 by the solid tan panel (PHONE MENU PANEL, below).
+       ⛔ NO SCRIM, NO BLUR, NO TINT — NOTHING. Steven, 2026-09-01: *"You don't need that gradient
        covering up the underlying screen. You want to read the screen without anything in your way.
        We engineered the pills to stand on their own."* This started as a blurred page with hollow
        pills (both ingredients backwards), then became a sharp page under a 20% tint; the tint was
@@ -2552,7 +2553,7 @@ html body :is(#scontact,[data-sjc-herocard]) button.sjc-twin-orb.sjc-twin-orb.sj
 
 /* ⭐ Steven 12-16 (reverses 09-13 "the box is gone"): a SOLID panel behind the drop-down pills so the hero
    words never show through, the same way the Alamo Slim site does it. Copper edge + 20px corners = the
-   home video player's frame. Laptop only; the phone drawer keeps its own look. */
+   home video player's frame. Laptop only; the phone menu has its own tan panel (PHONE MENU PANEL). */
 @media (min-width: 1024px) {
   #global-header .sjc-drop {
     background: #15100b !important;
@@ -2645,6 +2646,15 @@ body:has([data-sjc-site-copper]) #global-header#global-header .sjc-drop a:hover 
 /* MENU WRAP: a menu button that needs two lines splits evenly, never one word alone. */
 @media (max-width:1023px){body:has([data-sjc-site-copper]) #global-header#global-header [data-landingsite-mobile-menu] a,body:has([data-sjc-site-copper]) #global-header#global-header [data-landingsite-mobile-menu] a *{text-wrap:balance}}
 /* ==== MENU BUTTONS END ==== */
+
+/* ==== PHONE MENU PANEL (Steven 2026-12-29) ==== a solid Kindle-tan page behind the menu buttons, so the website never shows between them.
+   Replaces the 09-01 "no scrim, no tint" ruling for the phone menu. The group names lose their tan pill (it would vanish on tan) and are dark headings: only what you can tap looks like a button. */
+@media (max-width:1023px){
+  body:has([data-sjc-site-copper]) #global-header#global-header [data-landingsite-mobile-menu]{background:#cfc7b6!important;top:var(--sjc-hdr,80px)!important;padding-top:6px!important}
+  body:has([data-sjc-site-copper]) #global-header#global-header [data-landingsite-mobile-menu] .sjc-mgroup{background:none!important;border-color:transparent!important;box-shadow:none!important;color:#1e140a!important}
+  body:has([data-sjc-site-copper]) #global-header#global-header [data-landingsite-mobile-menu] a{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important} /* every button the same width, Apply included */
+}
+/* ==== PHONE MENU PANEL END ==== */
 
 /* 12-26 (Steven): the round SJC logo in the menu rotates flat, clockwise like a wheel (not a coin flip), each time the page loads, and stops upright.
    Matched by the SJC logo file, because this stylesheet is shared by every site. */
