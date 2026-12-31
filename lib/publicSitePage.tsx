@@ -16,6 +16,7 @@ import { findSite } from "@/lib/sites";
 import { SJC } from "@/lib/siteKeys";
 import { SJC_LAYOUT_CSS } from "@/lib/sjcLayout";
 import { withHeroTalkCard } from "@/lib/heroTalkCard";
+import { withLook } from "@/lib/look";
 import HomeTwinOrb from "@/components/blocks/HomeTwinOrb";
 import ShowCard from "@/components/blocks/ShowCard";
 import BookCheckout from "@/components/blocks/BookCheckout";
@@ -571,7 +572,7 @@ export async function SitePageBody({
       ) : null}
       {chrome.nav ? (
         <SiteProvider siteId={siteId} business={site?.business} url={site ? publicUrlFor(site) : ""}>
-          <Render config={config} data={chrome.nav as never} />
+          <Render config={config} data={(siteId === SJC ? withLook(chrome.nav) : chrome.nav) as never} />
         </SiteProvider>
       ) : ownHeader ? null : (
         <Nav />

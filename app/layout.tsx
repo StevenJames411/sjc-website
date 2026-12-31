@@ -9,6 +9,7 @@ import { readBrand } from "@/lib/brand";
 import { SITE_DEFAULTS, SITE_NAME } from "@/lib/pageMeta";
 import { resolveHost } from "@/lib/host";
 import { SJC } from "@/lib/siteKeys";
+import { LOOK_CSS, lookScript } from "@/lib/look";
 
 // Self-hosted from app/fonts/ (latin subset woff2, fetched from Google Fonts) instead of
 // next/font/google, which downloads from Google at BUILD time and intermittently fails with
@@ -261,10 +262,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const brand = await readBrand(true, SJC);
 
   return (
-    <html lang="en" className={FONT_VARS}>
+    <html lang="en" className={FONT_VARS} suppressHydrationWarning>
       <head>
         {isSjc ? (
           <>
+            {/* Light or dark, in the menu bar (Steven 12-30): lib/look.ts */}
+            <style id="sjc-look-btn" dangerouslySetInnerHTML={{ __html: LOOK_CSS }} />
+            <script dangerouslySetInnerHTML={{ __html: lookScript((process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEPLOYMENT_ID || "dev").slice(-8)) }} />
             {SJC_SCHEMAS.map((x, i) => (
               <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(x) }} />
             ))}
