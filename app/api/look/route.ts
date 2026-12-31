@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
   const p = req.nextUrl.searchParams.get("p") || "/";
   if (!/^\/[\w\-/]*$/.test(p) || p.startsWith("//") || /^\/(api|edit|account)\b/.test(p)) return css("", 400);
   const host = req.headers.get("host") || "", origin = `${/^(localhost|127\.)/.test(host) ? "http" : "https"}://${host}`;
-  if (!/^(localhost(:\d+)?|(www\.)?stevenjamesconsulting\.com|[\w-]+\.vercel\.app)$/.test(host)) return css("", 400);
+  if (!/^(localhost(:\d+)?|([\w-]+\.)?stevenjamesconsulting\.com|[\w-]+\.vercel\.app)$/.test(host)) return css("", 400);
   const page = await fetch(origin + p, { cache: "no-store" });
   if (!page.ok) return css("", 404);
   const read = await readPage(await page.text(), async (href: string) => {
